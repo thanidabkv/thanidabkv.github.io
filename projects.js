@@ -3870,5 +3870,36 @@ window.PROJECTS = [
   "intro_imgs": [
    0
   ]
+ },
+ {
+  "id": "prl-214",
+  "title": "PRL 214: Writing for News & Public Relations",
+  "category": "Coursework",
+  "summary": "Coursework from the Newhouse School's introduction to strategic writing: storytelling, media relations and pitching, written in AP style for real audiences.",
+  "tags": [
+   "Strategic Writing",
+   "Media Relations",
+   "Pitching",
+   "AP Style"
+  ],
+  "meta": "Syracuse, NY · Fall 2026",
+  "year": "Fall 2026",
+  "sections": [],
+  "images": []
+ },
+ {
+  "id": "vis-207",
+  "title": "VIS 207: Introduction to Graphic Design",
+  "category": "Coursework",
+  "summary": "Coursework from Introduction to Graphic Design, including a web-first scroll story that tells a visual story the way major news outlets do online.",
+  "tags": [
+   "Graphic Design",
+   "Visual Storytelling",
+   "Web Publication"
+  ],
+  "meta": "Syracuse, NY · Fall 2026",
+  "year": "Fall 2026",
+  "sections": [],
+  "images": []
  }
 ];
