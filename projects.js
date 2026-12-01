@@ -2812,11 +2812,7 @@ window.PROJECTS = [
      89,
      90,
      91,
-     92,
-     93,
-     94,
-     95,
-     96
+     92
     ],
     "scroll": true
    }
@@ -3169,38 +3165,38 @@ window.PROJECTS = [
    ],
    [
     "images/om4/29.jpg",
-    848,
+    866,
     1400
    ],
    [
     "images/om4/30.jpg",
+    848,
+    1400
+   ],
+   [
+    "images/om4/31.jpg",
     1400,
     834
    ],
    [
-    "images/om4/31.jpg",
+    "images/om4/32.jpg",
     832,
     1400
    ],
    [
-    "images/om4/32.jpg",
+    "images/om4/33.jpg",
     1400,
     837
    ],
    [
-    "images/om4/33.jpg",
+    "images/om4/34.jpg",
     1400,
     859
    ],
    [
-    "images/om4/34.jpg",
+    "images/om4/35.jpg",
     856,
     1400
-   ],
-   [
-    "images/om4/35.jpg",
-    1400,
-    866
    ],
    [
     "images/om4/36.jpg",
@@ -3209,68 +3205,68 @@ window.PROJECTS = [
    ],
    [
     "images/om4/37.jpg",
-    866,
-    1400
+    1400,
+    866
    ],
    [
     "images/om4/38.jpg",
     1400,
-    869
+    846
    ],
    [
     "images/om4/39.jpg",
     1400,
-    869
+    842
    ],
    [
     "images/om4/40.jpg",
-    1400,
-    846
+    844,
+    1400
    ],
    [
     "images/om4/41.jpg",
     1400,
-    842
+    846
    ],
    [
     "images/om4/42.jpg",
-    844,
+    848,
     1400
    ],
    [
     "images/om4/43.jpg",
     1400,
-    846
+    871
    ],
    [
     "images/om4/44.jpg",
-    853,
-    1400
+    1400,
+    877
    ],
    [
     "images/om4/45.jpg",
-    848,
-    1400
+    1400,
+    877
    ],
    [
     "images/om4/46.jpg",
-    1400,
-    871
+    817,
+    1400
    ],
    [
     "images/om4/47.jpg",
     1400,
-    877
+    819
    ],
    [
     "images/om4/48.jpg",
     1400,
-    877
+    823
    ],
    [
     "images/om4/49.jpg",
-    817,
-    1400
+    1400,
+    817
    ],
    [
     "images/om4/50.jpg",
@@ -3280,30 +3276,10 @@ window.PROJECTS = [
    [
     "images/om4/51.jpg",
     1400,
-    823
-   ],
-   [
-    "images/om4/52.jpg",
-    1400,
-    817
-   ],
-   [
-    "images/om4/53.jpg",
-    1400,
-    819
-   ],
-   [
-    "images/om4/54.jpg",
-    1400,
     846
    ],
    [
-    "images/om4/55.jpg",
-    1400,
-    850
-   ],
-   [
-    "images/om4/56.jpg",
+    "images/om4/52.jpg",
     1400,
     855
    ]
