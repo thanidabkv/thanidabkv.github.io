@@ -3935,7 +3935,8 @@ window.PROJECTS = [
     "link": {
      "label": "View the Figma prototype",
      "url": "https://www.figma.com/proto/AepWklvJpkzOY47Dzcaj9b/03_ScrollStory_Boonkangvan?node-id=59-430&starting-point-node-id=59%3A430&scaling=min-zoom&content-scaling=fixed&page-id=1%3A4"
-    }
+    },
+    "side": true
    },
    {
     "kicker": "Project 04",

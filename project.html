@@ -128,6 +128,9 @@ h1{grid-column:1/span 9;margin:12px 0 0;font-family:var(--display);font-weight:4
 .pic:hover img{transform:scale(1.02)}
 .pics.one .pic{width:auto;max-width:100%;background:none}
 .pics.one .pic img{width:auto;max-width:100%;max-height:66vh}
+.pics.sidecol{display:grid;grid-template-columns:3.8fr 1fr;gap:14px;align-items:start}
+.pics.sidecol .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pics.sidecol img{display:block;width:100%;height:auto}
 .pics.two{display:grid;gap:14px}
 .pics.two.side{grid-template-columns:1fr 1fr;align-items:start}
 .pics.many{display:grid;gap:14px}
@@ -209,7 +212,7 @@ h1{grid-column:1/span 9;margin:12px 0 0;font-family:var(--display);font-weight:4
   <div class="c" id="lb-c"></div>
 </div>
 
-<script src="projects.js?v=20261201b"></script>
+<script src="projects.js?v=20261201c"></script>
 <script>
 (function(){
   var P = window.PROJECTS || [];
@@ -285,6 +288,10 @@ h1{grid-column:1/span 9;margin:12px 0 0;font-family:var(--display);font-weight:4
       if(o.scroll) return '<section class="story scroll"><div class="copy">'+c+'</div><div class="scroll-col">'+list.map(function(i){return pic(i)}).join('')+'</div></section>';
       if(list.length > LIMIT + 2){
         body = '<div class="pics-wrap">'+pics(list.slice(0, LIMIT))+'<div class="pics-more" hidden>'+pics(list.slice(LIMIT))+'</div><button type="button" class="show-all" data-more="Show all '+list.length+' photos">Show all '+list.length+' photos</button></div>';
+      } else if(o.side && list.length > 1){
+        // last image (a tall wireframe) runs as a slim column beside a 2-column grid of the rest
+        var main = list.slice(0, -1), side = list[list.length-1];
+        body = '<div class="pics sidecol"><div class="grid2">'+main.map(function(i){return pic(i)}).join('')+'</div><div class="side">'+pic(side)+'</div></div>';
       } else body = pics(list);
       // videos ([src, poster, width, height]) sit above the section's photos; nothing loads until play is pressed
       var vh = vids.map(function(v){return '<figure class="vid"><video controls playsinline preload="none" poster="'+v[1]+'" width="'+v[2]+'" height="'+v[3]+'"><source src="'+v[0]+'" type="video/mp4"></video></figure>'}).join('');
