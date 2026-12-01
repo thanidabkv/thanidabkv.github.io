@@ -3918,7 +3918,7 @@ window.PROJECTS = [
    {
     "kicker": "Project 03",
     "title": "Scroll Story: Five Curries, One Noodle",
-    "meta": "Figma",
+    "meta": "Figma · HTML, CSS & JavaScript",
     "text": "A food and travel feature about my family's restaurant in Nakhon Si Thammarat, serving the same recipes since 1977. Designed in Figma on a 1440-pixel, 12-column grid, it answers a first-time visitor's questions in order, with a tap-to-build curry infographic, a draggable 1977 timeline and a walking map.",
     "tags": [
      "Figma",
@@ -3932,11 +3932,17 @@ window.PROJECTS = [
      11,
      12
     ],
-    "link": {
-     "label": "View the Figma prototype",
-     "url": "https://www.figma.com/proto/AepWklvJpkzOY47Dzcaj9b/03_ScrollStory_Boonkangvan?node-id=59-430&starting-point-node-id=59%3A430&scaling=min-zoom&content-scaling=fixed&page-id=1%3A4"
-    },
-    "side": true
+    "side": true,
+    "links": [
+     {
+      "label": "View the Figma design",
+      "url": "https://www.figma.com/design/AepWklvJpkzOY47Dzcaj9b/03_ScrollStory_Boonkangvan?node-id=1-4"
+     },
+     {
+      "label": "Visit the final website",
+      "url": "https://thanidabkv.github.io/khanomjeenmeungkhon/"
+     }
+    ]
    },
    {
     "kicker": "Project 04",

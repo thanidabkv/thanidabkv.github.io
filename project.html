@@ -212,7 +212,7 @@ h1{grid-column:1/span 9;margin:12px 0 0;font-family:var(--display);font-weight:4
   <div class="c" id="lb-c"></div>
 </div>
 
-<script src="projects.js?v=20261201c"></script>
+<script src="projects.js?v=20261201d"></script>
 <script>
 (function(){
   var P = window.PROJECTS || [];
@@ -280,7 +280,7 @@ h1{grid-column:1/span 9;margin:12px 0 0;font-family:var(--display);font-weight:4
       if(o.meta) c += '<span class="small">'+esc(o.meta)+'</span>';
       if(o.text) c += '<p'+(o.big?' class="big"':'')+'>'+esc(o.text)+'</p>';
       c += tags(o.tags);
-      if(o.link) c += '<a class="ext" href="'+esc(o.link.url)+'" target="_blank" rel="noopener">'+esc(o.link.label)+' ↗</a>';
+      (o.links || (o.link ? [o.link] : [])).forEach(function(l){ c += '<a class="ext" href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.label)+' ↗</a>'; });
       if(list.length > 2) c += '<span class="count">'+list.length+' photos</span>';
       if(o.paper) c += '<details class="paper"><summary>Read the full paper</summary><h3>'+esc(o.paper.title)+'</h3><span class="small">'+esc(o.paper.byline)+'</span>'+o.paper.paras.map(function(x){return '<p>'+esc(x)+'</p>'}).join('')+'</details>';
       var LIMIT = 8, body;
