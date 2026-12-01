@@ -3849,9 +3849,9 @@ window.PROJECTS = [
  },
  {
   "id": "prl-214",
-  "title": "PRL 214: Writing for News & Public Relations",
+  "title": "PRL 214: Writing for PR: Media and Message",
   "category": "Coursework",
-  "summary": "Coursework from the Newhouse School's introduction to strategic writing: storytelling, media relations and pitching, written in AP style for real audiences.",
+  "summary": "Six pieces from Writing for PR: Media and Message at the Newhouse School, written in AP style for reporters, employees and the public: a news release, a personality profile, a media pitch, a CEO message, and two group projects on the PESO model and the PRSA Code of Ethics.",
   "tags": [
    "Strategic Writing",
    "Media Relations",
@@ -3860,8 +3860,163 @@ window.PROJECTS = [
   ],
   "meta": "Syracuse, NY · Fall 2026",
   "year": "Fall 2026",
-  "sections": [],
-  "images": []
+  "sections": [
+   {
+    "kicker": "01",
+    "title": "News Release",
+    "meta": "Chanel · L'Intemporel at New York Fashion Week",
+    "text": "A release announcing Chanel's first ready-to-wear line made from in-house recycled material, built around a clear news lead, a quote from the artistic director and a boilerplate.",
+    "tags": [
+     "News Release",
+     "AP Style"
+    ],
+    "imgs": [
+     0
+    ]
+   },
+   {
+    "kicker": "02",
+    "title": "Personality Profile",
+    "meta": "Feature · Nora McHugh",
+    "text": "A profile of a Newhouse sophomore and open-championship Irish dancer who wants to work in crisis communication, tying the discipline of competition to staying calm under pressure.",
+    "tags": [
+     "Feature Writing",
+     "Interviewing"
+    ],
+    "imgs": [
+     1,
+     2
+    ]
+   },
+   {
+    "kicker": "03",
+    "title": "Pitch Email",
+    "meta": "Chanel → WWD",
+    "text": "A pitch to a WWD reporter offering an early look at L'Intemporel before the Paris runway, with a statement the reporter is free to use and a clear interview request.",
+    "tags": [
+     "Media Pitch",
+     "Media Relations"
+    ],
+    "imgs": [
+     3
+    ]
+   },
+   {
+    "kicker": "04",
+    "title": "CEO Message",
+    "meta": "Internal communication · Chanel",
+    "text": "An all-staff email from the global CEO announcing a year-end hiring freeze, written to reassure employees that the business is strong and tell them where to take their questions.",
+    "tags": [
+     "Internal Comms",
+     "Executive Voice"
+    ],
+    "imgs": [
+     4
+    ]
+   },
+   {
+    "kicker": "05",
+    "title": "PESO Model",
+    "meta": "Group project with Sydney Fontaine and James Vant",
+    "text": "A paid, earned, shared and owned media plan for Vermont tourism in Burlington aimed at baby boomers, mapping each channel to a specific tactic.",
+    "tags": [
+     "PESO",
+     "Media Planning",
+     "Group Work"
+    ],
+    "imgs": [
+     5
+    ]
+   },
+   {
+    "kicker": "06",
+    "title": "Code of Ethics",
+    "meta": "Group project with Tali Brenner and Ellie Balanoff",
+    "text": "“AI Testimonials: Creative or Deceptive?” tests a university's AI-written student testimonials against the PRSA Code of Ethics and AI guidance. Our call: don't publish them, because AI can help brainstorm but should not invent people or quotes.",
+    "tags": [
+     "PR Ethics",
+     "PRSA Code",
+     "AI",
+     "Group Work"
+    ],
+    "imgs": [
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   }
+  ],
+  "images": [
+   [
+    "images/w/prl-214/01-news-release.jpg",
+    1082,
+    1400
+   ],
+   [
+    "images/w/prl-214/02-profile-1.jpg",
+    1082,
+    1400
+   ],
+   [
+    "images/w/prl-214/02-profile-2.jpg",
+    1082,
+    1400
+   ],
+   [
+    "images/w/prl-214/03-pitch.jpg",
+    1082,
+    1400
+   ],
+   [
+    "images/w/prl-214/04-ceo.jpg",
+    1084,
+    1400
+   ],
+   [
+    "images/w/prl-214/05-peso.jpg",
+    1800,
+    1013
+   ],
+   [
+    "images/w/prl-214/06-ethics-1.jpg",
+    1800,
+    1013
+   ],
+   [
+    "images/w/prl-214/06-ethics-2.jpg",
+    1800,
+    1013
+   ],
+   [
+    "images/w/prl-214/06-ethics-3.jpg",
+    1800,
+    1013
+   ],
+   [
+    "images/w/prl-214/06-ethics-4.jpg",
+    1800,
+    1013
+   ],
+   [
+    "images/w/prl-214/06-ethics-5.jpg",
+    1800,
+    1013
+   ],
+   [
+    "images/w/prl-214/06-ethics-6.jpg",
+    1800,
+    1013
+   ],
+   [
+    "images/w/prl-214/06-ethics-7.jpg",
+    1800,
+    1013
+   ]
+  ]
  },
  {
   "id": "vis-207",
