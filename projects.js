@@ -3973,7 +3973,7 @@ window.PROJECTS = [
    ],
    [
     "images/w/prl-214/04-ceo.jpg",
-    1084,
+    991,
     1400
    ],
    [
