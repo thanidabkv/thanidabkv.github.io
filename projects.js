@@ -3867,15 +3867,175 @@ window.PROJECTS = [
   "id": "vis-207",
   "title": "VIS 207: Introduction to Graphic Design",
   "category": "Coursework",
-  "summary": "Coursework from Introduction to Graphic Design, including a web-first scroll story that tells a visual story the way major news outlets do online.",
+  "summary": "Four projects from Introduction to Graphic Design at Syracuse University: a personal logotype and résumé, a social media campaign, a web scroll story, and this portfolio site.",
   "tags": [
    "Graphic Design",
-   "Visual Storytelling",
-   "Web Publication"
+   "Typography",
+   "Social Design",
+   "Web Design"
   ],
   "meta": "Syracuse, NY · Fall 2026",
   "year": "Fall 2026",
-  "sections": [],
-  "images": []
+  "sections": [
+   {
+    "kicker": "Project 01",
+    "title": "Résumé + Logotype",
+    "meta": "Adobe InDesign · Adobe Illustrator",
+    "text": "A TB monogram and wordmark that pair an upright serif for “Thanida” with a serif italic for “Boonkangvan,” kerned pair by pair, and a two-column résumé designed to read like brand collateral for luxury and beauty houses.",
+    "tags": [
+     "Logotype",
+     "Typography",
+     "InDesign"
+    ],
+    "imgs": [
+     1,
+     0
+    ]
+   },
+   {
+    "kicker": "Project 02",
+    "title": "Social Design: ATSA Expo 2026",
+    "meta": "Adobe Photoshop · Adobe Express",
+    "text": "For the movie-themed ATSA Expo, “The Trailer to Your Tomorrow,” I treated each university as its own film: about 4-meter backdrops built by hand in Photoshop, then a social series pairing schools with films, such as Boston University with Good Will Hunting, animated in Adobe Express.",
+    "tags": [
+     "Social Media",
+     "Campaign Design",
+     "Animation"
+    ],
+    "imgs": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "link": {
+     "label": "View the animated series",
+     "url": "https://express.adobe.com/publishedV2/urn:aaid:sc:VA6C2:5c5cb781-978a-530d-9dba-4fb6cb563af4"
+    }
+   },
+   {
+    "kicker": "Project 03",
+    "title": "Scroll Story: Five Curries, One Noodle",
+    "meta": "Figma · HTML, CSS & JavaScript",
+    "text": "A food and travel feature about my family's restaurant in Nakhon Si Thammarat, serving the same recipes since 1977. It answers a first-time visitor's questions in order, with a tap-to-build curry infographic, a draggable 1977 timeline and a walking map, designed on a 1440-pixel, 12-column grid.",
+    "tags": [
+     "Web Design",
+     "Interaction Design",
+     "Storytelling"
+    ],
+    "imgs": [
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "link": {
+     "label": "Visit the live scroll story",
+     "url": "https://thanidabkv.github.io/khanomjeenmeungkhon/"
+    }
+   },
+   {
+    "kicker": "Project 04",
+    "title": "Portfolio UI",
+    "meta": "HTML, CSS & JavaScript",
+    "text": "This site. It carries the Project 01 logotype and palette into a calm, consistent system: EB Garamond with Hanken Grotesk, one celadon accent, a filterable archive and a full résumé in real text.",
+    "tags": [
+     "UI Design",
+     "Responsive Web",
+     "Information Hierarchy"
+    ],
+    "imgs": [
+     13,
+     14,
+     15
+    ]
+   }
+  ],
+  "images": [
+   [
+    "images/w/vis-207/01-resume.jpg",
+    1081,
+    1400
+   ],
+   [
+    "images/w/vis-207/01-wordmark.jpg",
+    1081,
+    1400
+   ],
+   [
+    "images/w/vis-207/02-social-1.jpg",
+    1120,
+    1400
+   ],
+   [
+    "images/w/vis-207/02-social-2.jpg",
+    1120,
+    1400
+   ],
+   [
+    "images/w/vis-207/02-social-3.jpg",
+    1120,
+    1400
+   ],
+   [
+    "images/w/vis-207/02-social-4.jpg",
+    1120,
+    1400
+   ],
+   [
+    "images/w/vis-207/02-social-5.jpg",
+    1120,
+    1400
+   ],
+   [
+    "images/w/vis-207/02-social-6.jpg",
+    1120,
+    1400
+   ],
+   [
+    "images/w/vis-207/03-scroll-1.jpg",
+    1440,
+    900
+   ],
+   [
+    "images/w/vis-207/03-scroll-2.jpg",
+    1440,
+    900
+   ],
+   [
+    "images/w/vis-207/03-scroll-3.jpg",
+    1440,
+    900
+   ],
+   [
+    "images/w/vis-207/03-scroll-4.jpg",
+    1440,
+    900
+   ],
+   [
+    "images/w/vis-207/03-sketch.jpg",
+    555,
+    1400
+   ],
+   [
+    "images/w/vis-207/04-portfolio-1.jpg",
+    1440,
+    900
+   ],
+   [
+    "images/w/vis-207/04-portfolio-2.jpg",
+    1440,
+    900
+   ],
+   [
+    "images/w/vis-207/04-portfolio-3.jpg",
+    1440,
+    900
+   ]
+  ],
+  "intro_imgs": []
  }
 ];
