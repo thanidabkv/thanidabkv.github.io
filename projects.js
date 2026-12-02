@@ -3851,7 +3851,7 @@ window.PROJECTS = [
   "id": "prl-214",
   "title": "PRL 214: Writing for PR: Media and Message",
   "category": "Coursework",
-  "summary": "Six pieces from Writing for PR: Media and Message at the Newhouse School, written in AP style for reporters, employees and the public: a news release, a personality profile, a media pitch, a CEO message, and two group projects on the PESO model and the PRSA Code of Ethics.",
+  "summary": "Seven pieces from Writing for PR: Media and Message at the Newhouse School, written in AP style for reporters, employees and the public: a news release, a personality profile, a media pitch, a CEO message, crisis talking points, and two group projects on the PESO model and the PRSA Code of Ethics.",
   "tags": [
    "Strategic Writing",
    "Media Relations",
@@ -3948,6 +3948,20 @@ window.PROJECTS = [
      11,
      12
     ]
+   },
+   {
+    "kicker": "07",
+    "title": "Talking Points",
+    "meta": "Crisis communication · Essie",
+    "text": "Talking points for Essie founder Essie Weingarten at a press briefing on the recall of a holiday polish collection: an apology up front, clear instructions for customers, the facts of what went wrong and the steps to rebuild trust.",
+    "tags": [
+     "Crisis Comms",
+     "Talking Points",
+     "Press Briefing"
+    ],
+    "imgs": [
+     13
+    ]
    }
   ],
   "images": [
@@ -4015,6 +4029,11 @@ window.PROJECTS = [
     "images/w/prl-214/06-ethics-7.jpg",
     1800,
     1013
+   ],
+   [
+    "images/w/prl-214/07-talking-points.jpg",
+    1082,
+    1400
    ]
   ]
  },
