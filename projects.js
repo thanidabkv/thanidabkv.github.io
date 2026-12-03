@@ -3851,7 +3851,7 @@ window.PROJECTS = [
   "id": "prl-214",
   "title": "PRL 214: Writing for PR: Media and Message",
   "category": "Coursework",
-  "summary": "Seven pieces from Writing for PR: Media and Message at the Newhouse School, written in AP style for reporters, employees and the public: a news release, a personality profile, a media pitch, a CEO message, crisis talking points, and two group projects on the PESO model and the PRSA Code of Ethics.",
+  "summary": "Eight pieces from Writing for PR: Media and Message at the Newhouse School, written in AP style for reporters, employees and the public: a news release, a personality profile, a media pitch, a CEO message, a media briefing, crisis talking points, and two group projects on the PESO model and the PRSA Code of Ethics.",
   "tags": [
    "Strategic Writing",
    "Media Relations",
@@ -3951,6 +3951,22 @@ window.PROJECTS = [
    },
    {
     "kicker": "07",
+    "title": "Media Briefing",
+    "meta": "Chanel → WWD interview prep",
+    "text": "A briefing sheet preparing Chanel's head of materials innovation for an in-person WWD interview on L'Intemporel: background on the outlet and reporter, day-of logistics, key messages and tough questions with recommended answers.",
+    "tags": [
+     "Media Briefing",
+     "Interview Prep",
+     "Tough Q&A"
+    ],
+    "imgs": [
+     14,
+     15,
+     16
+    ]
+   },
+   {
+    "kicker": "08",
     "title": "Talking Points",
     "meta": "Crisis communication · Essie",
     "text": "Talking points for Essie founder Essie Weingarten at a press briefing on the recall of a holiday polish collection: an apology up front, clear instructions for customers, the facts of what went wrong and the steps to rebuild trust.",
@@ -4032,6 +4048,21 @@ window.PROJECTS = [
    ],
    [
     "images/w/prl-214/07-talking-points.jpg",
+    1082,
+    1400
+   ],
+   [
+    "images/w/prl-214/08-briefing-1.jpg",
+    1082,
+    1400
+   ],
+   [
+    "images/w/prl-214/08-briefing-2.jpg",
+    1082,
+    1400
+   ],
+   [
+    "images/w/prl-214/08-briefing-3.jpg",
     1082,
     1400
    ]
