@@ -523,6 +523,25 @@ window.PROJECTS = [
   "year": "2025–Now",
   "sections": [
    {
+    "title": "Virtual Career Fair Website",
+    "kicker": "Virtual Career Fair 2027 · In-house Website Draft",
+    "meta": "Remote · 2026",
+    "text": "Designed and built the in-house website draft for ATSA's Virtual Career Fair 2027, after brainstorming the experience with the Events team. Attendees arrive in an isometric lobby and walk to Exhibition Town, where each company has its own building with a booth page, open roles, visa-friendly tags and queues for 1:1 and 1:3 interviews. A Live Stage carries the keynote and a Q&A chat, and a bilingual Thai/English Info Desk answers questions and shares visa and resume guides. I shared the draft with the team for feedback and am refining it from their notes.",
+    "tags": [
+     "Web Design",
+     "Event Experience",
+     "UX",
+     "Information Architecture"
+    ],
+    "imgs": [
+     90,
+     91,
+     92,
+     93,
+     94
+    ]
+   },
+   {
     "title": "ATSA EXPO 2026",
     "kicker": "Event Day · CentralWorld",
     "meta": "Bangkok, Thailand · 2026",
@@ -1198,6 +1217,31 @@ window.PROJECTS = [
     "images/canva/lineup/03.jpg",
     1200,
     1500
+   ],
+   [
+    "images/w/atsa-virtual-career-fair/01.jpg",
+    2000,
+    1250
+   ],
+   [
+    "images/w/atsa-virtual-career-fair/02.jpg",
+    2000,
+    1250
+   ],
+   [
+    "images/w/atsa-virtual-career-fair/03.jpg",
+    2000,
+    1250
+   ],
+   [
+    "images/w/atsa-virtual-career-fair/04.jpg",
+    2000,
+    1250
+   ],
+   [
+    "images/w/atsa-virtual-career-fair/05.jpg",
+    2000,
+    1250
    ]
   ],
   "intro_imgs": [
