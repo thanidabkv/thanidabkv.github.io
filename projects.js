@@ -587,6 +587,23 @@ window.PROJECTS = [
     ]
    },
    {
+    "title": "Community Updates & Halloween",
+    "kicker": "ATSA · LINE OA & Events",
+    "meta": "Remote · Oct 2026",
+    "text": "The LINE OA rich menu banner pointing members to what's on: donating to the Sarisa Scholarship and registering for each region's Halloween event. Alongside it, the posts for Ekkamai After Dark, ATSA's New York Halloween costume party with Columbia, NYU and Pratt at Ekkamai Thaitown, and the 2026–2027 org chart introducing the Board of Directors and Executive Board.",
+    "tags": [
+     "Graphic Design",
+     "LINE OA",
+     "Event Promotion"
+    ],
+    "imgs": [
+     104,
+     105,
+     106,
+     107
+    ]
+   },
+   {
     "title": "ATSA EXPO 2026",
     "kicker": "Event Day · CentralWorld",
     "meta": "Bangkok, Thailand · 2026",
@@ -1332,6 +1349,26 @@ window.PROJECTS = [
     "images/w/atsa-2026-27/04.jpg",
     906,
     1130
+   ],
+   [
+    "images/w/atsa-2026-27/05.jpg",
+    1470,
+    991
+   ],
+   [
+    "images/w/atsa-2026-27/06.jpg",
+    1080,
+    1350
+   ],
+   [
+    "images/w/atsa-2026-27/07.jpg",
+    1080,
+    1350
+   ],
+   [
+    "images/w/atsa-2026-27/08.jpg",
+    1920,
+    1080
    ]
   ],
   "intro_imgs": [
