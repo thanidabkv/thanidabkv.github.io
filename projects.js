@@ -526,7 +526,7 @@ window.PROJECTS = [
     "title": "Virtual Career Fair Website",
     "kicker": "Virtual Career Fair 2027 · Event Website",
     "meta": "Remote · 2026",
-    "text": "Designed and built the website for ATSA's Virtual Career Fair 2027 (January 13–14, 2027), after brainstorming the experience with the Events team. Visitors land on an isometric map of the fair and register from the Main Entrance. Inside, Exhibition Town splits companies into Tech, Finance and Media districts, and each company has its own building with a booth page, visa-friendly tags (OPT/CPT, H-1B), 1:1 interview booking and a drop-in recruiter chat. A Live Stage holds the keynote schedule and live Q&A, and a Jobs board gathers every open role in one place. I shared the first draft with the team, revised it from their feedback, and the registration site is now live on athaisa.org.",
+    "text": "Designed and built the website for ATSA's Virtual Career Fair 2027 (January 12–13 in the U.S., January 13–14 in Thailand), after brainstorming the experience with the Events team. Visitors land on an isometric map of the fair and register from the Main Entrance. Inside, Exhibition Town splits companies into Tech, Finance and Media districts, and each company has its own building with a booth page, visa-friendly tags (OPT/CPT, H-1B), 1:1 interview booking and a drop-in recruiter chat. A Live Stage holds the keynote schedule and live Q&A, and a Jobs board gathers every open role in one place. I shared the first draft with the team, revised it from their feedback, and the registration site is now live on athaisa.org.",
     "tags": [
      "Web Design",
      "Event Experience",
@@ -550,6 +550,23 @@ window.PROJECTS = [
       "label": "Explore the prototype",
       "url": "https://d345gxglf2wmtf.cloudfront.net/vcf/town"
      }
+    ]
+   },
+   {
+    "title": "Virtual Career Fair Campaign",
+    "kicker": "Virtual Career Fair 2027 · Instagram Posts",
+    "meta": "Remote · 2026",
+    "text": "Instagram posts announcing the fair and driving registration. The look borrows the isometric city from the website, so the posts and the platform feel like one event: a launch post listing what students get (free registration, company booths, 1:1 sessions, resume review), a billboard teaser, a Register Now push, and a schedule card that converts the event hours for the U.S., Canada, the UK, Thailand and across Asia-Pacific.",
+    "tags": [
+     "Graphic Design",
+     "Social Media",
+     "Event Promotion"
+    ],
+    "imgs": [
+     96,
+     97,
+     98,
+     99
     ]
    },
    {
@@ -1258,6 +1275,26 @@ window.PROJECTS = [
     "images/w/atsa-virtual-career-fair/06.jpg",
     2000,
     1250
+   ],
+   [
+    "images/w/atsa-virtual-career-fair/post-01.jpg",
+    914,
+    1144
+   ],
+   [
+    "images/w/atsa-virtual-career-fair/post-02.jpg",
+    908,
+    1136
+   ],
+   [
+    "images/w/atsa-virtual-career-fair/post-03.jpg",
+    906,
+    1142
+   ],
+   [
+    "images/w/atsa-virtual-career-fair/post-04.jpg",
+    914,
+    1138
    ]
   ],
   "intro_imgs": [
