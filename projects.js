@@ -524,9 +524,9 @@ window.PROJECTS = [
   "sections": [
    {
     "title": "Virtual Career Fair Website",
-    "kicker": "Virtual Career Fair 2027 · In-house Website Draft",
+    "kicker": "Virtual Career Fair 2027 · Event Website",
     "meta": "Remote · 2026",
-    "text": "Designed and built the in-house website draft for ATSA's Virtual Career Fair 2027, after brainstorming the experience with the Events team. Attendees arrive in an isometric lobby and walk to Exhibition Town, where each company has its own building with a booth page, open roles, visa-friendly tags and queues for 1:1 and 1:3 interviews. A Live Stage carries the keynote and a Q&A chat, and a bilingual Thai/English Info Desk answers questions and shares visa and resume guides. I shared the draft with the team for feedback and am refining it from their notes.",
+    "text": "Designed and built the website for ATSA's Virtual Career Fair 2027 (January 13–14, 2027), after brainstorming the experience with the Events team. Visitors land on an isometric map of the fair and register from the Main Entrance. Inside, Exhibition Town splits companies into Tech, Finance and Media districts, and each company has its own building with a booth page, visa-friendly tags (OPT/CPT, H-1B), 1:1 interview booking and a drop-in recruiter chat. A Live Stage holds the keynote schedule and live Q&A, and a Jobs board gathers every open role in one place. I shared the first draft with the team, revised it from their feedback, and the registration site is now live on athaisa.org.",
     "tags": [
      "Web Design",
      "Event Experience",
@@ -538,7 +538,18 @@ window.PROJECTS = [
      91,
      92,
      93,
-     94
+     94,
+     95
+    ],
+    "links": [
+     {
+      "label": "Visit the live site",
+      "url": "https://athaisa.org/virtual-career-fair-2027"
+     },
+     {
+      "label": "Explore the prototype",
+      "url": "https://d345gxglf2wmtf.cloudfront.net/vcf/town"
+     }
     ]
    },
    {
@@ -1240,6 +1251,11 @@ window.PROJECTS = [
    ],
    [
     "images/w/atsa-virtual-career-fair/05.jpg",
+    2000,
+    1250
+   ],
+   [
+    "images/w/atsa-virtual-career-fair/06.jpg",
     2000,
     1250
    ]
