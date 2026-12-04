@@ -556,11 +556,12 @@ window.PROJECTS = [
     "title": "Virtual Career Fair Campaign",
     "kicker": "Virtual Career Fair 2027 · Instagram Posts",
     "meta": "Remote · 2026",
-    "text": "Instagram posts announcing the fair and driving registration. The look borrows the isometric city from the website, so the posts and the platform feel like one event: a launch post listing what students get (free registration, company booths, 1:1 sessions, resume review), a billboard teaser, a Register Now push, and a schedule card that converts the event hours for the U.S., Canada, the UK, Thailand and across Asia-Pacific.",
+    "text": "Instagram posts announcing the fair and driving registration. The look borrows the isometric city from the website, so the posts and the platform feel like one event: a launch post listing what students get (free registration, company booths, 1:1 sessions, resume review), a billboard teaser, a Register Now push, and a schedule card that converts the event hours for the U.S., Canada, the UK, Thailand and across Asia-Pacific. To run the campaign, I built a shared graphics calendar that assigns 30+ posts and stories across the five designers on the team, sets each first draft due five days before its post date, and turns the assignments into a ready-to-send LINE message for the group.",
     "tags": [
      "Graphic Design",
      "Social Media",
-     "Event Promotion"
+     "Event Promotion",
+     "Content Planning"
     ],
     "imgs": [
      96,
