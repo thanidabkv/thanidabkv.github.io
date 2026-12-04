@@ -513,14 +513,14 @@ window.PROJECTS = [
   "id": "atsa",
   "title": "Association of Thai Students in America",
   "category": "Brand Work",
-  "summary": "Director of Marketing and Communications for the Association of Thai Students in America since August 2026, after starting as Graphic Designer in November 2025. Designed content across three platforms covering community programming, admissions guidance and career development, plus 10+ large-format booth backdrops for the ATSA Expo at CentralWorld. Now oversees marketing and coordinates with the External Relations, Tech and Regional Vice President teams.",
+  "summary": "Director of Marketing and Communications for the Association of Thai Students in America from August to December 2026, after starting as Graphic Designer in November 2025. Designed content across three platforms covering community programming, admissions guidance and career development, plus 10+ large-format booth backdrops for the ATSA Expo at CentralWorld. Oversaw marketing and coordinated with the External Relations, Tech and Regional Vice President teams.",
   "tags": [
    "Graphic Design",
    "Social Media",
    "Community Programming"
   ],
-  "meta": "Remote · Nov 2025–Present",
-  "year": "2025–Now",
+  "meta": "Remote · Nov 2025–Dec 2026",
+  "year": "2025–2026",
   "sections": [
    {
     "title": "Virtual Career Fair Website",
@@ -1574,15 +1574,15 @@ window.PROJECTS = [
   "title": "The Fragrance Club",
   "category": "Brand Work",
   "role": "Graphic Designer & Photographer",
-  "summary": "Sole graphic designer and photographer for Syracuse University's Fragrance Club. Redesigned the club's logo and established a new brand identity with a warm, editorial aesthetic. Created all workshop promotional posters, social media content, team introduction graphics, hoodie merchandise designs, and a trifold for the involvement fair.",
+  "summary": "Sole graphic designer and photographer from November 2025 to December 2026 for Syracuse University's Fragrance Club. Redesigned the club's logo and established a new brand identity with a warm, editorial aesthetic. Created all workshop promotional posters, social media content, team introduction graphics, hoodie merchandise designs, and a trifold for the involvement fair.",
   "tags": [
    "Brand Identity",
    "Graphic Design",
    "Photography",
    "Merchandise Design"
   ],
-  "meta": "Syracuse, NY · Nov 2025–Present",
-  "year": "2025–Now",
+  "meta": "Syracuse, NY · Nov 2025–Dec 2026",
+  "year": "2025–2026",
   "sections": [
    {
     "title": "Brand Identity",
