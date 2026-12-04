@@ -570,6 +570,23 @@ window.PROJECTS = [
     ]
    },
    {
+    "title": "2026–2027 Term Launch",
+    "kicker": "ATSA · Fall 2026 Posts",
+    "meta": "Remote · Sep–Oct 2026",
+    "text": "Posts opening ATSA's 2026–2027 term: a Welcome banner set against a skyline that blends Bangkok and U.S. landmarks, a Join Our Team call for new subcommittee members and interns, a Townhall invitation for the virtual open space with regional representatives, and the ATSA × ThaiFest by The Beach post for the free festival at Santa Monica Pier.",
+    "tags": [
+     "Graphic Design",
+     "Social Media",
+     "Community Programming"
+    ],
+    "imgs": [
+     100,
+     101,
+     102,
+     103
+    ]
+   },
+   {
     "title": "ATSA EXPO 2026",
     "kicker": "Event Day · CentralWorld",
     "meta": "Bangkok, Thailand · 2026",
@@ -1295,6 +1312,26 @@ window.PROJECTS = [
     "images/w/atsa-virtual-career-fair/post-04.jpg",
     914,
     1138
+   ],
+   [
+    "images/w/atsa-2026-27/01.jpg",
+    1794,
+    780
+   ],
+   [
+    "images/w/atsa-2026-27/02.jpg",
+    906,
+    1134
+   ],
+   [
+    "images/w/atsa-2026-27/03.jpg",
+    914,
+    1142
+   ],
+   [
+    "images/w/atsa-2026-27/04.jpg",
+    906,
+    1130
    ]
   ],
   "intro_imgs": [
