@@ -605,17 +605,30 @@ window.PROJECTS = [
     ]
    },
    {
+    "title": "LINE OA Rich Menu",
+    "kicker": "ATSA · LINE Official Account",
+    "meta": "Remote · Oct 2026",
+    "text": "The rich menu banner for ATSA's LINE Official Account, the tappable panel members see at the bottom of the chat. Each area links straight to an action: donating to the Sarisa Scholarship, or registering for the Halloween event in their region (Scream Before Halloween in the Midwest, Ekkamai After Dark in the Northeast, Thailloween in the South).",
+    "tags": [
+     "LINE OA",
+     "Graphic Design",
+     "Community Engagement"
+    ],
+    "imgs": [
+     104
+    ]
+   },
+   {
     "title": "Community Events & Updates",
     "kicker": "ATSA · LINE OA & Events",
     "meta": "Remote · Sep–Oct 2026",
-    "text": "The LINE OA rich menu banner pointing members to what's on: donating to the Sarisa Scholarship and registering for each region's Halloween event. Alongside it, the posts for Ekkamai After Dark, ATSA's New York Halloween costume party with Columbia, NYU and Pratt at Ekkamai Thaitown; the ATSA × ThaiFest by The Beach post for the free festival at Santa Monica Pier; and the 2026–2027 org chart introducing the Board of Directors and Executive Board.",
+    "text": "Posts for Ekkamai After Dark, ATSA's New York Halloween costume party with Columbia, NYU and Pratt at Ekkamai Thaitown; the ATSA × ThaiFest by The Beach post for the free festival at Santa Monica Pier; and the 2026–2027 org chart introducing the Board of Directors and Executive Board.",
     "tags": [
      "Graphic Design",
-     "LINE OA",
-     "Event Promotion"
+     "Event Promotion",
+     "Social Media"
     ],
     "imgs": [
-     104,
      105,
      106,
      103,
