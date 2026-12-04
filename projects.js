@@ -573,7 +573,7 @@ window.PROJECTS = [
     "title": "2026–2027 Term Launch",
     "kicker": "ATSA · Fall 2026 Posts",
     "meta": "Remote · Sep–Oct 2026",
-    "text": "Posts opening ATSA's 2026–2027 term: a Welcome banner set against a skyline that blends Bangkok and U.S. landmarks, a Join Our Team call for new subcommittee members and interns, a Townhall invitation for the virtual open space with regional representatives, and the ATSA × ThaiFest by The Beach post for the free festival at Santa Monica Pier.",
+    "text": "Posts opening ATSA's 2026–2027 term: a Welcome banner set against a skyline that blends Bangkok and U.S. landmarks, a Join Our Team call for new subcommittee members and interns, and a Townhall invitation for the virtual open space with regional representatives.",
     "tags": [
      "Graphic Design",
      "Social Media",
@@ -582,8 +582,7 @@ window.PROJECTS = [
     "imgs": [
      100,
      101,
-     102,
-     103
+     102
     ]
    },
    {
@@ -606,10 +605,10 @@ window.PROJECTS = [
     ]
    },
    {
-    "title": "Community Updates & Halloween",
+    "title": "Community Events & Updates",
     "kicker": "ATSA · LINE OA & Events",
-    "meta": "Remote · Oct 2026",
-    "text": "The LINE OA rich menu banner pointing members to what's on: donating to the Sarisa Scholarship and registering for each region's Halloween event. Alongside it, the posts for Ekkamai After Dark, ATSA's New York Halloween costume party with Columbia, NYU and Pratt at Ekkamai Thaitown, and the 2026–2027 org chart introducing the Board of Directors and Executive Board.",
+    "meta": "Remote · Sep–Oct 2026",
+    "text": "The LINE OA rich menu banner pointing members to what's on: donating to the Sarisa Scholarship and registering for each region's Halloween event. Alongside it, the posts for Ekkamai After Dark, ATSA's New York Halloween costume party with Columbia, NYU and Pratt at Ekkamai Thaitown; the ATSA × ThaiFest by The Beach post for the free festival at Santa Monica Pier; and the 2026–2027 org chart introducing the Board of Directors and Executive Board.",
     "tags": [
      "Graphic Design",
      "LINE OA",
@@ -619,6 +618,7 @@ window.PROJECTS = [
      104,
      105,
      106,
+     103,
      107
     ]
    },
