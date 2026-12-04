@@ -587,6 +587,25 @@ window.PROJECTS = [
     ]
    },
    {
+    "title": "Meet the 2026–2027 Board",
+    "kicker": "ATSA · Instagram Series",
+    "meta": "Remote · 2026",
+    "text": "An introduction series for the 2026–2027 Executive Board. Each member gets a profile card with their role, university, class year and major, followed by a scrapbook-style “about me” card with their nickname, MBTI, favorite Thai snack and favorite animal, stamped with their school's seal. Shown here: my own pair as Director of Marketing & Communications, the President's pair, and the Treasurer and Director of Events cards.",
+    "tags": [
+     "Graphic Design",
+     "Social Media",
+     "Series Design"
+    ],
+    "imgs": [
+     108,
+     109,
+     110,
+     111,
+     112,
+     113
+    ]
+   },
+   {
     "title": "Community Updates & Halloween",
     "kicker": "ATSA · LINE OA & Events",
     "meta": "Remote · Oct 2026",
@@ -1369,6 +1388,36 @@ window.PROJECTS = [
     "images/w/atsa-2026-27/08.jpg",
     1920,
     1080
+   ],
+   [
+    "images/w/atsa-meet-the-board/01.jpg",
+    1080,
+    1350
+   ],
+   [
+    "images/w/atsa-meet-the-board/02.jpg",
+    1080,
+    1350
+   ],
+   [
+    "images/w/atsa-meet-the-board/03.jpg",
+    1080,
+    1350
+   ],
+   [
+    "images/w/atsa-meet-the-board/04.jpg",
+    1080,
+    1350
+   ],
+   [
+    "images/w/atsa-meet-the-board/05.jpg",
+    1080,
+    1350
+   ],
+   [
+    "images/w/atsa-meet-the-board/06.jpg",
+    1080,
+    1350
    ]
   ],
   "intro_imgs": [
