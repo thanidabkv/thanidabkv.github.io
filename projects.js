@@ -1446,6 +1446,19 @@ window.PROJECTS = [
     ]
    },
    {
+    "title": "Our Special Guests Carousel",
+    "kicker": "From Canva · Seamless Instagram carousel",
+    "text": "A five-slide panorama carousel that reads as one continuous image when swiped: the restaurant's signature khanom jeen, a wall of celebrity and long-time guests photographed at the shop, its Google and Facebook review scores, and the storefront on Phanyom Road. The Thai copy tells the story of a Nakhon Si Thammarat favorite serving its Southern Thai curry recipe since 1977.",
+    "tags": [
+     "Social Media",
+     "Carousel Design",
+     "Bilingual Copy"
+    ],
+    "imgs": [
+     36
+    ]
+   },
+   {
     "title": "Label Design",
     "text": "Designed packaging and labels for my family's traditional Thai chili paste, adapting a 50+ year old restaurant recipe for retail distribution in major department stores. Balancing minimalist elegance with cultural heritage.",
     "tags": [
@@ -1639,6 +1652,11 @@ window.PROJECTS = [
     "images/canva/khanom/20.jpg",
     1200,
     1600
+   ],
+   [
+    "images/canva/khanom/carousel-special-guests.jpg",
+    4000,
+    1000
    ]
   ],
   "intro_imgs": []
