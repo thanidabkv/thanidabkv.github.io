@@ -69,7 +69,7 @@ h1{grid-column:1/span 9;margin:12px 0 0;font-family:var(--display);font-weight:4
 
 /* Story blocks: text in a narrow column, that section's photos in the wide one; sides alternate.
    3+ photos: the text stays pinned while the photos scroll past in two columns. */
-.story{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:28px 40px;padding-block:clamp(44px,6vw,96px);border-top:1px solid var(--line);align-items:start}
+.story{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:28px 40px;padding-block:clamp(72px,9vw,144px);border-top:1px solid var(--line);align-items:start}
 .story:first-of-type{border-top:0}
 .copy{grid-column:1/span 5;display:grid;gap:14px;min-width:0}
 .pics{grid-column:7/-1;min-width:0}
@@ -173,6 +173,8 @@ h1{grid-column:1/span 9;margin:12px 0 0;font-family:var(--display);font-weight:4
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 
 @media (max-width:900px){
+  /* everything stacks here, so one column: 12 columns with 40px gaps can't shrink below 440px and pushed phones sideways */
+  .story,.story.solo .copy{grid-template-columns:minmax(0,1fr)}
   h1,.role{grid-column:1/-1}
   .pics-wrap{grid-column:1/-1}
   .copy,.pics,.story.flip .copy,.story.flip .pics,.story.wide .copy,.story.wide .pics,.story.many .copy,.story.many .pics{grid-column:1/-1;grid-row:auto}
@@ -212,7 +214,7 @@ h1{grid-column:1/span 9;margin:12px 0 0;font-family:var(--display);font-weight:4
   <div class="c" id="lb-c"></div>
 </div>
 
-<script src="projects.js?v=20261203j"></script>
+<script src="projects.js?v=20261206a"></script>
 <script>
 (function(){
   var P = window.PROJECTS || [];
