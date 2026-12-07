@@ -391,11 +391,17 @@ html:not(.has-reel) .reel{display:none}
   transition:opacity .25s,transform .25s;background-repeat:no-repeat;border:6px solid #111;box-shadow:0 0 0 2px rgba(237,239,234,.5),0 20px 40px rgba(0,0,0,.6)}
 .loupe.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
 .work-next{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,40px);margin:clamp(36px,4vw,56px) 0 clamp(64px,8vw,104px)}
-.work-next a{display:grid;gap:4px;padding:22px 0 0;border-top:1.5px solid var(--ink);text-decoration:none}
+.work-next a{position:relative;display:grid;gap:6px;padding:24px 64px 24px 28px;border:1.5px solid var(--ink);border-radius:28px 22px 30px 20px/22px 30px 20px 28px;text-decoration:none;overflow:hidden;isolation:isolate;transition:color .3s,border-color .3s,transform .35s cubic-bezier(.2,.75,.15,1)}
+.work-next a:nth-child(2){border-radius:22px 30px 20px 28px/28px 20px 30px 22px}
+.work-next a::before{content:"";position:absolute;inset:0;z-index:-1;background:#D9A441;transform:translateY(101%);transition:transform .5s cubic-bezier(.2,.75,.15,1)}
+.work-next a::after{content:"→";position:absolute;right:26px;top:50%;transform:translateY(-50%);font:400 1.8rem/1 var(--body);transition:transform .45s cubic-bezier(.2,.75,.15,1)}
+.work-next a:hover,.work-next a:focus-visible{transform:rotate(-.6deg)}
+.work-next a:hover::before,.work-next a:focus-visible::before{transform:none}
+.work-next a:hover::after{transform:translate(6px,-50%)}
 .work-next .hand{color:var(--celadon);font-size:1.5rem}
 .work-next b{font:400 clamp(1.6rem,2.8vw,2.3rem)/1.1 var(--display)}
 .work-next a > span:last-child{color:var(--muted);font-size:.95rem}
-.work-next a:hover b{color:var(--celadon)}
+.work-next a:hover,.work-next a:hover *{color:#0E1412!important}
 @media (max-width:700px){
   .reel-foot{grid-template-columns:1fr}
   .reel-ctrl{order:-1}
@@ -493,10 +499,11 @@ html.work-dark .nav .mark{color:#EDEFEA}
 html.work-dark .nav a.l{color:#8E9C95}
 html.work-dark .nav a.l:hover,html.work-dark .nav a.tab[aria-current="page"]{color:#EDEFEA}
 html.work-dark #work{background:#0E1412;color:#EDEFEA}
-html.work-dark .work-next a{border-top-color:rgba(237,239,234,.35)}
+html.work-dark .work-next a{border-color:rgba(217,164,65,.55);color:#EDEFEA}
+html.work-dark .work-next a:hover{border-color:#D9A441}
 html.work-dark .work-next .hand{color:#D9A441}
 html.work-dark .work-next a > span:last-child{color:#8E9C95}
-html.work-dark .work-next a:hover b{color:#A9C6B6}
+
 html.work-dark .work-next{margin-top:0;padding-top:clamp(28px,3vw,40px)}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Thanida Boonkangvan", "url": "https://thanidabkv.github.io/", "image": "https://thanidabkv.github.io/images/film/01.jpg", "jobTitle": "Brand Strategist & Designer", "description": "Public relations student at Syracuse University's Newhouse School with a minor in architecture, working in brand strategy, bilingual Thai/English PR, content strategy and graphic design.", "email": "mailto:thanidabkv@gmail.com", "alumniOf": {"@type": "CollegeOrUniversity", "name": "Syracuse University, S.I. Newhouse School of Public Communications"}, "address": {"@type": "PostalAddress", "addressLocality": "Syracuse", "addressRegion": "NY", "addressCountry": "US"}, "knowsLanguage": ["Thai", "English", "Korean", "Chinese"], "knowsAbout": ["Public relations", "Brand strategy", "Graphic design", "Content strategy", "Bilingual communications", "KOL and influencer marketing", "Film photography", "Architecture"], "sameAs": ["https://www.linkedin.com/in/thanidabkv", "https://app.joinhandshake.com/profiles/thanidabkv"]}</script>
@@ -653,8 +660,8 @@ html.work-dark .work-next{margin-top:0;padding-top:clamp(28px,3vw,40px)}
       </article>
     </div>
     <div class="work-next">
-      <a href="#archive"><span class="hand">the other 23 live here</span><b>Walk through the archive</b><span>31 projects, one floor per category →</span></a>
-      <a href="board.html"><span class="hand">or all at once</span><b>See everything on the board</b><span>Every project, pinned up with magnets →</span></a>
+      <a href="#archive"><span class="hand">the other 23 live here</span><b>Walk through the archive</b><span>31 projects, one floor per category</span></a>
+      <a href="board.html"><span class="hand">or all at once</span><b>See everything on the board</b><span>Every project, pinned up with magnets</span></a>
     </div>
   </div>
 </section>
