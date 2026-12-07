@@ -1199,7 +1199,7 @@ window.PROJECTS = [
     1600
    ],
    [
-    "images/atsa-ual.png",
+    "images/atsa-ual.jpg",
     1388,
     1840
    ],
