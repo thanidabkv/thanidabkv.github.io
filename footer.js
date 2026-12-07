@@ -7,7 +7,7 @@
     + '.site-foot .sf-wrap{max-width:1240px;margin:0 auto;padding:clamp(40px,5vw,64px) clamp(16px,4vw,48px) 24px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 48px;align-items:end}'
     + '.site-foot .sf-lead{display:grid;gap:12px;grid-row:span 2}'
     + '.site-foot h2{color:#EDEFEA;margin:0;font:400 clamp(2.2rem,4.6vw,3.6rem)/.95 "EB Garamond","Adobe Garamond Pro",Garamond,Georgia,serif;letter-spacing:-.02em}'
-    + '.site-foot h2 em{color:#A9C6B6}'
+    + '.site-foot h2 em{font-style:normal;color:inherit;background:url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 200 20\' preserveAspectRatio=\'none\'%3E%3Cpath d=\'M3 12C42 5 84 15 122 9S180 6 197 10\' fill=\'none\' stroke=\'%23A9C6B6\' stroke-width=\'3.2\' stroke-linecap=\'round\' vector-effect=\'non-scaling-stroke\'/%3E%3Cpath d=\'M14 16C66 11 132 16 188 12\' fill=\'none\' stroke=\'%23A9C6B6\' stroke-width=\'1.8\' stroke-linecap=\'round\' opacity=\'.55\' vector-effect=\'non-scaling-stroke\'/%3E%3C/svg%3E") left 100%/100% .28em no-repeat;padding-bottom:.08em}'
     + '.site-foot p{margin:0;max-width:44ch;font-size:1rem;line-height:1.6;color:#EDEFEA;opacity:.8}'
     + '.site-foot .sf-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}'
     + '.site-foot .sf-btn{display:inline-flex;align-items:center;padding:13px 24px;border:1px solid #EDEFEA;border-radius:999px;color:#EDEFEA;text-decoration:none;font-size:.95rem;font-weight:500;transition:background .25s,border-color .25s,color .25s}'

@@ -106,8 +106,8 @@ a{color:inherit}
 .pour i{position:absolute;inset:0;clip-path:inset(100% 0 0 0)}
 .pour .a{background:var(--celadon)}
 .pour .b{background:var(--paper)}
-body.leaving .pour .a{animation:pour .85s cubic-bezier(.7,0,.2,1) forwards}
-body.leaving .pour .b{animation:pour .85s .22s cubic-bezier(.7,0,.2,1) forwards}
+body.leaving .pour .a{animation:pour .5s cubic-bezier(.7,0,.2,1) forwards}
+body.leaving .pour .b{animation:pour .5s .1s cubic-bezier(.7,0,.2,1) forwards}
 @keyframes pour{to{clip-path:inset(0 0 0 0)}}
 body.leaving .ch{animation:lift .6s cubic-bezier(.6,0,.3,1) forwards;animation-delay:calc(var(--i) * 18ms)}
 @keyframes lift{from{transform:none}to{transform:translateY(-110%)}}
@@ -202,7 +202,7 @@ function leave(href){
   document.body.classList.add('leaving');
   try{sessionStorage.setItem('arrive','1')}catch(e){}
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  setTimeout(function(){location.href=href}, reduce?50:1150);
+  setTimeout(function(){location.href=href}, reduce?50:620);
 }
 document.getElementById('enter').addEventListener('click',function(){leave('portfolio.html')});
 document.querySelectorAll('a[data-go]').forEach(function(a){a.addEventListener('click',function(e){
