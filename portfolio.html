@@ -331,7 +331,14 @@ html.has-reel .work-list{display:none}
 .reel-head{position:relative;max-width:var(--max);width:100%;margin:0 auto;padding:0 var(--gutter);display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
 .reel-head h2{margin:0;font:400 var(--step-3)/1 var(--display)}
 .reel-head h2 i{color:var(--glaze)}
-.reel-head .hand{color:var(--edge);font-size:1.5rem}
+.reel-go{display:flex;gap:10px;flex-wrap:wrap}
+.reel-go .go{position:relative;display:inline-flex;align-items:center;gap:10px;padding:11px 20px 11px 22px;border:1px solid color-mix(in srgb,currentColor 40%,transparent);border-radius:999px;
+  font:500 .9rem var(--body);letter-spacing:.02em;text-decoration:none;color:inherit;overflow:hidden;isolation:isolate;transition:color .3s,border-color .3s}
+.reel-go .go::before{content:"";position:absolute;inset:0;z-index:-1;background:#A9C6B6;transform:translateY(101%);transition:transform .45s cubic-bezier(.2,.75,.15,1)}
+.reel-go .go:hover::before,.reel-go .go:focus-visible::before{transform:none}
+.reel-go .go:hover,.reel-go .go:focus-visible{color:#0E1412;border-color:#A9C6B6}
+.reel-go .go span{transition:transform .45s cubic-bezier(.2,.75,.15,1)}
+.reel-go .go:hover span{transform:translateX(4px)}
 .reel-vp{align-self:center}
 #work{border-top:0}
 .reel::before{content:"";position:absolute;left:0;right:0;top:50%;transform:translateY(-60%);height:calc(var(--h,260px) * 2.2);background:radial-gradient(ellipse 60% 70% at 50% 55%,rgba(237,239,234,.11),transparent 72%);pointer-events:none}
@@ -535,7 +542,7 @@ html.work-dark .work-next{margin-top:0;padding-top:clamp(28px,3vw,40px)}
 <section id="work" class="panel" data-panel="work">
   <noscript><div class="wrap"><div class="sec-head"><h2>Selected <i>Work</i></h2><span class="mono">8 projects · 2022 — Present</span></div></div></noscript>
   <div class="reel" id="reel">
-    <div class="reel-head"><h2>Selected <i>Work</i></h2><span class="hand">8 frames, 2022 to now</span></div>
+    <div class="reel-head"><h2>Selected <i>Work</i></h2><nav class="reel-go" aria-label="More work"><a class="go" href="#archive">Walk through the archive <span aria-hidden="true">→</span></a><a class="go" href="board.html">See the board <span aria-hidden="true">→</span></a></nav></div>
     <div class="reel-vp" tabindex="0" aria-label="Film strip of selected projects. Use the arrow keys to move along it."><div class="reel-strip"></div></div>
     <div class="reel-foot">
       <div class="reel-cap" aria-live="polite"></div>
@@ -643,10 +650,6 @@ html.work-dark .work-next{margin-top:0;padding-top:clamp(28px,3vw,40px)}
           <div class="edge"><span class="mono">Bangkok — Syracuse</span><span class="mono">2022 — Present</span></div>
         </div>
       </article>
-    </div>
-    <div class="work-next">
-      <a href="#archive"><span class="hand">the other 23 live here</span><b>Walk through the archive</b><span>31 projects, one floor per category →</span></a>
-      <a href="board.html"><span class="hand">or all at once</span><b>See everything on the board</b><span>Every project, pinned up with magnets →</span></a>
     </div>
   </div>
 </section>
