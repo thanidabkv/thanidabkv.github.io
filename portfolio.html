@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500;1,700&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500;1,700&family=Hanken+Grotesk:wght@400;500;600&family=Architects+Daughter&family=Nanum+Pen+Script&display=swap">
 <style>
 /* Layout: an editorial "brand house" catalogue. Oversized Garamond name, then work as alternating spreads
    with film-edge style metadata, then the archive, about, and contact. Celadon (Thai Sangkhalok glaze) is the one accent. */
@@ -322,6 +322,156 @@ html.arriving .name span,html.arriving .name em,html.arriving .hero-fig{animatio
 .fun-pic{margin:0;overflow:hidden;border-radius:2px}
 .fun-pic img{width:100%}
 @media (max-width:900px){.portrait{grid-column:1/-1;grid-row:auto;max-width:360px}.about-grid .pull,.about-grid .facts,.purpose{grid-column:1/-1}}
+
+/* ---- Selected Work: a 35mm strip on a light table (reel.js) ---- */
+:root{--hand:"Nanum Pen Script","Bradley Hand",cursive;--arch:"Architects Daughter","Bradley Hand",cursive}
+html.has-reel .work-list{display:none}
+.reel{--edge:#D9A441;--film:#17110D;--grease:#E8513B;position:relative;background:#0E1412;color:#EDEFEA;padding:clamp(28px,4vw,48px) 0 clamp(28px,4vw,44px);overflow:hidden}
+.reel::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(var(--h,260px) * 1.9);background:radial-gradient(ellipse 60% 70% at 50% 55%,rgba(237,239,234,.11),transparent 72%);pointer-events:none}
+html:not(.has-reel) .reel{display:none}
+.reel-vp{position:relative;overflow:hidden;cursor:grab;touch-action:pan-y;padding:calc(var(--h) * .22) 0;outline:none}
+.reel-vp:focus-visible{box-shadow:inset 0 0 0 2px var(--glaze)}
+.reel-vp.dragging{cursor:grabbing}
+.reel-strip{display:flex;width:max-content;will-change:transform}
+.reel .roll{display:flex;background:var(--film);padding:calc(var(--h) * .17) 0;position:relative;box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
+.reel .roll::before,.reel .roll::after{content:"";position:absolute;left:0;right:0;height:calc(var(--h) * .07);opacity:.85;border-radius:2px;
+  background:repeating-linear-gradient(90deg,transparent 0 calc(var(--h)*.06),#EDE6D8 calc(var(--h)*.06) calc(var(--h)*.12),transparent calc(var(--h)*.12) calc(var(--h)*.18))}
+.reel .roll::before{top:calc(var(--h) * .05)}
+.reel .roll::after{bottom:calc(var(--h) * .05)}
+.reel .cell{position:relative;flex:none;padding:0 calc(var(--h) * .05)}
+.reel .fr{display:block;position:relative;background:#000;cursor:pointer;text-decoration:none;color:inherit}
+.reel .fr img{display:block;height:var(--h);width:calc(var(--h) * 1.5);object-fit:cover;filter:saturate(.85) brightness(.92);transition:filter .4s}
+.reel .cell.on .fr img{filter:none}
+.reel .cell .no{position:absolute;bottom:calc(var(--h) * -.15);left:calc(var(--h) * .1);font:400 calc(var(--h) * .085)/1 var(--hand);color:var(--edge)}
+.reel .brand{position:absolute;top:calc(var(--h) * -.15);left:calc(var(--h) * .5);font:600 calc(var(--h) * .048)/1 var(--body);letter-spacing:.2em;color:var(--edge);opacity:.75}
+/* the grease-pencil circle a photographer draws around the keeper on a contact sheet */
+.reel .pick{position:absolute;left:calc(var(--h) * -.02);right:calc(var(--h) * -.02);top:calc(var(--h) * -.1);bottom:calc(var(--h) * -.1);pointer-events:none;
+  border:3px solid var(--grease);border-radius:46% 54% 50% 50% / 58% 44% 56% 42%;transform:rotate(-3deg) scale(.96);opacity:0;transition:opacity .35s,transform .45s cubic-bezier(.2,.7,.2,1)}
+.reel .cell.on .pick{opacity:.92;transform:rotate(-2deg) scale(1)}
+.reel .leader{flex:none;width:calc(var(--h) * 1.2);background:linear-gradient(90deg,#3a2a1c,var(--film));display:flex;align-items:flex-end;padding:0 0 6px 14px}
+.reel .leader span{font:600 calc(var(--h) * .045)/1 var(--body);letter-spacing:.2em;color:var(--edge);opacity:.6}
+.reel .leader.end{background:linear-gradient(90deg,var(--film),#3a2a1c)}
+/* the blank frame: fogged, unexposed, with a note written on it */
+.reel .blank .fr{width:calc(var(--h) * 1.5);height:var(--h);display:grid;place-content:center;gap:calc(var(--h) * .06);text-align:center;overflow:hidden;
+  background:radial-gradient(ellipse at 30% 40%,#5a3a20,#24170e 60%,#120c08)}
+.reel .blank .fog{position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,rgba(255,170,90,.28),transparent 50%)}
+.reel .blank .say{position:relative;font:400 calc(var(--h) * .13)/1.02 var(--hand);color:#F3E6CF}
+.reel .blank .go{position:relative;font:400 calc(var(--h) * .1)/1 var(--hand);color:var(--edge)}
+.reel .blank .fr:hover .go{color:#fff}
+.reel-foot{position:relative;max-width:var(--max);margin:clamp(8px,2vw,20px) auto 0;padding:0 var(--gutter);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.reel-cap{display:grid;gap:6px;min-height:170px;align-content:start;max-width:62ch}
+.reel-cap .no{font:400 1.5rem/1 var(--hand);color:var(--grease)}
+.reel-cap .role{color:var(--glaze);font-weight:500;font-size:.92rem}
+.reel-cap h3{margin:0;font:400 clamp(1.7rem,3.2vw,2.6rem)/1.05 var(--display)}
+.reel-cap p{margin:4px 0 0;color:#B9C3BE;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.reel-cap .meta{font-size:.85rem;color:#8E9C95}
+.reel-cap a{justify-self:start;margin-top:6px;color:#EDEFEA;font-weight:500;font-size:.95rem;text-decoration:none;border-bottom:2px solid var(--grease);padding-bottom:1px}
+.reel-cap a:hover{color:var(--edge)}
+.reel-ctrl{display:flex;align-items:center;gap:12px}
+.reel-ctrl button{width:46px;height:46px;border:1.5px solid rgba(237,239,234,.5);background:none;color:#EDEFEA;font-size:1.15rem;cursor:pointer;transition:background .2s,color .2s}
+.reel-ctrl button:hover{background:#EDEFEA;color:#0E1412}
+.hand{font-family:var(--hand);font-size:1.35rem;line-height:1}
+.reel-ctrl .hand{color:#8E9C95}
+.loupe{position:fixed;left:0;top:0;width:170px;height:170px;border-radius:50%;pointer-events:none;z-index:30;opacity:0;transform:translate(-50%,-50%) scale(.8);
+  transition:opacity .25s,transform .25s;background-repeat:no-repeat;border:6px solid #111;box-shadow:0 0 0 2px rgba(237,239,234,.5),0 20px 40px rgba(0,0,0,.6)}
+.loupe.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.work-next{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,40px);margin:clamp(36px,4vw,56px) 0 clamp(64px,8vw,104px)}
+.work-next a{display:grid;gap:4px;padding:22px 0 0;border-top:1.5px solid var(--ink);text-decoration:none}
+.work-next .hand{color:var(--celadon);font-size:1.5rem}
+.work-next b{font:400 clamp(1.6rem,2.8vw,2.3rem)/1.1 var(--display)}
+.work-next a > span:last-child{color:var(--muted);font-size:.95rem}
+.work-next a:hover b{color:var(--celadon)}
+@media (max-width:700px){
+  .reel-foot{grid-template-columns:1fr}
+  .reel-ctrl{order:-1}
+  .reel-cap{min-height:0}
+  .work-next{grid-template-columns:1fr}
+}
+
+/* ---- Archive: a building, one floor per category (plan.js) ---- */
+html.has-plan #archive .filters,html.has-plan #index{display:none}
+.plan-host{display:grid;grid-template-columns:210px minmax(0,1fr);grid-template-rows:auto 1fr;gap:28px clamp(24px,3vw,44px);align-items:start}
+.plan-host .floors{grid-column:1;grid-row:1}
+.plan-host .peek{grid-column:1;grid-row:2}
+.plan-host .plan{grid-column:2;grid-row:1/span 2}
+/* the floor picker is a little section drawing of the building, top floor first */
+.floors{display:grid;position:relative;padding-top:34px;font-family:var(--arch)}
+.floors::before{content:"";position:absolute;top:0;left:-6px;right:-6px;height:36px;background:var(--ink);clip-path:polygon(0 100%,50% 0,100% 100%,96% 100%,50% 8%,4% 100%)}
+.floors button{position:relative;display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:baseline;text-align:left;padding:12px 10px 10px;min-height:56px;
+  border:2px solid var(--ink);border-top-width:0;background:var(--paper);color:var(--ink);font:inherit;font-size:.95rem;line-height:1.15;cursor:pointer;transition:background .25s,color .25s}
+.floors button:first-of-type{border-top-width:2px}
+.floors button .lv{font-size:.8rem;color:var(--muted)}
+.floors button .ct{font-size:.85rem;color:var(--muted)}
+.floors button .here{display:none;font:400 1.25rem/1 var(--hand);color:var(--glaze);white-space:nowrap}
+.floors button:hover{background:color-mix(in srgb,var(--celadon) 12%,var(--paper))}
+.floors button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+.floors button[aria-selected="true"] .lv,.floors button[aria-selected="true"] .ct{color:var(--glaze)}
+.floors button[aria-selected="true"] .here{display:inline}
+.floors button[aria-selected="true"] .ct{display:none}
+.floors .ground{display:block;margin:0 -6px;padding-top:6px;border-top:3px double var(--ink);font-size:.78rem;color:var(--muted);text-align:center}
+.plan{position:relative;width:100%;background:var(--paper);
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:24px 24px;outline:1.5px solid var(--ink);outline-offset:10px}
+.plan svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.plan .wall{fill:none;stroke:var(--ink);stroke-linecap:square}
+.plan .wall.outer{stroke-width:9}
+.plan .wall.inner{stroke-width:4}
+.plan .door{fill:none;stroke:var(--ink);stroke-width:1.2}
+.plan .dim{fill:none;stroke:var(--muted);stroke-width:1.2}
+.plan .fill{fill:var(--ink)}
+.plan text{font-family:var(--arch);font-size:13px;fill:var(--muted)}
+.plan .tblk rect,.plan .tblk path{fill:none;stroke:var(--ink);stroke-width:1.2}
+.plan .tblk text{fill:var(--ink);font-size:12px}
+.plan .tblk .big{font-size:16px}
+.plan .annot{opacity:0;transition:opacity .6s 1s}
+.plan.drawn .annot{opacity:1}
+.plan .rooms{position:absolute;inset:0}
+.rm{position:absolute;display:block;overflow:hidden;text-decoration:none;color:var(--ink);padding:5px}
+.rm img{position:absolute;inset:5px;width:calc(100% - 10px);height:calc(100% - 10px);object-fit:cover;opacity:0;transition:opacity .45s}
+.rm::after{content:"";position:absolute;inset:5px;background:rgba(14,20,18,.45);opacity:0;transition:opacity .45s}
+.rm .code{position:absolute;inset:5px;display:grid;place-items:center;font:400 clamp(1.6rem,3vw,2.6rem) var(--hand);color:var(--celadon);opacity:.6}
+.rm.side-s .lbl{position:absolute;left:5px;right:5px;bottom:5px}
+.rm .lbl{position:relative;z-index:1;display:grid;gap:2px;padding:clamp(8px,1.3vw,16px);font-family:var(--arch);opacity:0;transform:translateY(6px);transition:color .3s}
+.plan.drawn .rm .lbl{animation:lbl .5s var(--d) both}
+.plan.still .rm .lbl{opacity:1;transform:none;animation:none}
+@keyframes lbl{to{opacity:1;transform:none}}
+.rm .no{font-size:.75rem;color:var(--muted)}
+.rm .nm{font-size:clamp(.8rem,1vw,.98rem);line-height:1.2;overflow-wrap:break-word;hyphens:auto}
+.rm .yr{font-size:.75rem;color:var(--muted)}
+.rm.on img,.rm:focus-visible img{opacity:1}
+.rm.on::after,.rm:focus-visible::after{opacity:1}
+.rm.noimg.on::after{opacity:.12}
+.rm.on .lbl,.rm.on .no,.rm.on .yr{color:#fff}
+.rm.noimg.on .lbl,.rm.noimg.on .no,.rm.noimg.on .yr{color:var(--ink)}
+.rm:focus-visible{outline:3px solid var(--celadon);outline-offset:-3px}
+@media (hover:none){.rm img{opacity:.85}.rm::after{opacity:.5}.rm .lbl,.rm .no,.rm .yr{color:#fff}.rm.noimg .lbl,.rm.noimg .no,.rm.noimg .yr{color:var(--ink)}.rm.noimg::after{opacity:0}}
+.peek{display:grid;gap:8px;align-content:start;padding-top:4px}
+.peek .pic{aspect-ratio:4/3;overflow:hidden;background:var(--paper-2);outline:1px solid var(--line);outline-offset:4px;margin-bottom:10px}
+.peek .pic img{width:100%;height:100%;object-fit:cover}
+.peek .pic.code{display:grid;place-items:center;font:400 2.6rem var(--hand);color:var(--celadon)}
+.peek .hand{color:var(--celadon);font-size:1.5rem}
+.peek h3{margin:0;font:400 clamp(1.5rem,2.2vw,2rem)/1.1 var(--display)}
+.peek p{margin:0;color:var(--muted);font-size:.95rem}
+.peek a{justify-self:start;margin-top:6px;font-weight:500;font-size:.95rem;text-decoration:none;color:var(--ink);border-bottom:2px solid var(--celadon)}
+.peek a:hover{color:var(--celadon)}
+.peek.empty{border-left:2px solid var(--ink);padding-left:16px}
+.plan-schedule{margin-top:clamp(48px,6vw,80px)}
+.plan-schedule h3{margin:0 0 12px;font:400 clamp(1.4rem,2.4vw,1.9rem)/1.1 var(--display);display:flex;gap:14px;align-items:baseline}
+.plan-schedule h3 .hand{color:var(--celadon);font-size:1.5rem}
+.plan-schedule table{width:100%;border-collapse:collapse;font-family:var(--arch)}
+.plan-schedule th,.plan-schedule td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);font-size:.92rem}
+.plan-schedule th{font-weight:400;color:var(--muted);font-size:.82rem;border-bottom:2px solid var(--ink)}
+.plan-schedule td.no{color:var(--muted);width:70px}
+.plan-schedule td a{text-decoration:none}
+.plan-schedule tr.on td a,.plan-schedule td a:hover{color:var(--celadon)}
+.plan-schedule td:last-child{width:110px;color:var(--muted)}
+@media (max-width:900px){
+  .plan-host{grid-template-columns:1fr;grid-template-rows:auto;gap:28px}
+  .plan-host .floors,.plan-host .plan{grid-column:1;grid-row:auto}
+  .plan-host .peek{display:none}
+  .floors{max-width:420px;width:100%;justify-self:center}
+  .floors button{min-height:46px;padding:10px}
+  .plan{outline-offset:6px}
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Thanida Boonkangvan", "url": "https://thanidabkv.github.io/", "image": "https://thanidabkv.github.io/images/film/01.jpg", "jobTitle": "Brand Strategist & Designer", "description": "Public relations student at Syracuse University's Newhouse School with a minor in architecture, working in brand strategy, bilingual Thai/English PR, content strategy and graphic design.", "email": "mailto:thanidabkv@gmail.com", "alumniOf": {"@type": "CollegeOrUniversity", "name": "Syracuse University, S.I. Newhouse School of Public Communications"}, "address": {"@type": "PostalAddress", "addressLocality": "Syracuse", "addressRegion": "NY", "addressCountry": "US"}, "knowsLanguage": ["Thai", "English", "Korean", "Chinese"], "knowsAbout": ["Public relations", "Brand strategy", "Graphic design", "Content strategy", "Bilingual communications", "KOL and influencer marketing", "Film photography", "Architecture"], "sameAs": ["https://www.linkedin.com/in/thanidabkv", "https://app.joinhandshake.com/profiles/thanidabkv"]}</script>
 <meta name="twitter:card" content="summary_large_image">
@@ -337,6 +487,7 @@ html.arriving .name span,html.arriving .name em,html.arriving .hero-fig{animatio
       <li><a class="l tab" href="#work" data-tab="work">Work</a></li>
       <li><a class="l tab" href="#archive" data-tab="archive">Archive</a></li>
       <li><a class="l tab" href="#about" data-tab="about">About</a></li>
+      <li><a class="l" href="board.html">Board</a></li>
       <li><a class="l" href="#contact">Contact</a></li>
     </ul>
   </div>
@@ -369,7 +520,17 @@ html.arriving .name span,html.arriving .name em,html.arriving .hero-fig{animatio
       <h2>Selected <i>Work</i></h2>
       <span class="mono">8 projects · 2022 — Present</span>
     </div>
+  </div>
 
+  <div class="reel" id="reel">
+    <div class="reel-vp" tabindex="0" aria-label="Film strip of selected projects. Use the arrow keys to move along it."><div class="reel-strip"></div></div>
+    <div class="reel-foot">
+      <div class="reel-cap" aria-live="polite"></div>
+      <div class="reel-ctrl"><button class="prev" type="button" aria-label="Previous frame">←</button><span class="hand">drag the film</span><button class="next" type="button" aria-label="Next frame">→</button></div>
+    </div>
+  </div>
+
+  <div class="wrap">
     <div class="work-list">
       <article class="proj">
         <a class="media-link" href="project.html#fragrance-club" aria-label="Open project"><figure class="media duo">
@@ -470,7 +631,10 @@ html.arriving .name span,html.arriving .name em,html.arriving .hero-fig{animatio
         </div>
       </article>
     </div>
-    <a class="more to-archive" href="#archive">See all 31 projects in the archive <span aria-hidden="true">→</span></a>
+    <div class="work-next">
+      <a href="#archive"><span class="hand">the other 23 live here</span><b>Walk through the archive</b><span>31 projects, one floor per category →</span></a>
+      <a href="board.html"><span class="hand">or all at once</span><b>See everything on the board</b><span>Every project, pinned up with magnets →</span></a>
+    </div>
   </div>
 </section>
 
@@ -479,7 +643,10 @@ html.arriving .name span,html.arriving .name em,html.arriving .hero-fig{animatio
   <div class="wrap arch-wrap">
     <div class="sec-head">
       <h2>The <i>Archive</i></h2>
+      <span class="mono">31 projects · 5 floors</span>
     </div>
+    <div class="plan-host" id="plan-host"></div>
+    <div class="plan-schedule" id="plan-schedule"></div>
     <div class="filters" role="group" aria-label="Filter the archive"><button class="chip" type="button" data-f="all" aria-pressed="true">All<span class="n">31</span></button><button class="chip" type="button" data-f="Brand Work" aria-pressed="false">Brand Work<span class="n">12</span></button><button class="chip" type="button" data-f="Spatial Design" aria-pressed="false">Spatial Design<span class="n">8</span></button><button class="chip" type="button" data-f="Photography" aria-pressed="false">Photography<span class="n">4</span></button><button class="chip" type="button" data-f="Mindfulness" aria-pressed="false">Mindfulness<span class="n">5</span></button><button class="chip" type="button" data-f="Coursework" aria-pressed="false">Coursework<span class="n">2</span></button></div>
       <ol class="sheet" id="index">
         <li data-c="Brand Work"><a href="project.html#student-council"><span class="fr"><img src="images/w/president-of-student-council/01.jpg" alt="" loading="lazy" style="object-position:50% 50%;transform-origin:50% 50%"></span><span class="edge"><span class="no">01</span><span class="k">Brand Work</span></span><span class="t">President, Student Council '24</span><span class="y">2022–2024</span></a></li>
@@ -611,6 +778,8 @@ html.arriving .name span,html.arriving .name em,html.arriving .hero-fig{animatio
   </div>
 </section>
 
+<script src="reel.js?v=20261207c"></script>
+<script src="plan.js?v=20261207d"></script>
 <script>
 document.getElementById('copy-email').addEventListener('click', function(){
   var b=this, t='thanidabkv@gmail.com';

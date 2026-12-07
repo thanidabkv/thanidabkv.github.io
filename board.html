@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Board · Thanida Boonkangvan</title>
+<meta name="description" content="Every project by Thanida Boonkangvan pinned to one magnet board: brand work, PR, spatial design, film photography, mindfulness work and coursework.">
+<meta property="og:title" content="The Board · Thanida Boonkangvan">
+<meta property="og:description" content="Every project, pinned up with magnets.">
+<meta property="og:image" content="https://thanidabkv.github.io/images/film/01.jpg">
+<meta property="og:url" content="https://thanidabkv.github.io/board.html">
+<link rel="canonical" href="https://thanidabkv.github.io/board.html">
+<link rel="icon" type="image/png" href="images/brand/favicon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="images/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Hanken+Grotesk:wght@400;500;600;700&family=Nanum+Pen+Script&display=swap">
+<style>
+/* Every project on one brushed-steel magnet board. Each is a print or polaroid held by a magnet or tape, with a paper label.
+   Drag anything to rearrange (the layout is remembered on this device); click without dragging to open the project. */
+:root{
+  --paper:#EDEFEA; --ink:#141B18; --muted:#58655F; --celadon:#3D6A58; --glaze:#A9C6B6;
+  --display:"EB Garamond","Adobe Garamond Pro",Garamond,Georgia,serif;
+  --body:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;
+  --hand:"Nanum Pen Script","Bradley Hand",cursive;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--celadon);outline-offset:3px}
+.bar{max-width:1440px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px clamp(16px,3vw,40px)}
+.bar a,.bar button{font:inherit;font-size:.9rem;text-decoration:none;color:var(--muted);background:none;border:0;cursor:pointer;padding:0}
+.bar a:hover,.bar button:hover{color:var(--ink)}
+.bar .r{display:flex;gap:22px}
+
+.stage{max-width:1440px;margin:0 auto;padding:0 clamp(16px,3vw,40px) 24px}
+/* brushed stainless: fine vertical grain, soft highlights, a cool grey base */
+.board{position:relative;display:grid;grid-template-columns:1.05fr repeat(3,1fr);grid-auto-rows:clamp(250px,21vw,300px);border-radius:3px;
+  background:
+    linear-gradient(100deg,rgba(255,255,255,0) 6%,rgba(255,255,255,.4) 24%,rgba(255,255,255,0) 41%,rgba(0,0,0,.05) 58%,rgba(255,255,255,.3) 78%,rgba(0,0,0,.06) 100%),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.045) 0 1px,rgba(0,0,0,.022) 1px 2px,rgba(255,255,255,0) 2px 3px),
+    linear-gradient(180deg,#c3c7c9,#a7acaf 40%,#b4b8bb 70%,#a9aeb1);
+  box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 -1px 0 rgba(0,0,0,.15) inset,0 40px 70px -30px rgba(20,27,24,.55),0 8px 18px rgba(20,27,24,.18)}
+.cell{position:relative;border-right:1px solid rgba(255,255,255,.55);border-bottom:1px solid rgba(255,255,255,.55);min-width:0}
+.cell.endcol{border-right:0}
+.cell.intro{grid-row:1/span 3}
+.cell.lastrow{border-bottom:0}
+.cell .k{position:absolute;top:14px;left:16px;right:16px;display:flex;justify-content:space-between;font:600 .62rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:rgba(20,27,24,.55);pointer-events:none}
+.cell.floor-start .k span:last-child{color:var(--ink)}
+.screw{position:absolute;width:12px;height:12px;border-radius:50%;transform:translate(-50%,-50%);z-index:1;pointer-events:none;
+  background:radial-gradient(circle at 35% 30%,#fff,#c9cdcf 40%,#8d9295 75%);box-shadow:0 1px 2px rgba(0,0,0,.35)}
+.screw::after{content:"";position:absolute;left:2px;right:2px;top:50%;height:1px;background:rgba(0,0,0,.35);transform:rotate(-30deg)}
+
+.intro .txt{position:absolute;left:clamp(18px,2.2vw,32px);right:clamp(18px,2vw,28px);top:56px;display:grid;gap:18px}
+.intro h1{margin:0;font-weight:400;line-height:.92;font-size:clamp(2.4rem,3.7vw,4.2rem);color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.12)}
+.intro h1 span{display:block;font-family:Georgia,"Times New Roman",serif;letter-spacing:-.02em}
+.intro h1 em{display:block;font-family:var(--display);font-style:italic;color:#fff}
+.intro p{margin:0;font-size:.92rem;line-height:1.55;color:rgba(20,27,24,.78);max-width:30ch}
+.intro .links{display:flex;gap:18px;flex-wrap:wrap;font-size:.88rem}
+.intro .links a{text-underline-offset:4px;color:rgba(20,27,24,.8)}
+.intro .links a:hover{color:var(--ink)}
+.intro .scrawl{font:400 1.7rem/1.05 var(--hand);color:#2c3a34;transform:rotate(-3deg);transform-origin:left;max-width:16ch}
+.legend{display:grid;gap:6px;margin:0;padding:0;list-style:none;font-size:.8rem;color:rgba(20,27,24,.7)}
+.legend a{text-decoration:none}
+.legend a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.legend b{font-weight:600;color:var(--ink);margin-right:6px}
+
+.obj{position:absolute;left:50%;top:50%;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;
+  transform:translate(calc(-50% + var(--dx,0px)),calc(-50% + var(--dy,0px))) rotate(var(--r,0deg));transition:filter .25s;filter:drop-shadow(0 6px 8px rgba(20,27,24,.28)) drop-shadow(0 1px 1px rgba(20,27,24,.2))}
+.obj:hover{filter:drop-shadow(0 14px 16px rgba(20,27,24,.3)) drop-shadow(0 2px 2px rgba(20,27,24,.2))}
+.obj.grab{cursor:grabbing;filter:drop-shadow(0 24px 24px rgba(20,27,24,.32)) drop-shadow(0 3px 3px rgba(20,27,24,.2))}
+.obj img{display:block;pointer-events:none;-webkit-user-drag:none;object-fit:cover}
+.print{background:#fbfbf8;padding:7px}
+.print img{width:var(--w);aspect-ratio:4/3}
+.print.tall img{aspect-ratio:3/4}
+.polaroid{background:#fbfbf8;padding:8px 8px 30px}
+.polaroid img{width:var(--w);aspect-ratio:1/1}
+.polaroid .cap{position:absolute;left:10px;right:10px;bottom:6px;font:400 1.05rem/1 var(--hand);color:#3b3f3d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card{width:var(--w);background:#f7f4ec;padding:10px 12px 12px;font-family:var(--body)}
+.card small{display:block;font-size:.56rem;color:#6b716d;margin-bottom:4px}
+.card b{display:block;font:700 .9rem/1.15 var(--body);letter-spacing:-.01em;color:var(--ink)}
+.card.lilac{background:#e4dcf2}
+.card.mint{background:#dbe9e1}
+.card.butter{background:#f4ecc9}
+.card.blush{background:#f3dcd6}
+/* an index card with ruled lines, for coursework with no photo */
+.index{width:var(--w);aspect-ratio:5/3;background:#fdfcf7;padding:14px 16px;display:grid;align-content:start;gap:6px;
+  background-image:linear-gradient(transparent 27px,#e8b4b0 27px 28px,transparent 28px),repeating-linear-gradient(transparent 0 21px,#cfdbe6 21px 22px);background-position:0 0,0 28px}
+.index b{font:400 2rem/1 var(--hand);color:#2a4e86}
+.index span{font:400 1.15rem/1.1 var(--hand);color:#2f3532}
+.magnet{position:absolute;width:24px;height:24px;border-radius:50%;left:var(--mx,50%);top:-10px;transform:translateX(-50%);
+  background:radial-gradient(circle at 34% 30%,#fff 0 12%,var(--mc,#d8dcde) 34%,color-mix(in srgb,var(--mc,#d8dcde) 55%,#000) 100%);box-shadow:0 3px 5px rgba(0,0,0,.35)}
+.tape{position:absolute;width:62px;height:19px;top:-9px;left:var(--mx,50%);transform:translateX(-50%) rotate(-4deg);background:rgba(240,232,205,.8);box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.note{width:var(--w);aspect-ratio:1/1;background:#fff3a6;padding:16px;display:grid;align-content:space-between;text-decoration:none;color:var(--ink)}
+.note.pink{background:#ffd3dc}
+.note b{font:400 1.45rem/1 var(--hand)}
+.note span{font:400 1.2rem/1 var(--hand);color:#5c635f}
+
+.hint{max-width:1440px;margin:0 auto;padding:14px clamp(16px,3vw,40px) 48px;font:400 1.4rem/1.2 var(--hand);color:var(--muted)}
+
+@media (max-width:980px){
+  .board{grid-template-columns:repeat(2,1fr);grid-template-rows:auto;grid-auto-rows:280px}
+  .cell.intro{grid-column:1/-1;grid-row:auto;height:auto;min-height:0}
+  .cell.endcol{border-right:1px solid rgba(255,255,255,.55)}
+  .cell:nth-child(2n+1):not(.intro){border-right:0}
+  .intro .txt{position:static;padding:52px 20px 28px}
+  .screw{display:none}
+}
+@media (max-width:560px){
+  .board{grid-template-columns:1fr;grid-auto-rows:300px}
+  .cell:not(.intro){border-right:0!important}
+  .obj{--dx:0px!important;--dy:0px!important;cursor:pointer}
+}
+@media (prefers-reduced-motion: reduce){.obj{transition:none}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a href="portfolio.html#work">← Back to portfolio</a>
+  <div class="r"><button type="button" id="tidy">Tidy the board</button><a href="portfolio.html#contact">Contact</a></div>
+</header>
+<main class="stage">
+  <div class="board" id="board" aria-label="Magnet board of every project">
+    <noscript><p style="padding:24px">Every project is listed in the <a href="portfolio.html#archive">archive</a>.</p></noscript>
+  </div>
+</main>
+<p class="hint">Drag the prints and labels around, it remembers. Click one to open it.</p>
+
+<script>
+window.BOARD = [
+{
+"id": "student-council",
+"c": "Brand Work",
+"t": "President, Student Council '24",
+"y": "2022–2024",
+"img": "images/thumbs/student-council.jpg",
+"pos": "50% 50%",
+"code": ""
+},
+{
+"id": "asb-extracurriculars",
+"c": "Brand Work",
+"t": "Leadership & Extracurriculars, ASB",
+"y": "2022–2024",
+"img": "images/thumbs/asb-extracurriculars.jpg",
+"pos": "50.8% 49.3%",
+"code": ""
+},
+{
+"id": "atsa",
+"c": "Brand Work",
+"t": "Association of Thai Students in America",
+"y": "2025–2026",
+"img": "images/thumbs/atsa.jpg",
+"pos": "48.8% 49.0%",
+"code": ""
+},
+{
+"id": "khanom-jeen-meung-khon",
+"c": "Brand Work",
+"t": "Khanom Jeen Meung Khon",
+"y": "2021–Now",
+"img": "images/thumbs/khanom-jeen-meung-khon.jpg",
+"pos": "50% 50%",
+"code": ""
+},
+{
+"id": "fragrance-club",
+"c": "Brand Work",
+"t": "The Fragrance Club",
+"y": "2025–2026",
+"img": "images/thumbs/fragrance-club.jpg",
+"pos": "50.0% 46.0%",
+"code": ""
+},
+{
+"id": "mi-clair",
+"c": "Brand Work",
+"t": "Mi Clair Nails",
+"y": "2024",
+"img": "images/thumbs/mi-clair.jpg",
+"pos": "99.4% 22.3%",
+"code": ""
+},
+{
+"id": "asb-cultural-events",
+"c": "Brand Work",
+"t": "Cultural Event Direction, ASB",
+"y": "2022–2024",
+"img": "images/thumbs/asb-cultural-events.jpg",
+"pos": "9.9% 15.7%",
+"code": ""
+},
+{
+"id": "vivaldi-pr",
+"c": "Brand Work",
+"t": "Vivaldi Public Relations",
+"y": "2025",
+"img": "images/thumbs/vivaldi-pr.jpg",
+"pos": "50.8% 49.2%",
+"code": ""
+},
+{
+"id": "first-global-robotics",
+"c": "Brand Work",
+"t": "FIRST Global Robotics, Geneva",
+"y": "2022",
+"img": "images/thumbs/first-global-robotics.jpg",
+"pos": "0.0% 31.4%",
+"code": ""
+},
+{
+"id": "mine-soap",
+"c": "Brand Work",
+"t": "MINE Soap",
+"y": "2024–2025",
+"img": "images/thumbs/mine-soap.jpg",
+"pos": "25.4% 41.6%",
+"code": ""
+},
+{
+"id": "engerra",
+"c": "Brand Work",
+"t": "Engerra Handmade Bags",
+"y": "2020–2021",
+"img": "images/thumbs/engerra.jpg",
+"pos": "32.0% 41.4%",
+"code": ""
+},
+{
+"id": "syracuse-extracurricular",
+"c": "Brand Work",
+"t": "Lunar New Year 2026, Syracuse University",
+"y": "2026",
+"img": "images/thumbs/syracuse-extracurricular.jpg",
+"pos": "0.0% 31.9%",
+"code": ""
+},
+{
+"id": "creel-house",
+"c": "Spatial Design",
+"t": "Creel House",
+"y": "2023",
+"img": "images/thumbs/creel-house.jpg",
+"pos": "0.0% 48.8%",
+"code": ""
+},
+{
+"id": "buddha-stand",
+"c": "Spatial Design",
+"t": "Buddha Stand",
+"y": "2022",
+"img": "images/thumbs/buddha-stand.jpg",
+"pos": "27.4% 40.5%",
+"code": ""
+},
+{
+"id": "urban-flow",
+"c": "Spatial Design",
+"t": "Urban Flow",
+"y": "2025",
+"img": "images/thumbs/urban-flow.jpg",
+"pos": "92.4% 8.3%",
+"code": ""
+},
+{
+"id": "flw",
+"c": "Spatial Design",
+"t": "FLW: Herbert Jacobs House",
+"y": "2024",
+"img": "images/thumbs/flw.jpg",
+"pos": "25.3% 50.3%",
+"code": ""
+},
+{
+"id": "syracuse-architecture",
+"c": "Spatial Design",
+"t": "Syracuse School of Architecture",
+"y": "2024–2025",
+"img": "images/thumbs/syracuse-architecture.jpg",
+"pos": "50.6% 53.2%",
+"code": ""
+},
+{
+"id": "notre-dame-buttress",
+"c": "Spatial Design",
+"t": "Notre Dame Flying Buttress Study",
+"y": "2022",
+"img": "images/thumbs/notre-dame-buttress.jpg",
+"pos": "0.0% 26.3%",
+"code": ""
+},
+{
+"id": "kings-college-parking",
+"c": "Spatial Design",
+"t": "King's College Bangkok Parking Expansion",
+"y": "2022",
+"img": "images/thumbs/kings-college-parking.jpg",
+"pos": "88.4% 30.0%",
+"code": ""
+},
+{
+"id": "veranda-resort",
+"c": "Spatial Design",
+"t": "Veranda Resort Phuket",
+"y": "2022",
+"img": "images/thumbs/veranda-resort.jpg",
+"pos": "0.0% 54.1%",
+"code": ""
+},
+{
+"id": "digital-camera",
+"c": "Photography",
+"t": "Digital Camera",
+"y": "",
+"img": "images/thumbs/digital-camera.jpg",
+"pos": "53.1% 0.0%",
+"code": ""
+},
+{
+"id": "film-camera",
+"c": "Photography",
+"t": "Film Camera",
+"y": "2022–Now",
+"img": "images/thumbs/film-camera.jpg",
+"pos": "0.0% 34.7%",
+"code": ""
+},
+{
+"id": "analog-research",
+"c": "Photography",
+"t": "The Resurgence of Analog",
+"y": "",
+"img": "images/thumbs/analog-research.jpg",
+"pos": "100.0% 34.5%",
+"code": ""
+},
+{
+"id": "linda-mccartney",
+"c": "Photography",
+"t": "Linda McCartney Case Study",
+"y": "",
+"img": "images/thumbs/linda-mccartney.jpg",
+"pos": "53.2% 19.7%",
+"code": ""
+},
+{
+"id": "mindfulness-camp",
+"c": "Mindfulness",
+"t": "Teacher Assistant, Children's Mindfulness Camp",
+"y": "2023",
+"img": "images/thumbs/mindfulness-camp.jpg",
+"pos": "69.2% 35.4%",
+"code": ""
+},
+{
+"id": "ministry-of-education-visit",
+"c": "Mindfulness",
+"t": "Ministry of Education Mindfulness Program Visit",
+"y": "2023",
+"img": "images/thumbs/ministry-of-education-visit.jpg",
+"pos": "78.2% 82.9%",
+"code": ""
+},
+{
+"id": "mindfulness-leadership-showcase",
+"c": "Mindfulness",
+"t": "Mindfulness Leadership Showcase",
+"y": "2023",
+"img": "images/thumbs/mindfulness-leadership-showcase.jpg",
+"pos": "33.5% 44.7%",
+"code": ""
+},
+{
+"id": "raja-prachanukroh-workshop",
+"c": "Mindfulness",
+"t": "Raja Prachanukroh Mindfulness Workshop",
+"y": "2023",
+"img": "images/thumbs/raja-prachanukroh-workshop.jpg",
+"pos": "43.4% 75.5%",
+"code": ""
+},
+{
+"id": "steps-of-mindfulness",
+"c": "Mindfulness",
+"t": "The Steps of Mindfulness",
+"y": "2023–2024",
+"img": "images/thumbs/steps-of-mindfulness.jpg",
+"pos": "100.0% 48.3%",
+"code": ""
+},
+{
+"id": "prl-214",
+"c": "Coursework",
+"t": "PRL 214: Writing for PR: Media and Message",
+"y": "Fall 2026",
+"img": "",
+"pos": "",
+"code": "PRL 214"
+},
+{
+"id": "vis-207",
+"c": "Coursework",
+"t": "VIS 207: Introduction to Graphic Design",
+"y": "Fall 2026",
+"img": "",
+"pos": "",
+"code": "VIS 207"
+}
+];
+(function(){
+  var P = window.BOARD, board = document.getElementById('board');
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  // a small seeded random, so every visitor sees the same messy-but-tidy board
+  function rnd(i, k){ var x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); }
+  var MAG = ['#d94f3d','#3D6A58','#e7b93c','#2f5fb3','#d8dcde','#e48aa3','#141B18'], CARD = ['','lilac','mint','butter','blush'];
+  var KIND = ['print','polaroid','print','print tall','polaroid','print'];
+  var FLOORS = {}; P.forEach(function(p){ FLOORS[p.c] = (FLOORS[p.c] || 0) + 1; });
+
+  var cells = [];
+  cells.push('<section class="cell intro"><div class="k"><span>01</span><span>Index</span></div><div class="txt">'
+    + '<h1><span>Thanida</span><em>Boonkangvan</em></h1>'
+    + '<p class="scrawl">everything I\'ve made since 2020, on one wall</p>'
+    + '<p>Brand strategist and designer studying public relations at Syracuse University, with a minor in architecture. ' + P.length + ' projects, pinned up.</p>'
+    + '<ul class="legend">' + Object.keys(FLOORS).map(function(c){ return '<li><a href="#' + c.replace(/\s+/g, '-').toLowerCase() + '"><b>' + FLOORS[c] + '</b>' + esc(c) + '</a></li>'; }).join('') + '</ul>'
+    + '<div class="links"><a href="portfolio.html#contact">Contact</a><a href="resume.pdf">Resume</a><a href="portfolio.html#archive">The archive</a></div></div></section>');
+
+  var lastCat = '';
+  P.forEach(function(p, i){
+    var kind = p.img ? KIND[i % KIND.length] : 'index', pol = kind === 'polaroid';
+    var w = kind === 'index' ? .7 : pol ? .46 + rnd(i, 1) * .06 : kind === 'print tall' ? .4 : .56 + rnd(i, 1) * .08;
+    var px = Math.round((rnd(i, 2) - .5) * 18), py = -8 - Math.round(rnd(i, 3) * 6), pr = Math.round((rnd(i, 4) - .5) * 9);
+    var right = rnd(i, 5) > .5, lx = right ? 18 + Math.round(rnd(i, 6) * 6) : -18 - Math.round(rnd(i, 6) * 6), ly = 22 + Math.round(rnd(i, 7) * 6), lr = Math.round((rnd(i, 8) - .5) * 10);
+    var fix = rnd(i, 9) > .62 ? '<i class="tape"></i>' : '<i class="magnet" style="--mc:' + MAG[i % MAG.length] + ';--mx:' + (40 + Math.round(rnd(i, 10) * 20)) + '%"></i>';
+    var href = 'project.html#' + p.id, first = p.c !== lastCat; lastCat = p.c;
+    var body = kind === 'index'
+      ? '<b>' + esc(p.code) + '</b><span>' + esc(p.t.replace(/^[A-Z]+ \d+:\s*/, '')) + '</span>'
+      : '<img src="' + p.img + '" alt="' + esc(p.t) + '" style="object-position:' + p.pos + '" loading="lazy">' + (pol ? '<span class="cap">' + esc(p.t) + '</span>' : '');
+    var photo = '<div class="obj ' + kind + '" data-id="p-' + p.id + '" data-go="' + href + '" style="--w:calc(var(--cw) * ' + w.toFixed(3) + ');--r:' + pr + 'deg;left:calc(50% + ' + px + '%);top:calc(50% + ' + py + '%)" tabindex="0" role="link" aria-label="Open ' + esc(p.t) + '">' + fix + body + '</div>';
+    var label = pol || kind === 'index' ? '' : '<div class="obj card ' + CARD[i % CARD.length] + '" data-id="l-' + p.id + '" data-go="' + href + '" style="--w:calc(var(--cw) * .46);--r:' + lr + 'deg;left:calc(50% + ' + lx + '%);top:calc(50% + ' + ly + '%)" aria-hidden="true"><small>' + esc(p.c) + (p.y ? ' · ' + esc(p.y) : '') + '</small><b>' + esc(p.t) + '</b></div>';
+    cells.push('<section class="cell' + (first ? ' floor-start" id="' + p.c.replace(/\s+/g, '-').toLowerCase() : '') + '"><div class="k"><span>' + String(i + 2).padStart(2, '0') + '</span><span>' + esc(p.c) + '</span></div>' + photo + label + '</section>');
+  });
+  var n = P.length + 2;
+  cells.push('<section class="cell"><div class="k"><span>' + n + '</span><span>Free spot</span></div>'
+    + '<a class="obj note pink" data-id="free" data-go="portfolio.html#contact" href="portfolio.html#contact" style="--w:calc(var(--cw) * .5);--r:4deg;top:calc(50% - 4%)" draggable="false"><i class="tape"></i><b>this spot\'s free. your project?</b><span>let\'s work together →</span></a></section>');
+  cells.push('<section class="cell"><div class="k"><span>' + (n + 1) + '</span><span>Note</span></div>'
+    + '<a class="obj note" data-id="note" data-go="mailto:thanidabkv@gmail.com" href="mailto:thanidabkv@gmail.com" style="--w:calc(var(--cw) * .5);--r:-3deg" draggable="false"><i class="magnet" style="--mc:#3D6A58"></i><b>working on something? leave me a note</b><span>thanidabkv@gmail.com</span></a></section>');
+  board.innerHTML = cells.join('');
+
+  // grid edges: which cells sit in the last column / last row (for the seams), recomputed with the layout
+  function edges(){
+    var list = [].slice.call(board.querySelectorAll('.cell')), b = board.getBoundingClientRect();
+    list.forEach(function(c){ var r = c.getBoundingClientRect(); c.classList.toggle('endcol', b.right - r.right < 3); c.classList.toggle('lastrow', b.bottom - r.bottom < 3); });
+  }
+  function screws(){
+    board.querySelectorAll('.screw').forEach(function(s){ s.remove(); });
+    if (innerWidth <= 980) return;
+    var b = board.getBoundingClientRect(), pts = {};
+    board.querySelectorAll('.cell:not(.intro)').forEach(function(c){ var r = c.getBoundingClientRect(); [[r.left, r.top], [r.right, r.top], [r.left, r.bottom], [r.right, r.bottom]].forEach(function(p){ pts[Math.round(p[0] - b.left) + ',' + Math.round(p[1] - b.top)] = 1; }); });
+    Object.keys(pts).forEach(function(k){ var xy = k.split(',').map(Number), s = document.createElement('i'); s.className = 'screw';
+      s.style.left = (xy[0] + (xy[0] < 4 ? 14 : xy[0] > b.width - 4 ? -14 : 0)) + 'px'; s.style.top = (xy[1] + (xy[1] < 4 ? 14 : xy[1] > b.height - 4 ? -14 : 0)) + 'px'; board.appendChild(s); });
+  }
+  function sizeVars(){ var c = board.querySelector('.cell:not(.intro)'); board.style.setProperty('--cw', c.getBoundingClientRect().width + 'px'); }
+
+  var KEY = 'tb-board-v2', saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+  function apply(){
+    var bw = board.getBoundingClientRect().width;
+    board.querySelectorAll('.obj').forEach(function(o){ var s = saved[o.dataset.id]; o.style.setProperty('--dx', s ? s[0] * bw + 'px' : '0px'); o.style.setProperty('--dy', s ? s[1] * bw + 'px' : '0px'); });
+  }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} }
+  function layout(){ sizeVars(); edges(); apply(); screws(); }
+  addEventListener('resize', layout); addEventListener('load', layout); layout();
+
+  var z = 10, drag = null, canDrag = function(){ return innerWidth > 560; };
+  board.addEventListener('pointerdown', function(e){
+    var o = e.target.closest('.obj'); if (!o || !canDrag() || e.button) return;
+    e.preventDefault(); o.setPointerCapture(e.pointerId);
+    var s = saved[o.dataset.id] || [0, 0], bw = board.getBoundingClientRect().width;
+    drag = { o: o, x: e.clientX, y: e.clientY, dx: s[0] * bw, dy: s[1] * bw, bw: bw, moved: 0 };
+    o.style.zIndex = ++z; o.classList.add('grab');
+  });
+  board.addEventListener('pointermove', function(e){
+    if (!drag) return;
+    var mx = e.clientX - drag.x, my = e.clientY - drag.y; drag.moved = Math.max(drag.moved, Math.abs(mx) + Math.abs(my));
+    drag.o.style.setProperty('--dx', (drag.dx + mx) + 'px'); drag.o.style.setProperty('--dy', (drag.dy + my) + 'px');
+  });
+  board.addEventListener('pointerup', function(e){
+    if (!drag) return; var d = drag; drag = null; d.o.classList.remove('grab');
+    if (d.moved < 5) { go(d.o); return; }
+    saved[d.o.dataset.id] = [(d.dx + e.clientX - d.x) / d.bw, (d.dy + e.clientY - d.y) / d.bw]; save();
+  });
+  board.addEventListener('pointercancel', function(){ if (drag) { drag.o.classList.remove('grab'); drag = null; apply(); } });
+  // links on the board are opened by go(), so a drag never follows them by accident
+  board.addEventListener('click', function(e){ var a = e.target.closest('a.obj'); if (a && canDrag()) e.preventDefault(); if (!canDrag()) { var o = e.target.closest('.obj'); if (o && !a) go(o); } });
+  function go(o){ location.href = o.dataset.go; }
+  board.addEventListener('keydown', function(e){ var o = e.target.closest('.obj'); if (o && e.key === 'Enter') go(o); });
+  document.getElementById('tidy').onclick = function(){ saved = {}; save(); apply(); };
+})();
+</script>
+</body>
+</html>
