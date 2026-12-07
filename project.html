@@ -202,6 +202,7 @@ h1{grid-column:1/span 9;margin:12px 0 0;font-family:var(--display);font-weight:4
       <li><a href="portfolio.html#work">Work</a></li>
       <li><a href="portfolio.html#archive">Archive</a></li>
       <li class="hide-s"><a href="portfolio.html#about">About</a></li>
+      <li class="hide-s"><a href="board.html">Board</a></li>
       <li><a href="portfolio.html#contact">Contact</a></li>
     </ul>
   </div>
@@ -318,8 +319,7 @@ h1{grid-column:1/span 9;margin:12px 0 0;font-family:var(--display);font-weight:4
     }
     (p.sections || []).forEach(function(sec){ h += story(sec); });
     h += '<nav class="pager" aria-label="More projects"><a class="prev" href="project.html#'+prev.id+'"><span class="small">← Previous</span><strong>'+esc(prev.title)+'</strong></a><a class="next" href="project.html#'+next.id+'"><span class="small">Next →</span><strong>'+esc(next.title)+'</strong></a></nav>';
-    h += '<div class="to-top-wrap"><button class="to-top" type="button">Back to top ↑</button></div>';
-    h += '<div class="foot small"><a href="portfolio.html#archive">← Back to the archive</a><span>© 2026 Thanida Boonkangvan</span></div>';
+    h += '<div class="foot small"><a href="portfolio.html#archive">← Back to the archive</a></div>';
     page.innerHTML = h;
     scrollTo(0,0);
   }
@@ -339,5 +339,6 @@ h1{grid-column:1/span 9;margin:12px 0 0;font-family:var(--display);font-weight:4
   render();
 })();
 </script>
+<script src="/footer.js?v=20261207b"></script>
 </body>
 </html>
