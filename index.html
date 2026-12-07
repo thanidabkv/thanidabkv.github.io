@@ -115,6 +115,14 @@ body.leaving .desc,body.leaving .enter,body.leaving .top,body.leaving .bottom{tr
   .enter{margin-left:0}
   .name{font-size:clamp(2.8rem,15vw,4.5rem)}
 }
+
+/* Project trail: covers from the archive follow the cursor and fade, a contact sheet you draw with the mouse */
+.trail{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.trail img{position:absolute;left:0;top:0;width:clamp(140px,13vw,210px);height:auto;transform:translate(-50%,-50%) scale(.85);opacity:0;
+  box-shadow:0 18px 40px rgba(0,0,0,.35);transition:opacity .35s ease,transform .6s cubic-bezier(.2,.75,.15,1);will-change:transform,opacity}
+.trail img.on{opacity:.95;transform:translate(-50%,-50%) scale(1)}
+.trail img.off{opacity:0;transform:translate(-50%,-50%) scale(.92);transition:opacity .7s ease,transform .7s ease}
+body.leaving .trail{transition:opacity .35s;opacity:0}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Thanida Boonkangvan", "url": "https://thanidabkv.github.io/", "image": "https://thanidabkv.github.io/images/film/01.jpg", "jobTitle": "Brand Strategist & Designer", "description": "Public relations student at Syracuse University's Newhouse School with a minor in architecture, working in brand strategy, bilingual Thai/English PR, content strategy and graphic design.", "email": "mailto:thanidabkv@gmail.com", "alumniOf": {"@type": "CollegeOrUniversity", "name": "Syracuse University, S.I. Newhouse School of Public Communications"}, "address": {"@type": "PostalAddress", "addressLocality": "Syracuse", "addressRegion": "NY", "addressCountry": "US"}, "knowsLanguage": ["Thai", "English", "Korean", "Chinese"], "knowsAbout": ["Public relations", "Brand strategy", "Graphic design", "Content strategy", "Bilingual communications", "KOL and influencer marketing", "Film photography", "Architecture"], "sameAs": ["https://www.linkedin.com/in/thanidabkv", "https://app.joinhandshake.com/profiles/thanidabkv"]}</script>
 </head>
@@ -123,6 +131,7 @@ body.leaving .desc,body.leaving .enter,body.leaving .top,body.leaving .bottom{tr
   <div class="photo" aria-hidden="true"><img src="images/film/01.jpg" alt=""></div>
   <div class="glow" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
+  <div class="trail" aria-hidden="true"></div>
 
   <div class="top">
     <span class="brand"><span class="tb" role="img" aria-label="tb monogram"></span><span class="mono">Portfolio · 2026</span></span>
@@ -152,6 +161,24 @@ document.querySelectorAll('.name .l1, .name .l2').forEach(function(line){
 // Glow follows the pointer, slowly
 var glow=document.querySelector('.glow');
 addEventListener('pointermove',function(e){glow.style.setProperty('--gx',e.clientX+'px');glow.style.setProperty('--gy',e.clientY+'px')});
+// Project trail: on a mouse or trackpad, project covers drop where the cursor goes and fade out
+(function(){
+  if(!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var layer=document.querySelector('.trail'), srcs=[], k=0, last=null, live=[];
+  for(var i=1;i<=16;i++){var src='images/trail/'+(i<10?'0':'')+i+'.jpg';srcs.push(src);(new Image()).src=src;}
+  addEventListener('pointermove',function(e){
+    if(e.pointerType!=='mouse'||document.body.classList.contains('leaving')) return;
+    var x=e.clientX,y=e.clientY;
+    if(last && Math.hypot(x-last[0],y-last[1])<90) return;
+    last=[x,y];
+    var im=document.createElement('img'); im.src=srcs[k++%srcs.length]; im.alt='';
+    im.style.left=x+'px'; im.style.top=y+'px'; layer.appendChild(im); live.push(im);
+    requestAnimationFrame(function(){requestAnimationFrame(function(){im.classList.add('on')})});
+    setTimeout(function(){im.classList.add('off')},650);
+    setTimeout(function(){im.remove(); live.splice(live.indexOf(im),1)},1500);
+    if(live.length>9){var o=live.shift(); o.remove();}
+  });
+})();
 // Enter: pour the glaze, then go to the portfolio
 document.getElementById('enter').addEventListener('click',function(){
   if(document.body.classList.contains('leaving'))return;
