@@ -370,7 +370,8 @@ html:not(.has-reel) .reel{display:none}
 .reel .blank .fr{width:calc(var(--h) * 1.5);height:var(--h);display:grid;place-content:center;gap:calc(var(--h) * .06);text-align:center;overflow:hidden;
   background:radial-gradient(ellipse at 30% 40%,#5a3a20,#24170e 60%,#120c08)}
 .reel .blank .fog{position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,rgba(255,170,90,.28),transparent 50%)}
-.reel .blank .say{position:relative;font:400 calc(var(--h) * .13)/1.02 var(--hand);color:#F3E6CF}
+.reel .blank .say{position:relative;font:400 calc(var(--h) * .12)/1.05 var(--display);letter-spacing:-.01em;color:#F3E6CF}
+.reel .blank .say i{color:var(--glaze)}
 .reel .blank .go{position:relative;font:400 calc(var(--h) * .1)/1 var(--hand);color:var(--edge)}
 .reel .blank .fr:hover .go{color:#fff}
 .reel-foot{position:relative;max-width:var(--max);width:100%;margin:4px auto 0;padding:0 var(--gutter);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
@@ -807,7 +808,7 @@ html.work-dark .work-next{margin-top:0;padding-top:clamp(28px,3vw,40px)}
   </div>
 </section>
 
-<script src="reel.js?v=20261207j"></script>
+<script src="reel.js?v=20261207k"></script>
 <script src="plan.js?v=20261207f"></script>
 <script>
 document.getElementById('copy-email').addEventListener('click', function(){

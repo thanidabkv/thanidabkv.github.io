@@ -25,7 +25,7 @@
           + '<i class="pick" aria-hidden="true"></i><span class="no">' + (i + 1) + 'A</span></div>';
       }).join('')
     + '<div class="cell blank" data-i="' + W.length + '"><span class="brand">THANIDA 400</span>'
-    + '<a class="fr" href="#contact"><span class="fog"></span><span class="say">This frame is waiting<br>for your project</span><span class="go">let\'s work together →</span></a>'
+    + '<a class="fr" href="#contact"><span class="fog"></span><span class="say">This frame is waiting<br><i>for your project</i></span><span class="go">let\'s work together →</span></a>'
     + '<i class="pick" aria-hidden="true"></i><span class="no">' + (W.length + 1) + 'A</span></div>'
     + '<div class="leader end"></div></div>';
 
