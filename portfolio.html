@@ -314,6 +314,20 @@ html.arriving .name span,html.arriving .name em,html.arriving .hero-fig{animatio
 .about-grid .facts{grid-column:6/-1;align-self:start}
 .purpose{grid-column:6/-1;margin:0;display:grid;gap:8px;max-width:58ch}
 .purpose p{margin:0;font-family:var(--display);font-size:var(--step-1);line-height:1.4}
+/* Rebus lines: tiny pictures set between the words */
+.rebus .k{font:600 .7em/1 var(--body);letter-spacing:.02em;text-transform:uppercase}
+.rebus .pic{display:inline-block;height:1.02em;aspect-ratio:3/2;margin:0 .12em;vertical-align:-.2em;border-radius:.12em;overflow:hidden;background:var(--paper-2);transform:rotate(var(--r,0deg));transition:transform .35s cubic-bezier(.2,.7,.2,1);box-shadow:0 1px 0 rgba(20,27,24,.18)}
+.rebus .pic.tall{aspect-ratio:3/4}
+.rebus .pic.round{aspect-ratio:1;border-radius:50%;height:1.1em;vertical-align:-.26em}
+.rebus .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.rebus .pic:hover,.rebus a:focus-visible .pic{transform:rotate(0) scale(1.9);position:relative;z-index:2}
+.rebus a{color:inherit;text-decoration:none}
+.rebus a:hover .k{color:var(--celadon)}
+.rebus sup{font:500 .32em/1 var(--body);letter-spacing:.04em;color:var(--celadon);vertical-align:.95em;margin-left:.15em;border:1px solid currentColor;border-radius:99px;padding:.25em .55em}
+.arch-rebus{font:400 clamp(1.6rem,3.4vw,2.9rem)/1.32 var(--display);letter-spacing:-.012em;margin:0 0 clamp(28px,4vw,48px);max-width:30ch;text-wrap:pretty}
+.purpose p.rebus{line-height:1.5}
+@media (prefers-reduced-motion:reduce){.rebus .pic{transition:none}}
+
 .love-pic{margin:0 0 10px;aspect-ratio:4/3;overflow:hidden;background:var(--paper-2);border-radius:2px}
 .love-pic img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
 .loves article:hover .love-pic img{transform:scale(1.04)}
@@ -721,6 +735,7 @@ html.work-dark .work-next{margin-top:0;padding-top:clamp(28px,3vw,40px)}
       <h2>The <i>Archive</i></h2>
       <span class="mono">31 projects · 5 floors</span>
     </div>
+    <p class="rebus arch-rebus">Here you'll find my work in <a href="#level-1" data-lv="1"><span class="k">Brand</span> <span class="pic" style="--r:-3deg"><img src="images/thumbs/mi-clair.jpg" alt="" loading="lazy"></span><sup>L1</sup></a>, <a href="#level-2" data-lv="2"><span class="k">Spaces</span> <span class="pic" style="--r:2deg"><img src="images/thumbs/creel-house.jpg" alt="" loading="lazy"></span><sup>L2</sup></a>, <a href="#level-3" data-lv="3"><span class="k">Film</span> <span class="pic" style="--r:-2deg"><img src="images/thumbs/film-camera.jpg" alt="" loading="lazy"></span><sup>L3</sup></a>, <a href="#level-4" data-lv="4"><span class="k">Mindfulness</span> <span class="pic tall" style="--r:3deg"><img src="images/thumbs/steps-of-mindfulness.jpg" alt="" loading="lazy"></span><sup>L4</sup></a> and <a href="#level-5" data-lv="5"><span class="k">Coursework</span> <span class="pic" style="--r:-1deg"><img src="images/thumbs/vivaldi-pr.jpg" alt="" loading="lazy"></span><sup>L5</sup></a>. Take the stairs.</p>
     <div class="plan-host" id="plan-host"></div>
     <div class="filters" role="group" aria-label="Filter the archive"><button class="chip" type="button" data-f="all" aria-pressed="true">All<span class="n">31</span></button><button class="chip" type="button" data-f="Brand Work" aria-pressed="false">Brand Work<span class="n">12</span></button><button class="chip" type="button" data-f="Spatial Design" aria-pressed="false">Spatial Design<span class="n">8</span></button><button class="chip" type="button" data-f="Photography" aria-pressed="false">Photography<span class="n">4</span></button><button class="chip" type="button" data-f="Mindfulness" aria-pressed="false">Mindfulness<span class="n">5</span></button><button class="chip" type="button" data-f="Coursework" aria-pressed="false">Coursework<span class="n">2</span></button></div>
       <ol class="sheet" id="index">
@@ -795,7 +810,7 @@ html.work-dark .work-next{margin-top:0;padding-top:clamp(28px,3vw,40px)}
         <figcaption class="mono">Thanida Boonkangvan · <span class="hint">drag the badge</span></figcaption>
       </figure>
       <p class="pull">I shoot on my grandfather's Nikon FM2, so I'm used to getting it right in <i>one frame</i>.</p>
-      <div class="purpose"><span class="mono">Purpose statement</span><p>I build brands that people feel before they read: identities, campaigns and stories grounded in culture and strategy, designed to connect brands with the people they serve, across Thai and American audiences.</p></div>
+      <div class="purpose"><span class="mono">In short</span><p class="rebus">I'm Thanida <span class="pic round"><img src="images/about/portrait.jpg?v=3" alt="" loading="lazy" style="object-position:center 28%"></span>, from Bangkok, studying PR at Newhouse <span class="pic" style="--r:-2deg"><img src="images/about/magazine.jpg" alt="" loading="lazy"></span> with a minor in architecture <span class="pic" style="--r:2deg"><img src="images/thumbs/syracuse-architecture.jpg" alt="" loading="lazy"></span>. Off the clock I shoot film <span class="pic" style="--r:-3deg"><img src="images/nikon-fm2.jpg" alt="" loading="lazy"></span>, arrange flowers <span class="pic tall" style="--r:2deg"><img src="images/about/ikebana.jpg" alt="" loading="lazy"></span> and draw <span class="pic" style="--r:-1deg"><img src="images/about/drawing.jpg" alt="" loading="lazy"></span>.</p></div>
       <dl class="facts">
         <div><dt>Libraries carrying my book</dt><dd>300+</dd></div>
         <div><dt>Fragrance Club first-week views vs. baseline</dt><dd>65×</dd></div>
@@ -882,6 +897,10 @@ html.work-dark .work-next{margin-top:0;padding-top:clamp(28px,3vw,40px)}
 
 <script src="reel.js?v=20261207k"></script>
 <script src="plan.js?v=20261207f"></script>
+<script>
+// Archive rebus: each word takes the stairs to its floor
+document.addEventListener('click',function(e){var a=e.target.closest('.arch-rebus a[data-lv]');if(!a)return;e.preventDefault();var f=document.getElementById('level-'+a.dataset.lv);if(f)f.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});});
+</script>
 <script src="badge.js?v=20261207b"></script>
 <script>
 document.getElementById('copy-email').addEventListener('click', function(){
