@@ -327,7 +327,7 @@ html.arriving .name span,html.arriving .name em,html.arriving .hero-fig{animatio
 :root{--hand:"Nanum Pen Script","Bradley Hand",cursive;--arch:"Architects Daughter","Bradley Hand",cursive}
 html.has-reel .work-list{display:none}
 .reel{--edge:#D9A441;--film:#17110D;--grease:#E8513B;position:relative;background:#0E1412;color:#EDEFEA;overflow:hidden;
-  min-height:calc(100svh - 58px);display:grid;grid-template-rows:auto 1fr auto;padding:clamp(24px,3vw,40px) 0 clamp(24px,3vw,40px)}
+  min-height:calc(100svh - 58px);display:grid;grid-template-rows:auto auto auto;align-content:center;padding:clamp(20px,2.4vw,32px) 0}
 .reel-head{position:relative;max-width:var(--max);width:100%;margin:0 auto;padding:0 var(--gutter);display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
 .reel-head h2{margin:0;font:400 var(--step-3)/1 var(--display)}
 .reel-head h2 i{color:var(--glaze)}
@@ -344,7 +344,7 @@ html.has-reel .work-list{display:none}
 #work{border-top:0}
 .reel::before{content:"";position:absolute;left:0;right:0;top:50%;transform:translateY(-60%);height:calc(var(--h,260px) * 2.2);background:radial-gradient(ellipse 60% 70% at 50% 55%,rgba(237,239,234,.11),transparent 72%);pointer-events:none}
 html:not(.has-reel) .reel{display:none}
-.reel-vp{position:relative;overflow:hidden;cursor:grab;touch-action:pan-y;padding:calc(var(--h) * .22) 0;outline:none}
+.reel-vp{position:relative;overflow:hidden;cursor:grab;touch-action:pan-y;padding:calc(var(--h) * .13) 0;outline:none}
 .reel-vp:focus-visible{box-shadow:inset 0 0 0 2px var(--glaze)}
 .reel-vp.dragging{cursor:grabbing}
 .reel-strip{display:flex;width:max-content;will-change:transform}
@@ -373,8 +373,8 @@ html:not(.has-reel) .reel{display:none}
 .reel .blank .say{position:relative;font:400 calc(var(--h) * .13)/1.02 var(--hand);color:#F3E6CF}
 .reel .blank .go{position:relative;font:400 calc(var(--h) * .1)/1 var(--hand);color:var(--edge)}
 .reel .blank .fr:hover .go{color:#fff}
-.reel-foot{position:relative;max-width:var(--max);margin:clamp(8px,2vw,20px) auto 0;padding:0 var(--gutter);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
-.reel-cap{display:grid;gap:6px;min-height:170px;align-content:start;max-width:62ch}
+.reel-foot{position:relative;max-width:var(--max);width:100%;margin:4px auto 0;padding:0 var(--gutter);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.reel-cap{display:grid;gap:4px;min-height:150px;align-content:start;max-width:62ch}
 .reel-cap .no{font:400 1.5rem/1 var(--hand);color:var(--grease)}
 .reel-cap .role{color:var(--glaze);font-weight:500;font-size:.92rem}
 .reel-cap h3{margin:0;font:400 clamp(1.7rem,3.2vw,2.6rem)/1.05 var(--display)}
@@ -807,7 +807,7 @@ html.work-dark .work-next{margin-top:0;padding-top:clamp(28px,3vw,40px)}
   </div>
 </section>
 
-<script src="reel.js?v=20261207h"></script>
+<script src="reel.js?v=20261207j"></script>
 <script src="plan.js?v=20261207f"></script>
 <script>
 document.getElementById('copy-email').addEventListener('click', function(){

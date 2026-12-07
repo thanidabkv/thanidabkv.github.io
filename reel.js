@@ -30,7 +30,7 @@
     + '<div class="leader end"></div></div>';
 
   var cells = [].slice.call(strip.querySelectorAll('.cell')), cur = 0, target = 0, min = 0, onI = -1, ready = false;
-  function size(){ var w = reel.clientWidth || innerWidth; reel.style.setProperty('--h', Math.round(w < 700 ? Math.min(w * .52, 240) : Math.min(w * .25, innerHeight * .36, 400)) + 'px'); notch(); }
+  function size(){ var w = reel.clientWidth || innerWidth; reel.style.setProperty('--h', Math.round(w < 700 ? Math.min(w * .52, 240) : Math.max(170, Math.min(w * .25, (innerHeight - 480) / 1.45, 400))) + 'px'); notch(); }
   // frame numbers sit in a gap between two sprocket holes; the holes repeat every .18h from the roll's left edge
   function notch(){
     var h = parseFloat(getComputedStyle(reel).getPropertyValue('--h')) || 0, p = h * .18;
