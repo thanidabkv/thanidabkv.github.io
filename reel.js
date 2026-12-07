@@ -31,7 +31,7 @@
     + '<div class="leader end"></div></div>';
 
   var cells = [].slice.call(strip.querySelectorAll('.cell')), cur = 0, target = 0, min = 0, onI = -1, ready = false;
-  function size(){ var w = reel.clientWidth || innerWidth; reel.style.setProperty('--h', Math.round(w < 700 ? Math.min(w * .5, 230) : Math.min(w * .19, 290)) + 'px'); }
+  function size(){ var w = reel.clientWidth || innerWidth; reel.style.setProperty('--h', Math.round(w < 700 ? Math.min(w * .52, 240) : Math.min(w * .25, innerHeight * .36, 400)) + 'px'); }
   function bounds(){ min = Math.min(0, vp.clientWidth - strip.scrollWidth); }
   function clamp(){ target = Math.max(min - 120, Math.min(120, target)); }
   function centre(i){ var c = cells[i]; return vp.clientWidth / 2 - (c.offsetLeft + c.offsetWidth / 2); }

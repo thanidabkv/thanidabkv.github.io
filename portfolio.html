@@ -476,6 +476,20 @@ html.has-plan #archive .filters,html.has-plan #index{display:none}
   .plan{outline-offset:6px}
 }
 @media (max-width:560px){.key ol{columns:1}}
+
+/* ---- Work tab: one big black page with the film strip front and centre ---- */
+html.work-dark.has-reel body{background:#0E1412}
+html.work-dark.has-reel .hero{display:none}
+html.work-dark .nav{background:color-mix(in srgb,#0E1412 88%,transparent);border-bottom-color:rgba(237,239,234,.1)}
+html.work-dark .nav .mark{color:#EDEFEA}
+html.work-dark .nav a.l{color:#8E9C95}
+html.work-dark .nav a.l:hover,html.work-dark .nav a.tab[aria-current="page"]{color:#EDEFEA}
+html.work-dark #work{background:#0E1412;color:#EDEFEA}
+html.work-dark .work-next a{border-top-color:rgba(237,239,234,.35)}
+html.work-dark .work-next .hand{color:#D9A441}
+html.work-dark .work-next a > span:last-child{color:#8E9C95}
+html.work-dark .work-next a:hover b{color:#A9C6B6}
+html.work-dark .work-next{margin-top:0;padding-top:clamp(28px,3vw,40px)}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Thanida Boonkangvan", "url": "https://thanidabkv.github.io/", "image": "https://thanidabkv.github.io/images/film/01.jpg", "jobTitle": "Brand Strategist & Designer", "description": "Public relations student at Syracuse University's Newhouse School with a minor in architecture, working in brand strategy, bilingual Thai/English PR, content strategy and graphic design.", "email": "mailto:thanidabkv@gmail.com", "alumniOf": {"@type": "CollegeOrUniversity", "name": "Syracuse University, S.I. Newhouse School of Public Communications"}, "address": {"@type": "PostalAddress", "addressLocality": "Syracuse", "addressRegion": "NY", "addressCountry": "US"}, "knowsLanguage": ["Thai", "English", "Korean", "Chinese"], "knowsAbout": ["Public relations", "Brand strategy", "Graphic design", "Content strategy", "Bilingual communications", "KOL and influencer marketing", "Film photography", "Architecture"], "sameAs": ["https://www.linkedin.com/in/thanidabkv", "https://app.joinhandshake.com/profiles/thanidabkv"]}</script>
 <meta name="twitter:card" content="summary_large_image">
@@ -776,7 +790,7 @@ html.has-plan #archive .filters,html.has-plan #index{display:none}
   </div>
 </section>
 
-<script src="reel.js?v=20261207d"></script>
+<script src="reel.js?v=20261207f"></script>
 <script src="plan.js?v=20261207e"></script>
 <script>
 document.getElementById('copy-email').addEventListener('click', function(){
@@ -801,6 +815,7 @@ document.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click
     if(name!==current){
       panels.forEach(function(el){var on=el.dataset.panel===name; el.hidden=!on; el.classList.remove('in'); if(on&&animate){void el.offsetWidth; el.classList.add('in')}});
       tabs.forEach(function(t){if(t.dataset.tab===name)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});
+      document.documentElement.classList.toggle('work-dark', name==='work');
       current=name;
     }
     var target=anchor&&document.getElementById(anchor);
