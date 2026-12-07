@@ -54,7 +54,7 @@ a{color:inherit}
 .groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,3vw,56px);align-items:start}
 .groups .col{min-width:0}
 /* spots are smaller than the prints in them, so neighbours overlap like a real collage */
-.spots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:clamp(128px,9.8vw,158px);padding-bottom:120px}
+.spots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:clamp(168px,12.8vw,200px);padding-bottom:90px}
 .spot{position:relative;min-width:0}
 
 .intro{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) auto;gap:20px clamp(24px,3vw,48px);align-items:end;padding:0 8px 8px}
@@ -431,7 +431,7 @@ window.BOARD = [
   function spot(p, i, n){
     var kind = p.img ? KIND[i % KIND.length] : 'index', pol = kind === 'polaroid';
     var w = kind === 'index' ? .7 : pol ? .48 + rnd(i, 1) * .05 : kind === 'print tall' ? .34 : .54 + rnd(i, 1) * .06;
-    var px = Math.round((rnd(i, 2) - .5) * 16) + [9, 0, -9][n % 3], py = 22 + Math.round(rnd(i, 3) * 14), pr = Math.round((rnd(i, 4) - .5) * 8);
+    var px = Math.round((rnd(i, 2) - .5) * 16) + [5, 0, -5][n % 3], py = 22 + Math.round(rnd(i, 3) * 14), pr = Math.round((rnd(i, 4) - .5) * 8);
     var right = rnd(i, 5) > .5, lx = px + (right ? 10 + Math.round(rnd(i, 6) * 6) : -10 - Math.round(rnd(i, 6) * 6)), lr = Math.round((rnd(i, 8) - .5) * 8);
     var fix = rnd(i, 9) > .62 ? '<i class="tape"></i>' : '<i class="magnet" style="--mc:' + MAG[i % MAG.length] + ';--mx:' + (40 + Math.round(rnd(i, 10) * 20)) + '%"></i>';
     var href = 'project.html#' + p.id;
@@ -439,7 +439,7 @@ window.BOARD = [
       ? '<b>' + esc(p.code) + '</b><span>' + esc(p.t.replace(/^[A-Z]+ \d+:\s*/, '')) + '</span>'
       : '<img src="' + p.img + '" alt="' + esc(p.t) + '" style="object-position:' + p.pos + '" loading="lazy">' + (pol ? '<span class="cap">' + esc(p.t) + '</span>' : '');
     var photo = '<div class="obj ' + kind + '" data-id="p-' + p.id + '" data-go="' + href + '" style="--w:calc(var(--cw) * ' + w.toFixed(3) + ');--r:' + pr + 'deg;left:calc(50% + ' + px + '%);top:' + py + 'px" tabindex="0" role="link" aria-label="Open ' + esc(p.t) + '">' + fix + body + '</div>';
-    var label = pol || kind === 'index' ? '' : '<div class="obj card ' + CARD[i % CARD.length] + '" data-id="l-' + p.id + '" data-go="' + href + '" style="--w:calc(var(--cw) * .74);--r:' + lr + 'deg;left:calc(50% + ' + lx + '%)" aria-hidden="true"><small>' + (p.y ? esc(p.y) : esc(p.c)) + '</small><b>' + esc(p.t) + '</b></div>';
+    var label = pol || kind === 'index' ? '' : '<div class="obj card ' + CARD[i % CARD.length] + '" data-id="l-' + p.id + '" data-go="' + href + '" style="--w:calc(var(--cw) * .98);--r:' + lr + 'deg;left:calc(50% + ' + lx + '%)" aria-hidden="true"><small>' + (p.y ? esc(p.y) : esc(p.c)) + '</small><b>' + esc(p.t) + '</b></div>';
     return '<div class="spot">' + photo + label + '</div>';
   }
   // groups go into two columns, each to whichever column is shorter so far
@@ -464,7 +464,7 @@ window.BOARD = [
     for (var i = 0; i <= n; i++) { pts.push([14 + i * (b.width - 28) / n, 14]); pts.push([14 + i * (b.width - 28) / n, b.height - 14]); }
     pts.forEach(function(p){ var s = document.createElement('i'); s.className = 'screw'; s.style.left = p[0] + 'px'; s.style.top = p[1] + 'px'; board.appendChild(s); });
   }
-  function sizeVars(){ var c = board.querySelector('.spot'); board.style.setProperty('--cw', c.getBoundingClientRect().width * 1.38 + 'px'); }
+  function sizeVars(){ var c = board.querySelector('.spot'); board.style.setProperty('--cw', c.getBoundingClientRect().width * 1.08 + 'px'); }
 
   var KEY = 'tb-board-v5', saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
