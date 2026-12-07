@@ -342,17 +342,20 @@ html.has-reel .work-list{display:none}
 .reel-go .go:hover span{transform:translateX(4px)}
 .reel-vp{align-self:center}
 #work{border-top:0}
-.reel::before{content:"";position:absolute;left:0;right:0;top:50%;transform:translateY(-60%);height:calc(var(--h,260px) * 2.2);background:radial-gradient(ellipse 60% 70% at 50% 55%,rgba(237,239,234,.11),transparent 72%);pointer-events:none}
+.reel::before{content:"";position:absolute;left:0;right:0;top:50%;transform:translateY(-60%);height:calc(var(--h,260px) * 2.2);background:radial-gradient(ellipse 62% 72% at 50% 55%,rgba(237,239,234,.2),rgba(237,239,234,.05) 55%,transparent 75%);pointer-events:none}
 html:not(.has-reel) .reel{display:none}
 .reel-vp{position:relative;overflow:hidden;cursor:grab;touch-action:pan-y;padding:calc(var(--h) * .13) 0;outline:none}
 .reel-vp:focus-visible{box-shadow:inset 0 0 0 2px var(--glaze)}
 .reel-vp.dragging{cursor:grabbing}
 .reel-strip{display:flex;width:max-content;will-change:transform}
-.reel .roll{display:flex;background:var(--film);padding:calc(var(--h) * .17) 0;position:relative;box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
-.reel .roll::before,.reel .roll::after{content:"";position:absolute;left:0;right:0;height:calc(var(--h) * .07);opacity:.85;border-radius:2px;
-  background:repeating-linear-gradient(90deg,transparent 0 calc(var(--h)*.06),#EDE6D8 calc(var(--h)*.06) calc(var(--h)*.12),transparent calc(var(--h)*.12) calc(var(--h)*.18))}
-.reel .roll::before{top:calc(var(--h) * .05)}
-.reel .roll::after{bottom:calc(var(--h) * .05)}
+.reel-strip{filter:drop-shadow(0 26px 30px rgba(0,0,0,.55)) drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+/* real sprocket holes: punched out of the film with a mask, so the page shows through */
+.reel .roll{display:flex;padding:calc(var(--h) * .17) 0;position:relative;
+  background:linear-gradient(180deg,rgba(255,236,210,.07),transparent 9%,transparent 91%,rgba(255,236,210,.07)),linear-gradient(180deg,#1c140f,var(--film) 20%,var(--film) 80%,#1c140f);
+  -webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 134' preserveAspectRatio='none'><path fill='%23000' fill-rule='evenodd' d='M0 0 H18 V134 H0 Z M7 5 h4 a1 1 0 0 1 1 1 v5 a1 1 0 0 1 -1 1 h-4 a1 1 0 0 1 -1 -1 v-5 a1 1 0 0 1 1 -1 z M7 122 h4 a1 1 0 0 1 1 1 v5 a1 1 0 0 1 -1 1 h-4 a1 1 0 0 1 -1 -1 v-5 a1 1 0 0 1 1 -1 z'/></svg>") 0 0/calc(var(--h) * .18) 100% repeat-x;mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 134' preserveAspectRatio='none'><path fill='%23000' fill-rule='evenodd' d='M0 0 H18 V134 H0 Z M7 5 h4 a1 1 0 0 1 1 1 v5 a1 1 0 0 1 -1 1 h-4 a1 1 0 0 1 -1 -1 v-5 a1 1 0 0 1 1 -1 z M7 122 h4 a1 1 0 0 1 1 1 v5 a1 1 0 0 1 -1 1 h-4 a1 1 0 0 1 -1 -1 v-5 a1 1 0 0 1 1 -1 z'/></svg>") 0 0/calc(var(--h) * .18) 100% repeat-x}
+/* a faint sheen and grain across the base */
+.reel .roll::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;mix-blend-mode:screen;opacity:.5;
+  background:linear-gradient(100deg,transparent 30%,rgba(255,240,220,.05) 45%,transparent 60%),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 .9  0 0 0 0 .8  0 0 0 .08 0'/></filter><rect width='120' height='120' filter='url(%23n)'/></svg>")}
 .reel .cell{position:relative;flex:none;padding:0 calc(var(--h) * .05)}
 .reel .fr{display:block;position:relative;background:#000;cursor:pointer;text-decoration:none;color:inherit}
 .reel .fr img{display:block;height:var(--h);width:calc(var(--h) * 1.5);object-fit:cover;filter:saturate(.85) brightness(.92);transition:filter .4s}
