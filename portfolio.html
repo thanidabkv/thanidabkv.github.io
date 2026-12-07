@@ -387,9 +387,6 @@ html:not(.has-reel) .reel{display:none}
 .reel-ctrl button:hover{background:#EDEFEA;color:#0E1412}
 .hand{font-family:var(--hand);font-size:1.35rem;line-height:1}
 .reel-ctrl .hand{color:#8E9C95}
-.loupe{position:fixed;left:0;top:0;width:170px;height:170px;border-radius:50%;pointer-events:none;z-index:30;opacity:0;transform:translate(-50%,-50%) scale(.8);
-  transition:opacity .25s,transform .25s;background-repeat:no-repeat;border:6px solid #111;box-shadow:0 0 0 2px rgba(237,239,234,.5),0 20px 40px rgba(0,0,0,.6)}
-.loupe.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
 .work-next{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,40px);margin:clamp(36px,4vw,56px) 0 clamp(64px,8vw,104px)}
 .work-next a{position:relative;display:grid;gap:6px;padding:24px 64px 24px 28px;border:1.5px solid var(--ink);border-radius:28px 22px 30px 20px/22px 30px 20px 28px;text-decoration:none;overflow:hidden;isolation:isolate;transition:color .3s,border-color .3s,transform .35s cubic-bezier(.2,.75,.15,1)}
 .work-next a:nth-child(2){border-radius:22px 30px 20px 28px/28px 20px 30px 22px}
@@ -810,7 +807,7 @@ html.work-dark .work-next{margin-top:0;padding-top:clamp(28px,3vw,40px)}
   </div>
 </section>
 
-<script src="reel.js?v=20261207g"></script>
+<script src="reel.js?v=20261207h"></script>
 <script src="plan.js?v=20261207e"></script>
 <script>
 document.getElementById('copy-email').addEventListener('click', function(){

@@ -1,7 +1,7 @@
 /* Selected Work as a 35mm strip on a light table.
    Built from the .work-list articles already on the page, so the page still works without JavaScript.
    Drag the strip (or use the arrows / keys); the frame in the middle gets circled in grease pencil.
-   With a mouse, a loupe magnifies the frame under the cursor. The last frame is left blank on purpose. */
+   The last frame is left blank on purpose. */
 (function(){
   var list = document.querySelector('.work-list'), reel = document.getElementById('reel');
   if (!list || !reel) return;
@@ -17,7 +17,6 @@
   document.documentElement.classList.add('has-reel');
 
   var vp = reel.querySelector('.reel-vp'), strip = reel.querySelector('.reel-strip'), cap = reel.querySelector('.reel-cap');
-  var loupe = document.createElement('div'); loupe.className = 'loupe'; loupe.setAttribute('aria-hidden', 'true'); document.body.appendChild(loupe);
 
   strip.innerHTML = '<div class="roll"><div class="leader"><span>THANIDA 400 · TB-35</span></div>'
     + W.map(function(p, i){
@@ -67,7 +66,6 @@
   vp.addEventListener('pointerdown', function(e){ if (e.button) return; down = e.clientX; last = e.clientX; vel = 0; moved = 0; want = -1; });
   addEventListener('pointermove', function(e){
     if (down !== null) { var d = e.clientX - last; last = e.clientX; vel = d; moved += Math.abs(d); if (moved > 5) vp.classList.add('dragging'); target += d; cur += d; }
-    lens(e);
   });
   addEventListener('pointerup', function(){
     if (down === null) return; down = null; vp.classList.remove('dragging');
@@ -76,20 +74,6 @@
   vp.addEventListener('click', function(e){ if (moved > 5) { e.preventDefault(); e.stopPropagation(); moved = 0; } }, true);
   vp.addEventListener('dragstart', function(e){ e.preventDefault(); });
 
-  // the loupe: mouse only
-  var fine = matchMedia('(hover: hover) and (pointer: fine)').matches, Z = 2.4;
-  function lens(e){
-    var img = fine && e.pointerType === 'mouse' && down === null && e.target.closest && e.target.closest('.reel .cell img');
-    if (!img) { loupe.classList.remove('on'); return; }
-    var r = img.getBoundingClientRect(), nw = img.naturalWidth || r.width, nh = img.naturalHeight || r.height;
-    var s = Math.max(r.width / nw, r.height / nh), ox = (r.width - nw * s) / 2, oy = (r.height - nh * s) / 2;
-    loupe.style.left = e.clientX + 'px'; loupe.style.top = e.clientY + 'px';
-    loupe.style.backgroundImage = 'url("' + img.getAttribute('src') + '")';
-    loupe.style.backgroundSize = (nw * s * Z) + 'px ' + (nh * s * Z) + 'px';
-    loupe.style.backgroundPosition = (85 - (e.clientX - r.left - ox) * Z) + 'px ' + (85 - (e.clientY - r.top - oy) * Z) + 'px';
-    loupe.classList.add('on');
-  }
-  vp.addEventListener('pointerleave', function(){ loupe.classList.remove('on'); });
 
   function caption(i){
     var p = W[i];
