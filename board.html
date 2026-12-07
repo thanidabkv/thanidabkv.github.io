@@ -54,13 +54,13 @@ a{color:inherit}
 .groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,3vw,56px);align-items:start}
 .groups .col{min-width:0}
 /* spots are smaller than the prints in them, so neighbours overlap like a real collage */
-.spots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:clamp(190px,15.5vw,230px);padding-bottom:96px}
+.spots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:clamp(128px,9.8vw,158px);padding-bottom:120px}
 .spot{position:relative;min-width:0}
 
 .intro{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) auto;gap:20px clamp(24px,3vw,48px);align-items:end;padding:0 8px 8px}
 
 .intro .txt{display:grid;gap:14px}
-.intro h1{margin:0;font-weight:400;line-height:.92;font-size:clamp(2.7rem,7.4vw,7.6rem);color:#b3b7ba;text-shadow:-1px -1px 0 rgba(255,255,255,.75),1px 1px 0 rgba(0,0,0,.16),2px 2px 2px rgba(0,0,0,.16)}
+.intro h1{margin:0;font-weight:400;line-height:.92;font-size:clamp(2.7rem,7.4vw,7.6rem);color:#c0c4c7;text-shadow:-3px -3px 5px rgba(255,255,255,.7),3px 3px 6px rgba(20,27,24,.34),-1px -1px 0 rgba(255,255,255,.55),1px 1px 0 rgba(20,27,24,.12)}
 .intro h1 span{display:block;font-family:Georgia,"Times New Roman",serif;letter-spacing:-.02em}
 .intro h1 em{display:block;font-family:var(--display);font-style:italic;color:inherit}
 .intro p{margin:0;font-size:.92rem;line-height:1.55;color:rgba(20,27,24,.78);max-width:30ch}
@@ -84,13 +84,13 @@ a{color:inherit}
 .polaroid{background:#fbfbf8;padding:8px 8px 10px}
 .polaroid img{width:var(--w);aspect-ratio:1/1}
 .polaroid .cap{display:block;width:var(--w);margin-top:7px;font:400 1.2rem/1 var(--hand);color:#3b3f3d}
-.card{width:var(--w);background:#f7f4ec;padding:9px 12px 10px;font-family:var(--body);z-index:2}
-.card small{display:block;font-size:.56rem;color:#6b716d;margin-bottom:4px}
-.card b{display:block;font:400 1.3rem/1 var(--hand);color:var(--ink)}
-.card.lilac{background:#e4dcf2}
-.card.mint{background:#dbe9e1}
-.card.butter{background:#f4ecc9}
-.card.blush{background:#f3dcd6}
+.card{--f:#c9d6cd;width:var(--w);padding:5px 10px 5px 16px;z-index:2;display:flex;align-items:baseline;gap:7px;background:linear-gradient(90deg,color-mix(in srgb,var(--f) 70%,#141B18) 0 7px,color-mix(in srgb,var(--f) 82%,transparent) 7px);box-shadow:0 1px 2px rgba(20,27,24,.14)!important;backdrop-filter:blur(1px)}
+.card small{flex:none;font:500 .5rem/1 var(--body);letter-spacing:.04em;color:rgba(20,27,24,.55)}
+.card b{font:400 1.02rem/1.05 var(--hand);color:var(--ink);min-width:0}
+.card.lilac{--f:#cfc6dd}
+.card.mint{--f:#bfd3c7}
+.card.butter{--f:#e3d6a8}
+.card.blush{--f:#e3c3ba}
 /* an index card with ruled lines, for coursework with no photo */
 .index{width:var(--w);aspect-ratio:5/3;background:#fdfcf7;padding:14px 16px;display:grid;align-content:start;gap:6px;
   background-image:linear-gradient(transparent 27px,#e8b4b0 27px 28px,transparent 28px),repeating-linear-gradient(transparent 0 21px,#cfdbe6 21px 22px);background-position:0 0,0 28px}
@@ -428,10 +428,10 @@ window.BOARD = [
     + '<div class="links"><a href="portfolio.html#contact">Contact</a><a href="resume.pdf">Resume</a><a href="portfolio.html#archive">The archive</a></div></div>'
     + '<ul class="legend">' + order.map(function(c){ return '<li><a href="#' + slug(c) + '"><b>' + groups[c].length + '</b>' + esc(c) + '</a></li>'; }).join('') + '</ul></header>';
 
-  function spot(p, i){
+  function spot(p, i, n){
     var kind = p.img ? KIND[i % KIND.length] : 'index', pol = kind === 'polaroid';
     var w = kind === 'index' ? .7 : pol ? .48 + rnd(i, 1) * .05 : kind === 'print tall' ? .34 : .54 + rnd(i, 1) * .06;
-    var px = Math.round((rnd(i, 2) - .5) * 16), py = 22 + Math.round(rnd(i, 3) * 14), pr = Math.round((rnd(i, 4) - .5) * 8);
+    var px = Math.round((rnd(i, 2) - .5) * 16) + [9, 0, -9][n % 3], py = 22 + Math.round(rnd(i, 3) * 14), pr = Math.round((rnd(i, 4) - .5) * 8);
     var right = rnd(i, 5) > .5, lx = px + (right ? 10 + Math.round(rnd(i, 6) * 6) : -10 - Math.round(rnd(i, 6) * 6)), lr = Math.round((rnd(i, 8) - .5) * 8);
     var fix = rnd(i, 9) > .62 ? '<i class="tape"></i>' : '<i class="magnet" style="--mc:' + MAG[i % MAG.length] + ';--mx:' + (40 + Math.round(rnd(i, 10) * 20)) + '%"></i>';
     var href = 'project.html#' + p.id;
@@ -439,7 +439,7 @@ window.BOARD = [
       ? '<b>' + esc(p.code) + '</b><span>' + esc(p.t.replace(/^[A-Z]+ \d+:\s*/, '')) + '</span>'
       : '<img src="' + p.img + '" alt="' + esc(p.t) + '" style="object-position:' + p.pos + '" loading="lazy">' + (pol ? '<span class="cap">' + esc(p.t) + '</span>' : '');
     var photo = '<div class="obj ' + kind + '" data-id="p-' + p.id + '" data-go="' + href + '" style="--w:calc(var(--cw) * ' + w.toFixed(3) + ');--r:' + pr + 'deg;left:calc(50% + ' + px + '%);top:' + py + 'px" tabindex="0" role="link" aria-label="Open ' + esc(p.t) + '">' + fix + body + '</div>';
-    var label = pol || kind === 'index' ? '' : '<div class="obj card ' + CARD[i % CARD.length] + '" data-id="l-' + p.id + '" data-go="' + href + '" style="--w:calc(var(--cw) * .46);--r:' + lr + 'deg;left:calc(50% + ' + lx + '%)" aria-hidden="true"><small>' + (p.y ? esc(p.y) : esc(p.c)) + '</small><b>' + esc(p.t) + '</b></div>';
+    var label = pol || kind === 'index' ? '' : '<div class="obj card ' + CARD[i % CARD.length] + '" data-id="l-' + p.id + '" data-go="' + href + '" style="--w:calc(var(--cw) * .74);--r:' + lr + 'deg;left:calc(50% + ' + lx + '%)" aria-hidden="true"><small>' + (p.y ? esc(p.y) : esc(p.c)) + '</small><b>' + esc(p.t) + '</b></div>';
     return '<div class="spot">' + photo + label + '</div>';
   }
   // groups go into two columns, each to whichever column is shorter so far
@@ -447,7 +447,7 @@ window.BOARD = [
   function put(html, rows){ var k = height[0] <= height[1] ? 0 : 1; cols[k].push(html); height[k] += rows + 1; }
   order.forEach(function(c, g){
     put('<section class="group" id="' + slug(c) + '" aria-label="' + esc(c) + '"><h2 class="tag" style="transform:rotate(' + (g % 2 ? 1.2 : -1.5) + 'deg)">' + esc(c) + '<small>' + groups[c].length + '</small></h2><div class="spots">'
-      + groups[c].map(function(i){ return spot(P[i], i); }).join('') + '</div></section>', Math.ceil(groups[c].length / 3));
+      + groups[c].map(function(i, n){ return spot(P[i], i, n); }).join('') + '</div></section>', Math.ceil(groups[c].length / 3));
   });
   put('<section class="group" id="notes" aria-label="Notes"><h2 class="tag" style="transform:rotate(1deg)">Notes</h2><div class="spots">'
     + '<div class="spot"><a class="obj note pink" data-id="free" data-go="portfolio.html#contact" href="portfolio.html#contact" style="--w:calc(var(--cw) * .52);--r:4deg;top:30px" draggable="false"><i class="tape"></i><b>this spot\'s free. your project?</b><span>let\'s work together →</span></a></div>'
@@ -464,16 +464,16 @@ window.BOARD = [
     for (var i = 0; i <= n; i++) { pts.push([14 + i * (b.width - 28) / n, 14]); pts.push([14 + i * (b.width - 28) / n, b.height - 14]); }
     pts.forEach(function(p){ var s = document.createElement('i'); s.className = 'screw'; s.style.left = p[0] + 'px'; s.style.top = p[1] + 'px'; board.appendChild(s); });
   }
-  function sizeVars(){ var c = board.querySelector('.spot'); board.style.setProperty('--cw', c.getBoundingClientRect().width * 1.3 + 'px'); }
+  function sizeVars(){ var c = board.querySelector('.spot'); board.style.setProperty('--cw', c.getBoundingClientRect().width * 1.38 + 'px'); }
 
-  var KEY = 'tb-board-v4', saved = {};
+  var KEY = 'tb-board-v5', saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
   function apply(){
     var bw = board.getBoundingClientRect().width;
     board.querySelectorAll('.obj').forEach(function(o){ var s = saved[o.dataset.id]; o.style.setProperty('--dx', s ? s[0] * bw + 'px' : '0px'); o.style.setProperty('--dy', s ? s[1] * bw + 'px' : '0px'); });
   }
   function save(){ try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} }
-  function tuck(){ board.querySelectorAll('.spot').forEach(function(c){ var p = c.querySelector('.obj:not(.card)'), k = c.querySelector('.card'); if (p && k) k.style.top = (p.offsetTop + p.offsetHeight - 14) + 'px'; }); }
+  function tuck(){ board.querySelectorAll('.spot').forEach(function(c){ var p = c.querySelector('.obj:not(.card)'), k = c.querySelector('.card'); if (p && k) k.style.top = (p.offsetTop + p.offsetHeight - 10) + 'px'; }); }
   function layout(){ sizeVars(); edges(); tuck(); apply(); screws(); }
   addEventListener('resize', layout); addEventListener('load', layout); layout();
   board.addEventListener('load', function(e){ if (e.target.tagName === 'IMG') tuck(); }, true);
