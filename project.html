@@ -7,7 +7,8 @@
 <meta name="description" content="Project case study from the portfolio of Thanida Boonkangvan, brand strategist and designer studying public relations at Syracuse University.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="icon" type="image/png" href="images/brand/favicon.png">
-<link rel="apple-touch-icon" href="images/brand/favicon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="images/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500;1,700&family=Hanken+Grotesk:wght@400;500;600&display=swap">
@@ -233,6 +234,8 @@ h1{grid-column:1/span 9;margin:12px 0 0;font-family:var(--display);font-weight:4
     }
     var p = P[i], prev = P[(i-1+P.length)%P.length], next = P[(i+1)%P.length];
     document.title = p.title + ' · Thanida Boonkangvan';
+    var desc = (p.summary || '').replace(/\s+/g,' ').trim(); if (desc.length > 158) desc = desc.slice(0, 155).replace(/\s+\S*$/,'') + '…';
+    [['meta[name="description"]', desc], ['meta[property="og:description"]', desc], ['meta[property="og:title"]', document.title], ['meta[name="twitter:title"]', document.title]].forEach(function(m){ var el = document.querySelector(m[0]); if (el && m[1]) el.setAttribute('content', m[1]); });
     imgs = p.images || [];
     var h = '';
     h += '<header class="head">';

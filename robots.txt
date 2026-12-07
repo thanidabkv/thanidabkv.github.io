@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /drafts/
+Disallow: /_extras/
 
 Sitemap: https://thanidabkv.github.io/sitemap.xml
