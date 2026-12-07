@@ -42,6 +42,15 @@
   // room rectangles for n rooms, in plan units
   function geo(n, vert){
     var R = [], top = Math.ceil(n / 2), bot = n - top, i;
+    if (!vert && n > 8) {
+      // an L-shaped building: a hall of 4 + 4, and a wing off the bottom right reached by a side passage
+      var rest = n - 8, wc = Math.ceil(rest / 2), wb = rest - wc, X0 = 900 - wc * 215;
+      for (i = 0; i < 4; i++) R.push({ x: 40 + i * 230, y: 40, w: 230, h: 260, side: 'n' });
+      for (i = 0; i < 4; i++) R.push({ x: 40 + i * 215, y: 360, w: 215, h: 240, side: 's' });
+      for (i = 0; i < wc; i++) R.push({ x: X0 + i * 215, y: 600, w: 215, h: 240, side: 'n', wing: 1 });
+      for (i = 0; i < wb; i++) R.push({ x: X0 + i * (960 - X0) / wb, y: 900, w: (960 - X0) / wb, h: 240, side: 's', wing: 2 });
+      return { W: 1000, H: 1180, rooms: R, X0: X0 };
+    }
     if (!vert) {
       for (i = 0; i < top; i++) R.push({ x: 40 + i * 920 / top, y: 40, w: 920 / top, h: 260, side: 'n' });
       for (i = 0; i < bot; i++) R.push({ x: 40 + i * 920 / bot, y: 360, w: 920 / bot, h: 240, side: 's' });
@@ -65,7 +74,33 @@
     lv.plan.style.aspectRatio = G.W + ' / ' + G.H;
     lv.el.classList.toggle('tall', vert);
     function door(r){ return Math.min(44, (r.side === 'n' || r.side === 's' ? r.w : r.h) * .34); }
-    if (!vert) {
+    if (G.X0) {
+      var X0 = G.X0;
+      walls.push(['outer', 'M40 300 L40 40 L960 40 L960 1140 L' + X0 + ' 1140 L' + X0 + ' 600 L40 600 L40 360']);
+      // a corridor wall at height y, from x a to x b, with a door gap for each room in rs; up = the door swings up into the room
+      function run(y, a, b, rs, up){
+        var d = 'M' + a + ' ' + y;
+        rs.forEach(function(r){ var g = door(r), g0 = r.x + r.w / 2 - g / 2; d += ' L' + g0 + ' ' + y + ' M' + (g0 + g) + ' ' + y;
+          doors.push(up ? 'M' + g0 + ' ' + y + ' L' + g0 + ' ' + (y - g) + ' A' + g + ' ' + g + ' 0 0 1 ' + (g0 + g) + ' ' + y
+                        : 'M' + g0 + ' ' + y + ' L' + g0 + ' ' + (y + g) + ' A' + g + ' ' + g + ' 0 0 0 ' + (g0 + g) + ' ' + y); });
+        walls.push(['inner', d + ' L' + b + ' ' + y]);
+      }
+      var hallN = R.slice(0, 4), hallS = R.slice(4, 8), wN = R.filter(function(r){ return r.wing === 1; }), wS = R.filter(function(r){ return r.wing === 2; });
+      hallN.forEach(function(r){ if (r.x > 41) walls.push(['inner', 'M' + r.x + ' 40 L' + r.x + ' 300']); });
+      hallS.forEach(function(r){ if (r.x > 41) walls.push(['inner', 'M' + r.x + ' 360 L' + r.x + ' 600']); });
+      wN.forEach(function(r){ if (r.x > X0 + 1) walls.push(['inner', 'M' + r.x + ' 600 L' + r.x + ' 840']); });
+      wS.forEach(function(r){ if (r.x > X0 + 1) walls.push(['inner', 'M' + r.x + ' 900 L' + r.x + ' 1140']); });
+      run(300, 40, 960, hallN, true);
+      run(360, 40, 900, hallS, false);
+      walls.push(['inner', 'M' + X0 + ' 600 L900 600 M900 360 L900 840']);
+      run(840, X0, 900, wN, true);
+      run(900, X0, 960, wS, false);
+      s += '<g class="annot"><path class="dim" d="M4 330 L32 330 M24 323 L32 330 L24 337"/><text x="2" y="316">in</text>'
+         + '<path class="dim" d="M930 420 L930 800 M923 790 L930 800 L937 790"/>'
+         + '<g transform="translate(70,700)"><path class="dim" d="M0 0 L200 0 M0 -6 L0 6 M100 -6 L100 6 M200 -6 L200 6"/><rect x="0" y="-3" width="100" height="6" class="fill"/><text x="-3" y="26">0</text><text x="95" y="26">5</text><text x="186" y="26">10 m</text></g>'
+         + '<g transform="translate(' + Math.min(330, X0 - 50) + ',700)"><circle class="dim" r="18"/><path d="M0 -14 L7 8 L0 3 L-7 8 Z" class="fill"/><text x="-5" y="-24">N</text></g>'
+         + tblock(f, 40, 1076, Math.min(360, X0 - 70)) + '</g>';
+    } else if (!vert) {
       walls.push(['outer', 'M40 300 L40 40 L960 40 L960 600 L40 600 L40 360']);
       R.forEach(function(r){ if (r.x > 41) walls.push(['inner', r.side === 'n' ? 'M' + r.x + ' 40 L' + r.x + ' 300' : 'M' + r.x + ' 360 L' + r.x + ' 600']); });
       [['n', 300], ['s', 360]].forEach(function(c){
@@ -130,7 +165,7 @@
   function layout(){
     L.forEach(function(lv){
       var w = lv.plan.clientWidth; if (!w) return;
-      var v = w * .92 / Math.ceil(byFloor[lv.f].length / 2) < 125;
+      var n = byFloor[lv.f].length, v = w * .92 / (n > 8 ? 4 : Math.ceil(n / 2)) < 125;
       if (v !== lv.vertical) { lv.vertical = v; draw(lv); }
     });
   }
