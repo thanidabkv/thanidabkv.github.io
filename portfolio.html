@@ -321,6 +321,36 @@ html.arriving .name span,html.arriving .name em,html.arriving .hero-fig{animatio
 .fun-pic{margin:0;overflow:hidden;border-radius:2px}
 .fun-pic img{width:100%}
 @media (max-width:900px){.portrait{grid-column:1/-1;grid-row:auto;max-width:360px}.about-grid .pull,.about-grid .facts,.purpose{grid-column:1/-1}}
+
+/* Plain pass: no pills, dividers, eyebrows, numbering, caps, accent italics, translucency or negative tracking */
+.nav{background:var(--paper);backdrop-filter:none;border-bottom:0}
+.mark i{color:inherit;font-style:normal}
+.name,.name span,.pull,.contact h2{letter-spacing:normal}
+.hero .role{grid-column:1/-1;margin:0;color:var(--muted);font-weight:400;font-size:1rem}
+@media (min-width:901px){.hero .name{grid-row:1}.hero .role{grid-column:1/span 7;grid-row:2}.hero-copy{grid-row:1/span 2}}
+.thesis,.chapters h3,.loves-title,.sheet .fr.txt{font-style:normal}
+.loves-title{color:var(--ink)}
+.sec-head h2 i,.pull i{color:inherit;font-style:normal}
+.btn,.chip,.to-top{border-radius:0}
+.chip{border:0;padding:6px 0;margin-right:18px;color:var(--muted);text-decoration:none}
+.chip:hover{color:var(--ink)}
+.chip[aria-pressed="true"]{background:none;color:var(--ink);text-decoration:underline;text-underline-offset:6px}
+.tags li{border:0;padding:0;border-radius:0}
+section,.edge,.exp,.exp li,.facts div,.loves,.loves article,.meta-grid .cert,.foot{border:0}
+.edge{padding-top:0}
+.facts div{padding-block:8px}
+.proj .text > .mono{order:0;color:var(--muted)}
+.proj:hover .media img,.loves article:hover .love-pic img{transform:none}
+.sheet .fr{outline:0}
+.sheet .fr::after{display:none}
+.sheet a:hover img,.sheet a:focus-visible img{filter:none;transform:scale(calc(1.02 * var(--z,1)))}
+.sheet li.off{filter:none}
+.mg{margin:0;font-family:var(--display);font-weight:400;font-size:var(--step-1);color:var(--ink)}
+.contact .mono{color:var(--glaze)}
+.contact p,.email,.copy{opacity:1}
+.portrait img,.love-pic,.fun-pic{border-radius:0}
+html.arriving .arrive{display:none}
+.name span,.name em,.hero-fig{animation:none}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Thanida Boonkangvan", "url": "https://thanidabkv.github.io/", "image": "https://thanidabkv.github.io/images/film/01.jpg", "jobTitle": "Brand Strategist & Designer", "description": "Public relations student at Syracuse University's Newhouse School with a minor in architecture, working in brand strategy, bilingual Thai/English PR, content strategy and graphic design.", "email": "mailto:thanidabkv@gmail.com", "alumniOf": {"@type": "CollegeOrUniversity", "name": "Syracuse University, S.I. Newhouse School of Public Communications"}, "address": {"@type": "PostalAddress", "addressLocality": "Syracuse", "addressRegion": "NY", "addressCountry": "US"}, "knowsLanguage": ["Thai", "English", "Korean", "Chinese"], "knowsAbout": ["Public relations", "Brand strategy", "Graphic design", "Content strategy", "Bilingual communications", "KOL and influencer marketing", "Film photography", "Architecture"], "sameAs": ["https://www.linkedin.com/in/thanidabkv", "https://app.joinhandshake.com/profiles/thanidabkv"]}</script>
 <meta name="twitter:card" content="summary_large_image">
@@ -331,7 +361,7 @@ html.arriving .name span,html.arriving .name em,html.arriving .hero-fig{animatio
 
 <nav class="nav" aria-label="Main">
   <div class="wrap">
-    <a class="mark" href="index.html" aria-label="Thanida Boonkangvan, home"><span class="tb" aria-hidden="true"></span><span>Thanida <i>B.</i></span></a>
+    <a class="mark" href="index.html" aria-label="Thanida Boonkangvan, home"><span class="tb" aria-hidden="true"></span><span>Thanida B.</span></a>
     <ul>
       <li><a class="l tab" href="#work" data-tab="work">Work</a></li>
       <li><a class="l tab" href="#archive" data-tab="archive">Archive</a></li>
@@ -343,11 +373,8 @@ html.arriving .name span,html.arriving .name em,html.arriving .hero-fig{animatio
 
 <header class="hero panel" id="top" data-panel="work">
   <div class="wrap">
-    <div class="hero-top">
-      <span class="role">Brand Strategist &amp; Designer · PR</span>
-      <span class="mono">Syracuse, NY — Bangkok, TH</span>
-    </div>
     <h1 class="name"><span>Thanida</span><em>Boonkangvan</em></h1>
+    <p class="role">Brand strategist and designer · Public relations, Syracuse University</p>
     <div class="hero-copy">
       <p class="thesis">Design, storytelling and strategy for brands that connect with people.</p>
       <div class="cta-row">
@@ -365,8 +392,7 @@ html.arriving .name span,html.arriving .name em,html.arriving .hero-fig{animatio
 <section id="work" class="panel" data-panel="work">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Selected <i>Work</i></h2>
-      <span class="mono">8 projects · 2022 — Present</span>
+      <h2>Selected work</h2>
     </div>
 
     <div class="work-list">
@@ -376,8 +402,8 @@ html.arriving .name span,html.arriving .name em,html.arriving .hero-fig{animatio
           <img loading="lazy" src="images/fragrance-club-spring.png" alt="Spring perfume blending workshop poster for The Fragrance Club">
         </figure></a>
         <div class="text">
-          <span class="mono">Graphic Designer &amp; Photographer</span>
           <h3>The Fragrance Club</h3>
+          <span class="mono">Graphic Designer &amp; Photographer</span>
           <p>Rebuilding the visual identity of Syracuse University's fragrance club from the ground up. The content strategy reached 3.5K accounts and 20K+ views within 90 days, and first-week posts hit 20K+ views against a 300-view baseline, a 65× lift.</p>
           <ul class="tags"><li>Visual Identity</li><li>Content Strategy</li><li>Photography</li><li>Fragrance</li></ul>
           <a class="more" href="project.html#fragrance-club">View project <span aria-hidden="true">→</span></a>
@@ -388,8 +414,8 @@ html.arriving .name span,html.arriving .name em,html.arriving .hero-fig{animatio
       <article class="proj">
         <a class="media-link" href="project.html#vivaldi-pr" aria-label="Open project"><figure class="media"><img loading="lazy" src="images/w/pr/02.jpg" style="--pos:center 45%" alt="The Vivaldi Public Relations team in front of the Vivaldi Collective sign"></figure></a>
         <div class="text">
-          <span class="mono">PR Coordinator</span>
           <h3>Vivaldi Public Relations</h3>
+          <span class="mono">PR Coordinator</span>
           <p>Drafted 5+ bilingual Thai/English press releases for Hyundai Santa Fe, RAVA Beach Club and a live Coway crisis response. Represented the agency on-site at the Hyundai Santa Fe launch managing VIP relations, and vetted KOL partners for Vimut Hospital on audience and brand fit.</p>
           <ul class="tags"><li>Bilingual PR</li><li>Crisis Communications</li><li>KOL Management</li></ul>
           <a class="more" href="project.html#vivaldi-pr">View project <span aria-hidden="true">→</span></a>
@@ -400,8 +426,8 @@ html.arriving .name span,html.arriving .name em,html.arriving .hero-fig{animatio
       <article class="proj">
         <a class="media-link" href="project.html#steps-of-mindfulness" aria-label="Open project"><figure class="media"><img loading="lazy" src="images/steps-of-mindfulness.png" alt="The Steps of Mindfulness children's book illustrations"></figure></a>
         <div class="text">
-          <span class="mono">Author &amp; Illustrator</span>
           <h3>The Steps of Mindfulness</h3>
+          <span class="mono">Author &amp; Illustrator</span>
           <p>A children's book teaching mindfulness through the five senses, distributed across 300+ libraries in Thailand with the Mirror Foundation. Later presented to Thailand's Ministry of Education and school directors nationwide.</p>
           <ul class="tags"><li>Illustration</li><li>Publishing</li><li>Nonprofit Collaboration</li><li>Cultural Impact</li></ul>
           <a class="more" href="project.html#steps-of-mindfulness">View project <span aria-hidden="true">→</span></a>
@@ -412,8 +438,8 @@ html.arriving .name span,html.arriving .name em,html.arriving .hero-fig{animatio
       <article class="proj">
         <a class="media-link" href="project.html#mi-clair" aria-label="Open project"><figure class="media"><img loading="lazy" src="images/mi-clair-cover.jpg" style="--pos:center" alt="Mi Clair Nails brand identity and product photography"></figure></a>
         <div class="text">
-          <span class="mono">Founder &amp; Brand Designer</span>
           <h3>Mi Clair Nails</h3>
+          <span class="mono">Founder &amp; Brand Designer</span>
           <p>Founded and positioned a press-on nail brand from the ground up, then grew it from zero to 20,000 THB in sales within four months. Built the full identity, owned Instagram content, and handled everything from product photography to influencer outreach.</p>
           <ul class="tags"><li>Entrepreneurship</li><li>Branding</li><li>Social Media</li><li>Product Design</li></ul>
           <a class="more" href="project.html#mi-clair">View project <span aria-hidden="true">→</span></a>
@@ -424,8 +450,8 @@ html.arriving .name span,html.arriving .name em,html.arriving .hero-fig{animatio
       <article class="proj">
         <a class="media-link" href="project.html#syracuse-architecture" aria-label="Open project"><figure class="media"><img loading="lazy" src="images/arc182-timber-model.jpg" style="--pos:center 62%" alt="Laser-cut timber physical model, Syracuse School of Architecture"></figure></a>
         <div class="text">
-          <span class="mono">Spatial Design</span>
           <h3>Syracuse School of Architecture</h3>
+          <span class="mono">Spatial Design</span>
           <p>A two-story building developed through full floor plans, sections, elevations, 3D renderings and a physical timber model. A rhythm of timber screens layers the relationship between interior program and natural surroundings.</p>
           <ul class="tags"><li>Architectural Design</li><li>Technical Drawing</li><li>Model Making</li><li>3D Rendering</li></ul>
           <a class="more" href="project.html#syracuse-architecture">View project <span aria-hidden="true">→</span></a>
@@ -436,8 +462,8 @@ html.arriving .name span,html.arriving .name em,html.arriving .hero-fig{animatio
       <article class="proj">
         <a class="media-link" href="project.html#atsa" aria-label="Open project"><figure class="media"><img loading="lazy" src="images/w/association-of-thai-students-in-america-atsa/05.jpg" style="--pos:center 50%" alt="The ATSA team together in front of the ATSA EXPO 2026 backdrop"></figure></a>
         <div class="text">
-          <span class="mono">Director of Marketing &amp; Communications</span>
           <h3>Association of Thai Students in America</h3>
+          <span class="mono">Director of Marketing &amp; Communications</span>
           <p>Started as Graphic Designer across three ATSA platforms covering community programming, admissions guidance and career development. Designed 10+ large-format booth backdrops for the ATSA Expo at CentralWorld and ran intern coordination on the day. Then led marketing and communications through December 2026.</p>
           <ul class="tags"><li>Graphic Design</li><li>Large Format Print</li><li>Event Operations</li><li>Marketing Leadership</li></ul>
           <a class="more" href="project.html#atsa">View project <span aria-hidden="true">→</span></a>
@@ -448,8 +474,8 @@ html.arriving .name span,html.arriving .name em,html.arriving .hero-fig{animatio
       <article class="proj">
         <a class="media-link" href="project.html#student-council" aria-label="Open project"><figure class="media"><img loading="lazy" src="images/student-council-prom.png" alt="Student Council events and promotional design"></figure></a>
         <div class="text">
-          <span class="mono">Leadership</span>
           <h3>President, Student Council '24</h3>
+          <span class="mono">Leadership</span>
           <p>Directed 15+ school-wide events a year as Student Council President and Class of 2024 representative, ran social media, designed all promotional materials, and led a team across two years of programming.</p>
           <ul class="tags"><li>Leadership</li><li>Event Direction</li><li>Brand Management</li></ul>
           <a class="more" href="project.html#student-council">View project <span aria-hidden="true">→</span></a>
@@ -460,8 +486,8 @@ html.arriving .name span,html.arriving .name em,html.arriving .hero-fig{animatio
       <article class="proj">
         <a class="media-link" href="project.html#film-camera" aria-label="Open project"><figure class="media"><img loading="lazy" src="images/nikon-fm2.png" style="--pos:center 40%" alt="Nikon FM2 film photography contact sheet"></figure></a>
         <div class="text">
-          <span class="mono">Personal Archive</span>
           <h3>Film Camera</h3>
+          <span class="mono">Personal Archive</span>
           <p>A visual archive shot on my grandfather's Nikon FM2. Analog photography as a way of seeing slowly, noticing details, and collecting moments from Bangkok to Syracuse.</p>
           <ul class="tags"><li>Film Photography</li><li>Analog</li><li>Visual Storytelling</li></ul>
           <a class="more" href="project.html#film-camera">View project <span aria-hidden="true">→</span></a>
@@ -477,41 +503,41 @@ html.arriving .name span,html.arriving .name em,html.arriving .hero-fig{animatio
 <section id="archive" class="film panel" data-panel="archive">
   <div class="wrap arch-wrap">
     <div class="sec-head">
-      <h2>The <i>Archive</i></h2>
+      <h2>Archive</h2>
     </div>
-    <div class="filters" role="group" aria-label="Filter the archive"><button class="chip" type="button" data-f="all" aria-pressed="true">All<span class="n">31</span></button><button class="chip" type="button" data-f="Brand Work" aria-pressed="false">Brand Work<span class="n">12</span></button><button class="chip" type="button" data-f="Spatial Design" aria-pressed="false">Spatial Design<span class="n">8</span></button><button class="chip" type="button" data-f="Photography" aria-pressed="false">Photography<span class="n">4</span></button><button class="chip" type="button" data-f="Mindfulness" aria-pressed="false">Mindfulness<span class="n">5</span></button><button class="chip" type="button" data-f="Coursework" aria-pressed="false">Coursework<span class="n">2</span></button></div>
+    <div class="filters" role="group" aria-label="Filter the archive"><button class="chip" type="button" data-f="all" aria-pressed="true">All</button><button class="chip" type="button" data-f="Brand Work" aria-pressed="false">Brand Work</button><button class="chip" type="button" data-f="Spatial Design" aria-pressed="false">Spatial Design</button><button class="chip" type="button" data-f="Photography" aria-pressed="false">Photography</button><button class="chip" type="button" data-f="Mindfulness" aria-pressed="false">Mindfulness</button><button class="chip" type="button" data-f="Coursework" aria-pressed="false">Coursework</button></div>
       <ol class="sheet" id="index">
-        <li data-c="Brand Work"><a href="project.html#student-council"><span class="fr"><img src="images/w/president-of-student-council/01.jpg" alt="" loading="lazy" style="object-position:50% 50%;transform-origin:50% 50%"></span><span class="edge"><span class="no">01</span><span class="k">Brand Work</span></span><span class="t">President, Student Council '24</span><span class="y">2022–2024</span></a></li>
-        <li data-c="Brand Work"><a href="project.html#asb-extracurriculars"><span class="fr"><img src="images/w/high-school-extracurricular-activities/01.jpg" alt="" loading="lazy" style="object-position:50.8% 49.3%;transform-origin:50.8% 49.3%;--z:1.1"></span><span class="edge"><span class="no">02</span><span class="k">Brand Work</span></span><span class="t">Leadership &amp; Extracurriculars, ASB</span><span class="y">2022–2024</span></a></li>
-        <li data-c="Brand Work"><a href="project.html#atsa"><span class="fr"><img src="images/w/association-of-thai-students-in-america-atsa/05.jpg" alt="" loading="lazy" style="object-position:48.8% 49.0%;transform-origin:48.8% 49.0%"></span><span class="edge"><span class="no">03</span><span class="k">Brand Work</span></span><span class="t">Association of Thai Students in America</span><span class="y">2025–2026</span></a></li>
-        <li data-c="Brand Work"><a href="project.html#khanom-jeen-meung-khon"><span class="fr"><img src="images/canva/khanom/01.jpg" alt="" loading="lazy" style="object-position:50% 50%;transform-origin:50% 50%"></span><span class="edge"><span class="no">04</span><span class="k">Brand Work</span></span><span class="t">Khanom Jeen Meung Khon</span><span class="y">2021–Now</span></a></li>
-        <li data-c="Brand Work"><a href="project.html#fragrance-club"><span class="fr"><img src="images/canva/fragrance/14.jpg" alt="" loading="lazy" style="object-position:50.0% 46.0%;transform-origin:50.0% 46.0%"></span><span class="edge"><span class="no">05</span><span class="k">Brand Work</span></span><span class="t">The Fragrance Club</span><span class="y">2025–2026</span></a></li>
-        <li data-c="Brand Work"><a href="project.html#mi-clair"><span class="fr"><img src="images/w/mi-clair-press-on-nails-business/01.jpg" alt="" loading="lazy" style="object-position:99.4% 22.3%;transform-origin:99.4% 22.3%;--z:1.15"></span><span class="edge"><span class="no">06</span><span class="k">Brand Work</span></span><span class="t">Mi Clair Nails</span><span class="y">2024</span></a></li>
-        <li data-c="Brand Work"><a href="project.html#asb-cultural-events"><span class="fr"><img src="images/canva/loykrathong/01.jpg" alt="" loading="lazy" style="object-position:9.9% 15.7%;transform-origin:9.9% 15.7%"></span><span class="edge"><span class="no">07</span><span class="k">Brand Work</span></span><span class="t">Cultural Event Direction, ASB</span><span class="y">2022–2024</span></a></li>
-        <li data-c="Brand Work"><a href="project.html#vivaldi-pr"><span class="fr"><img src="images/w/pr/02.jpg" alt="" loading="lazy" style="object-position:50.8% 49.2%;transform-origin:50.8% 49.2%;--z:1.25"></span><span class="edge"><span class="no">08</span><span class="k">Brand Work</span></span><span class="t">Vivaldi Public Relations</span><span class="y">2025</span></a></li>
-        <li data-c="Brand Work"><a href="project.html#first-global-robotics"><span class="fr"><img src="images/w/first-global-competition/02.jpg" alt="" loading="lazy" style="object-position:0.0% 31.4%;transform-origin:0.0% 31.4%"></span><span class="edge"><span class="no">09</span><span class="k">Brand Work</span></span><span class="t">FIRST Global Robotics, Geneva</span><span class="y">2022</span></a></li>
-        <li data-c="Brand Work"><a href="project.html#mine-soap"><span class="fr"><img src="images/w/mine-soap-business/01.jpg" alt="" loading="lazy" style="object-position:25.4% 41.6%;transform-origin:25.4% 41.6%"></span><span class="edge"><span class="no">10</span><span class="k">Brand Work</span></span><span class="t">MINE Soap</span><span class="y">2024–2025</span></a></li>
-        <li data-c="Brand Work"><a href="project.html#engerra"><span class="fr"><img src="images/w/engerra-handmade-bag-business/01.jpg" alt="" loading="lazy" style="object-position:32.0% 41.4%;transform-origin:32.0% 41.4%"></span><span class="edge"><span class="no">11</span><span class="k">Brand Work</span></span><span class="t">Engerra Handmade Bags</span><span class="y">2020–2021</span></a></li>
-        <li data-c="Brand Work"><a href="project.html#syracuse-extracurricular"><span class="fr"><img src="images/w/extracurricular-syracuse-university/01.jpg" alt="" loading="lazy" style="object-position:0.0% 31.9%;transform-origin:0.0% 31.9%"></span><span class="edge"><span class="no">12</span><span class="k">Brand Work</span></span><span class="t">Lunar New Year 2026, Syracuse University</span><span class="y">2026</span></a></li>
-        <li data-c="Spatial Design"><a href="project.html#creel-house"><span class="fr"><img src="images/w/creel-house-3d-model-physical-replica/01.jpg" alt="" loading="lazy" style="object-position:0.0% 48.8%;transform-origin:0.0% 48.8%"></span><span class="edge"><span class="no">13</span><span class="k">Spatial Design</span></span><span class="t">Creel House</span><span class="y">2023</span></a></li>
-        <li data-c="Spatial Design"><a href="project.html#buddha-stand"><span class="fr"><img src="images/w/buddha-stand-design-rendering/01.jpg" alt="" loading="lazy" style="object-position:27.4% 40.5%;transform-origin:27.4% 40.5%"></span><span class="edge"><span class="no">14</span><span class="k">Spatial Design</span></span><span class="t">Buddha Stand</span><span class="y">2022</span></a></li>
-        <li data-c="Spatial Design"><a href="project.html#urban-flow"><span class="fr"><img src="images/w/union/01.jpg" alt="" loading="lazy" style="object-position:92.4% 8.3%;transform-origin:92.4% 8.3%"></span><span class="edge"><span class="no">15</span><span class="k">Spatial Design</span></span><span class="t">Urban Flow</span><span class="y">2025</span></a></li>
-        <li data-c="Spatial Design"><a href="project.html#flw"><span class="fr"><img src="images/w/flw/01.jpg" alt="" loading="lazy" style="object-position:25.3% 50.3%;transform-origin:25.3% 50.3%"></span><span class="edge"><span class="no">16</span><span class="k">Spatial Design</span></span><span class="t">FLW: Herbert Jacobs House</span><span class="y">2024</span></a></li>
-        <li data-c="Spatial Design"><a href="project.html#syracuse-architecture"><span class="fr"><img src="images/w/syracuse-school-of-architecture/04.jpg" alt="" loading="lazy" style="object-position:50.6% 53.2%;transform-origin:50.6% 53.2%"></span><span class="edge"><span class="no">17</span><span class="k">Spatial Design</span></span><span class="t">Syracuse School of Architecture</span><span class="y">2024–2025</span></a></li>
-        <li data-c="Spatial Design"><a href="project.html#notre-dame-buttress"><span class="fr"><img src="images/w/notre-dame-flying-buttress-study/01.jpg" alt="" loading="lazy" style="object-position:0.0% 26.3%;transform-origin:0.0% 26.3%"></span><span class="edge"><span class="no">18</span><span class="k">Spatial Design</span></span><span class="t">Notre Dame Flying Buttress Study</span><span class="y">2022</span></a></li>
-        <li data-c="Spatial Design"><a href="project.html#kings-college-parking"><span class="fr"><img src="images/w/kings-college-parking-expansion/01.jpg" alt="" loading="lazy" style="object-position:88.4% 30.0%;transform-origin:88.4% 30.0%;--z:1.05"></span><span class="edge"><span class="no">19</span><span class="k">Spatial Design</span></span><span class="t">King's College Bangkok Parking Expansion</span><span class="y">2022</span></a></li>
-        <li data-c="Spatial Design"><a href="project.html#veranda-resort"><span class="fr"><img src="images/w/veranda-resort-phuket/01.jpg" alt="" loading="lazy" style="object-position:0.0% 54.1%;transform-origin:0.0% 54.1%"></span><span class="edge"><span class="no">20</span><span class="k">Spatial Design</span></span><span class="t">Veranda Resort Phuket</span><span class="y">2022</span></a></li>
-        <li data-c="Photography"><a href="project.html#digital-camera"><span class="fr"><img src="images/canva/digital/08.jpg" alt="" loading="lazy" style="object-position:53.1% 0.0%;transform-origin:53.1% 0.0%;--z:1.3"></span><span class="edge"><span class="no">21</span><span class="k">Photography</span></span><span class="t">Digital Camera</span></a></li>
-        <li data-c="Photography"><a href="project.html#film-camera"><span class="fr"><img src="images/w/film-camera/01.jpg" alt="" loading="lazy" style="object-position:0.0% 34.7%;transform-origin:0.0% 34.7%;--z:1.2"></span><span class="edge"><span class="no">22</span><span class="k">Photography</span></span><span class="t">Film Camera</span><span class="y">2022–Now</span></a></li>
-        <li data-c="Photography"><a href="project.html#analog-research"><span class="fr"><img src="images/w/the-resurgence-of-analog-research/02.jpg" alt="" loading="lazy" style="object-position:100.0% 34.5%;transform-origin:100.0% 34.5%"></span><span class="edge"><span class="no">23</span><span class="k">Photography</span></span><span class="t">The Resurgence of Analog</span></a></li>
-        <li data-c="Photography"><a href="project.html#linda-mccartney"><span class="fr"><img src="images/w/case-study/01.jpg" alt="" loading="lazy" style="object-position:53.2% 19.7%;transform-origin:53.2% 19.7%"></span><span class="edge"><span class="no">24</span><span class="k">Photography</span></span><span class="t">Linda McCartney Case Study</span></a></li>
-        <li data-c="Mindfulness"><a href="project.html#mindfulness-camp"><span class="fr"><img src="images/w/teacher-assistant-childrens-mindfulness-camp/01.jpg" alt="" loading="lazy" style="object-position:69.2% 35.4%;transform-origin:69.2% 35.4%;--z:1.15"></span><span class="edge"><span class="no">25</span><span class="k">Mindfulness</span></span><span class="t">Teacher Assistant, Children's Mindfulness Camp</span><span class="y">2023</span></a></li>
-        <li data-c="Mindfulness"><a href="project.html#ministry-of-education-visit"><span class="fr"><img src="images/canva/moe/09.jpg" alt="" loading="lazy" style="object-position:78.2% 82.9%;transform-origin:78.2% 82.9%;--z:1.9"></span><span class="edge"><span class="no">26</span><span class="k">Mindfulness</span></span><span class="t">Ministry of Education Mindfulness Program Visit</span><span class="y">2023</span></a></li>
-        <li data-c="Mindfulness"><a href="project.html#mindfulness-leadership-showcase"><span class="fr"><img src="images/w/mindfulness-leadership-showcase/01.jpg" alt="" loading="lazy" style="object-position:33.5% 44.7%;transform-origin:33.5% 44.7%"></span><span class="edge"><span class="no">27</span><span class="k">Mindfulness</span></span><span class="t">Mindfulness Leadership Showcase</span><span class="y">2023</span></a></li>
-        <li data-c="Mindfulness"><a href="project.html#raja-prachanukroh-workshop"><span class="fr"><img src="images/w/raja-prachanukroh-mindfulness-workshop/01.jpg" alt="" loading="lazy" style="object-position:43.4% 75.5%;transform-origin:43.4% 75.5%"></span><span class="edge"><span class="no">28</span><span class="k">Mindfulness</span></span><span class="t">Raja Prachanukroh Mindfulness Workshop</span><span class="y">2023</span></a></li>
-        <li data-c="Mindfulness"><a href="project.html#steps-of-mindfulness"><span class="fr"><img src="images/canva/steps/02.jpg" alt="" loading="lazy" style="object-position:100.0% 48.3%;transform-origin:100.0% 48.3%"></span><span class="edge"><span class="no">29</span><span class="k">Mindfulness</span></span><span class="t">The Steps of Mindfulness</span><span class="y">2023–2024</span></a></li>
-        <li data-c="Coursework"><a href="project.html#prl-214"><span class="fr txt" aria-hidden="true">PRL 214</span><span class="edge"><span class="no">30</span><span class="k">Coursework</span></span><span class="t">PRL 214: Writing for PR: Media and Message</span><span class="y">Fall 2026</span></a></li>
-        <li data-c="Coursework"><a href="project.html#vis-207"><span class="fr txt" aria-hidden="true">VIS 207</span><span class="edge"><span class="no">31</span><span class="k">Coursework</span></span><span class="t">VIS 207: Introduction to Graphic Design</span><span class="y">Fall 2026</span></a></li>
+        <li data-c="Brand Work"><a href="project.html#student-council"><span class="fr"><img src="images/w/president-of-student-council/01.jpg" alt="" loading="lazy" style="object-position:50% 50%;transform-origin:50% 50%"></span><span class="t">President, Student Council '24</span><span class="y">2022–2024</span></a></li>
+        <li data-c="Brand Work"><a href="project.html#asb-extracurriculars"><span class="fr"><img src="images/w/high-school-extracurricular-activities/01.jpg" alt="" loading="lazy" style="object-position:50.8% 49.3%;transform-origin:50.8% 49.3%;--z:1.1"></span><span class="t">Leadership &amp; Extracurriculars, ASB</span><span class="y">2022–2024</span></a></li>
+        <li data-c="Brand Work"><a href="project.html#atsa"><span class="fr"><img src="images/w/association-of-thai-students-in-america-atsa/05.jpg" alt="" loading="lazy" style="object-position:48.8% 49.0%;transform-origin:48.8% 49.0%"></span><span class="t">Association of Thai Students in America</span><span class="y">2025–2026</span></a></li>
+        <li data-c="Brand Work"><a href="project.html#khanom-jeen-meung-khon"><span class="fr"><img src="images/canva/khanom/01.jpg" alt="" loading="lazy" style="object-position:50% 50%;transform-origin:50% 50%"></span><span class="t">Khanom Jeen Meung Khon</span><span class="y">2021–Now</span></a></li>
+        <li data-c="Brand Work"><a href="project.html#fragrance-club"><span class="fr"><img src="images/canva/fragrance/14.jpg" alt="" loading="lazy" style="object-position:50.0% 46.0%;transform-origin:50.0% 46.0%"></span><span class="t">The Fragrance Club</span><span class="y">2025–2026</span></a></li>
+        <li data-c="Brand Work"><a href="project.html#mi-clair"><span class="fr"><img src="images/w/mi-clair-press-on-nails-business/01.jpg" alt="" loading="lazy" style="object-position:99.4% 22.3%;transform-origin:99.4% 22.3%;--z:1.15"></span><span class="t">Mi Clair Nails</span><span class="y">2024</span></a></li>
+        <li data-c="Brand Work"><a href="project.html#asb-cultural-events"><span class="fr"><img src="images/canva/loykrathong/01.jpg" alt="" loading="lazy" style="object-position:9.9% 15.7%;transform-origin:9.9% 15.7%"></span><span class="t">Cultural Event Direction, ASB</span><span class="y">2022–2024</span></a></li>
+        <li data-c="Brand Work"><a href="project.html#vivaldi-pr"><span class="fr"><img src="images/w/pr/02.jpg" alt="" loading="lazy" style="object-position:50.8% 49.2%;transform-origin:50.8% 49.2%;--z:1.25"></span><span class="t">Vivaldi Public Relations</span><span class="y">2025</span></a></li>
+        <li data-c="Brand Work"><a href="project.html#first-global-robotics"><span class="fr"><img src="images/w/first-global-competition/02.jpg" alt="" loading="lazy" style="object-position:0.0% 31.4%;transform-origin:0.0% 31.4%"></span><span class="t">FIRST Global Robotics, Geneva</span><span class="y">2022</span></a></li>
+        <li data-c="Brand Work"><a href="project.html#mine-soap"><span class="fr"><img src="images/w/mine-soap-business/01.jpg" alt="" loading="lazy" style="object-position:25.4% 41.6%;transform-origin:25.4% 41.6%"></span><span class="t">MINE Soap</span><span class="y">2024–2025</span></a></li>
+        <li data-c="Brand Work"><a href="project.html#engerra"><span class="fr"><img src="images/w/engerra-handmade-bag-business/01.jpg" alt="" loading="lazy" style="object-position:32.0% 41.4%;transform-origin:32.0% 41.4%"></span><span class="t">Engerra Handmade Bags</span><span class="y">2020–2021</span></a></li>
+        <li data-c="Brand Work"><a href="project.html#syracuse-extracurricular"><span class="fr"><img src="images/w/extracurricular-syracuse-university/01.jpg" alt="" loading="lazy" style="object-position:0.0% 31.9%;transform-origin:0.0% 31.9%"></span><span class="t">Lunar New Year 2026, Syracuse University</span><span class="y">2026</span></a></li>
+        <li data-c="Spatial Design"><a href="project.html#creel-house"><span class="fr"><img src="images/w/creel-house-3d-model-physical-replica/01.jpg" alt="" loading="lazy" style="object-position:0.0% 48.8%;transform-origin:0.0% 48.8%"></span><span class="t">Creel House</span><span class="y">2023</span></a></li>
+        <li data-c="Spatial Design"><a href="project.html#buddha-stand"><span class="fr"><img src="images/w/buddha-stand-design-rendering/01.jpg" alt="" loading="lazy" style="object-position:27.4% 40.5%;transform-origin:27.4% 40.5%"></span><span class="t">Buddha Stand</span><span class="y">2022</span></a></li>
+        <li data-c="Spatial Design"><a href="project.html#urban-flow"><span class="fr"><img src="images/w/union/01.jpg" alt="" loading="lazy" style="object-position:92.4% 8.3%;transform-origin:92.4% 8.3%"></span><span class="t">Urban Flow</span><span class="y">2025</span></a></li>
+        <li data-c="Spatial Design"><a href="project.html#flw"><span class="fr"><img src="images/w/flw/01.jpg" alt="" loading="lazy" style="object-position:25.3% 50.3%;transform-origin:25.3% 50.3%"></span><span class="t">FLW: Herbert Jacobs House</span><span class="y">2024</span></a></li>
+        <li data-c="Spatial Design"><a href="project.html#syracuse-architecture"><span class="fr"><img src="images/w/syracuse-school-of-architecture/04.jpg" alt="" loading="lazy" style="object-position:50.6% 53.2%;transform-origin:50.6% 53.2%"></span><span class="t">Syracuse School of Architecture</span><span class="y">2024–2025</span></a></li>
+        <li data-c="Spatial Design"><a href="project.html#notre-dame-buttress"><span class="fr"><img src="images/w/notre-dame-flying-buttress-study/01.jpg" alt="" loading="lazy" style="object-position:0.0% 26.3%;transform-origin:0.0% 26.3%"></span><span class="t">Notre Dame Flying Buttress Study</span><span class="y">2022</span></a></li>
+        <li data-c="Spatial Design"><a href="project.html#kings-college-parking"><span class="fr"><img src="images/w/kings-college-parking-expansion/01.jpg" alt="" loading="lazy" style="object-position:88.4% 30.0%;transform-origin:88.4% 30.0%;--z:1.05"></span><span class="t">King's College Bangkok Parking Expansion</span><span class="y">2022</span></a></li>
+        <li data-c="Spatial Design"><a href="project.html#veranda-resort"><span class="fr"><img src="images/w/veranda-resort-phuket/01.jpg" alt="" loading="lazy" style="object-position:0.0% 54.1%;transform-origin:0.0% 54.1%"></span><span class="t">Veranda Resort Phuket</span><span class="y">2022</span></a></li>
+        <li data-c="Photography"><a href="project.html#digital-camera"><span class="fr"><img src="images/canva/digital/08.jpg" alt="" loading="lazy" style="object-position:53.1% 0.0%;transform-origin:53.1% 0.0%;--z:1.3"></span><span class="t">Digital Camera</span></a></li>
+        <li data-c="Photography"><a href="project.html#film-camera"><span class="fr"><img src="images/w/film-camera/01.jpg" alt="" loading="lazy" style="object-position:0.0% 34.7%;transform-origin:0.0% 34.7%;--z:1.2"></span><span class="t">Film Camera</span><span class="y">2022–Now</span></a></li>
+        <li data-c="Photography"><a href="project.html#analog-research"><span class="fr"><img src="images/w/the-resurgence-of-analog-research/02.jpg" alt="" loading="lazy" style="object-position:100.0% 34.5%;transform-origin:100.0% 34.5%"></span><span class="t">The Resurgence of Analog</span></a></li>
+        <li data-c="Photography"><a href="project.html#linda-mccartney"><span class="fr"><img src="images/w/case-study/01.jpg" alt="" loading="lazy" style="object-position:53.2% 19.7%;transform-origin:53.2% 19.7%"></span><span class="t">Linda McCartney Case Study</span></a></li>
+        <li data-c="Mindfulness"><a href="project.html#mindfulness-camp"><span class="fr"><img src="images/w/teacher-assistant-childrens-mindfulness-camp/01.jpg" alt="" loading="lazy" style="object-position:69.2% 35.4%;transform-origin:69.2% 35.4%;--z:1.15"></span><span class="t">Teacher Assistant, Children's Mindfulness Camp</span><span class="y">2023</span></a></li>
+        <li data-c="Mindfulness"><a href="project.html#ministry-of-education-visit"><span class="fr"><img src="images/canva/moe/09.jpg" alt="" loading="lazy" style="object-position:78.2% 82.9%;transform-origin:78.2% 82.9%;--z:1.9"></span><span class="t">Ministry of Education Mindfulness Program Visit</span><span class="y">2023</span></a></li>
+        <li data-c="Mindfulness"><a href="project.html#mindfulness-leadership-showcase"><span class="fr"><img src="images/w/mindfulness-leadership-showcase/01.jpg" alt="" loading="lazy" style="object-position:33.5% 44.7%;transform-origin:33.5% 44.7%"></span><span class="t">Mindfulness Leadership Showcase</span><span class="y">2023</span></a></li>
+        <li data-c="Mindfulness"><a href="project.html#raja-prachanukroh-workshop"><span class="fr"><img src="images/w/raja-prachanukroh-mindfulness-workshop/01.jpg" alt="" loading="lazy" style="object-position:43.4% 75.5%;transform-origin:43.4% 75.5%"></span><span class="t">Raja Prachanukroh Mindfulness Workshop</span><span class="y">2023</span></a></li>
+        <li data-c="Mindfulness"><a href="project.html#steps-of-mindfulness"><span class="fr"><img src="images/canva/steps/02.jpg" alt="" loading="lazy" style="object-position:100.0% 48.3%;transform-origin:100.0% 48.3%"></span><span class="t">The Steps of Mindfulness</span><span class="y">2023–2024</span></a></li>
+        <li data-c="Coursework"><a href="project.html#prl-214"><span class="fr txt" aria-hidden="true">PRL 214</span><span class="t">PRL 214: Writing for PR: Media and Message</span><span class="y">Fall 2026</span></a></li>
+        <li data-c="Coursework"><a href="project.html#vis-207"><span class="fr txt" aria-hidden="true">VIS 207</span><span class="t">VIS 207: Introduction to Graphic Design</span><span class="y">Fall 2026</span></a></li>
       </ol>
   </div>
 </section>
@@ -520,12 +546,11 @@ html.arriving .name span,html.arriving .name em,html.arriving .hero-fig{animatio
   <div class="wrap">
     <div class="sec-head">
       <h2>About</h2>
-      <span class="mono">B.S. Public Relations · Minor in Architecture</span>
     </div>
     <div class="about-grid">
       <figure class="portrait"><img src="images/about/portrait.jpg?v=3" alt="Headshot of Thanida Boonkangvan in a black blazer" loading="lazy"><figcaption class="mono">Thanida Boonkangvan</figcaption></figure>
-      <p class="pull">I don't just think about what looks good. <i>It's about what feels right.</i></p>
-      <div class="purpose"><span class="mono">Purpose statement</span><p>I build brands that people feel before they read: identities, campaigns and stories grounded in culture and strategy, designed to connect brands with the people they serve, across Thai and American audiences.</p></div>
+      <p class="pull">I don't just think about what looks good. It's about what feels right</p>
+      <div class="purpose"><p>I build brands that people feel before they read: identities, campaigns and stories grounded in culture and strategy, designed to connect brands with the people they serve, across Thai and American audiences.</p></div>
       <dl class="facts">
         <div><dt>Libraries carrying my book</dt><dd>300+</dd></div>
         <div><dt>Fragrance Club first-week views vs. baseline</dt><dd>65×</dd></div>
@@ -534,17 +559,14 @@ html.arriving .name span,html.arriving .name em,html.arriving .hero-fig{animatio
       </dl>
       <div class="chapters">
         <article>
-          <span class="mono">Get to know me</span>
           <h3>Stories and heritage</h3>
           <p>A creative from Thailand at Syracuse University. Growing up across <b>Bangkok, Nakhon Si Thammarat and Chonburi</b> taught me that the best experiences come with a story.</p>
         </article>
         <article>
-          <span class="mono">From architecture to PR</span>
           <h3>Why people are drawn in</h3>
           <p>Architecture taught me to design spaces; what fascinates me is <b>why people are drawn to them</b>. That curiosity led me to public relations and brand strategy.</p>
         </article>
         <article>
-          <span class="mono">What drives me</span>
           <h3>The invisible threads</h3>
           <p>Culture, human behavior and <b>luxury, beauty and visual storytelling</b>: the invisible threads that connect people to places, brands and each other.</p>
         </article>
@@ -557,7 +579,7 @@ html.arriving .name span,html.arriving .name em,html.arriving .hero-fig{animatio
         <article><figure class="love-pic"><img src="images/about/drawing.jpg" alt="The Steps of Mindfulness book and the Tetra Award-winning illustration" loading="lazy"></figure><h4>Drawing &amp; illustration</h4><p>I wrote and illustrated <i>The Steps of Mindfulness</i>, now in 300+ public libraries in Thailand, and won a Tetra Award at the MPED International Art &amp; Design Competition for a piece on mental health in the K-pop industry.</p></article>
         <article><figure class="love-pic whole"><img src="images/about/ikebana.jpg" alt="An ikebana flower arrangement" loading="lazy"></figure><h4>Ikebana</h4><p>The Japanese art of flower arrangement (生花, "making flowers alive") taught me to create space for beauty rather than impose it, and to value the creative journey over the outcome.</p></article>
         <article><figure class="love-pic"><img src="images/w/teacher-assistant-childrens-mindfulness-camp/01.jpg" alt="Thanida assisting at a children’s mindfulness camp" loading="lazy"></figure><h4>Self-discovery</h4><p>I value mindfulness, personal growth and understanding myself deeply, and I enjoy helping people understand themselves and others through stories and creative work.</p></article>
-        <div class="fun"><p><span class="mono">Fun fact</span> I fell in love with graphic design in 10th grade, designing a magazine for World Literature class.</p><figure class="fun-pic"><img src="images/about/magazine.jpg" alt="Spreads from the gothic literature magazine Thanida designed in 10th grade" loading="lazy"></figure></div>
+        <div class="fun"><p><b>Fun fact:</b> I fell in love with graphic design in 10th grade, designing a magazine for World Literature class.</p><figure class="fun-pic"><img src="images/about/magazine.jpg" alt="Spreads from the gothic literature magazine Thanida designed in 10th grade" loading="lazy"></figure></div>
       </div>
     </div>
   </div>
@@ -567,7 +589,6 @@ html.arriving .name span,html.arriving .name em,html.arriving .hero-fig{animatio
   <div class="wrap exp-wrap">
     <div class="sec-head">
       <h2>Experience</h2>
-      <span class="mono">Newest first</span>
     </div>
     <ol class="exp">
       <li><span class="mono">Aug 2026 — Dec 2026</span><div><h3>Director of Marketing &amp; Communications</h3><p class="org">Association of Thai Students in America · Remote</p><ul class="bul"><li>Coordinated cross-functionally with the External Relations, Tech, Regional Vice President, and Board of Directors teams to ensure marketing initiatives support organizational goals and timelines</li><li>Designed the Virtual Career Fair 2027 platform in Figma and collaborated with the Tech team to build it into the live registration site</li><li>Built a shared graphics production calendar for the Virtual Career Fair campaign, assigning 30+ posts and stories across 5 designers with first drafts due 5 days before each post date</li></ul></div></li>
@@ -580,10 +601,10 @@ html.arriving .name span,html.arriving .name em,html.arriving .hero-fig{animatio
       <li><span class="mono">Feb 2020 — Dec 2021</span><div><h3>Co-Founder &amp; Designer</h3><p class="org">Engerra Handmade Bags · Bangkok, Thailand</p><ul class="bul"><li>Identified a pandemic-driven shift toward multi-use bags as people adapted to working from home and reduced travel</li><li>Led product design and go-to-market strategy, translating market insight into a sellable product line</li><li>Sold 15+ units, validating product-market fit for a newly launched brand</li></ul></div></li>
     </ol>
     <div class="meta-grid">
-      <div><span class="mono">Education</span><p><b>Syracuse University, S.I. Newhouse School of Public Communications</b><br>B.S. Public Relations, Minor in Architecture · May 2028<br>GPA 3.7 · Dean's List, all semesters</p><p class="cert"><b>Inside LVMH Certificate</b> · LVMH · 2026<br>Specialization in Creation &amp; Branding, Retail &amp; Client Experience · <a href="images/certificates/inside-lvmh.jpg" target="_blank" rel="noopener">View certificate ↗</a></p></div>
-      <div><span class="mono">Skills</span><p>KOL &amp; influencer marketing, Instagram, YouTube, TikTok, Adobe Creative Suite (Photoshop, Illustrator, InDesign), Canva, AutoCAD, SketchUp, analog &amp; digital photography, Claude, ChatGPT, Gemini, Microsoft 365</p></div>
-      <div><span class="mono">Activities</span><p><b>Author &amp; Illustrator</b>, <i>The Steps of Mindfulness</i> children's book · Bangkok · 2023–2024<br><b>Team Leader &amp; Media Director</b>, FIRST Global Robotics Competition · Geneva · May–Dec 2022<br>Grew personal beauty content to 191K+ views and 89K viewers in 30 days, 81% non-followers, via Reels</p></div>
-      <div><span class="mono">Languages</span><p>Thai (native), English (fluent), Korean (elementary), Chinese (elementary)</p></div>
+      <div><h3 class="mg">Education</h3><p><b>Syracuse University, S.I. Newhouse School of Public Communications</b><br>B.S. Public Relations, Minor in Architecture · May 2028<br>GPA 3.7 · Dean's List, all semesters</p><p class="cert"><b>Inside LVMH Certificate</b> · LVMH · 2026<br>Specialization in Creation &amp; Branding, Retail &amp; Client Experience · <a href="images/certificates/inside-lvmh.jpg" target="_blank" rel="noopener">View certificate ↗</a></p></div>
+      <div><h3 class="mg">Skills</h3><p>KOL &amp; influencer marketing, Instagram, YouTube, TikTok, Adobe Creative Suite (Photoshop, Illustrator, InDesign), Canva, AutoCAD, SketchUp, analog &amp; digital photography, Claude, ChatGPT, Gemini, Microsoft 365</p></div>
+      <div><h3 class="mg">Activities</h3><p><b>Author &amp; Illustrator</b>, <i>The Steps of Mindfulness</i> children's book · Bangkok · 2023–2024<br><b>Team Leader &amp; Media Director</b>, FIRST Global Robotics Competition · Geneva · May–Dec 2022<br>Grew personal beauty content to 191K+ views and 89K viewers in 30 days, 81% non-followers, via Reels</p></div>
+      <div><h3 class="mg">Languages</h3><p>Thai (native), English (fluent), Korean (elementary), Chinese (elementary)</p></div>
     </div>
   </div>
 </section>
@@ -591,7 +612,7 @@ html.arriving .name span,html.arriving .name em,html.arriving .hero-fig{animatio
 <section class="contact" id="contact">
   <div class="wrap">
     <div class="c-lead">
-      <h2>Let's work <em>together</em></h2>
+      <h2>Let's work together</h2>
       <p>If you're building something that needs to feel like something, let's talk.</p>
     </div>
     <div class="c-row">

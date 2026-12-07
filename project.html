@@ -186,6 +186,24 @@ h1{grid-column:1/span 9;margin:12px 0 0;font-family:var(--display);font-weight:4
   .pager{grid-template-columns:1fr}
   .pager a.next{border-left:0;border-top:1px solid var(--line);padding-left:0;text-align:left}
 }
+
+/* Plain pass: no pills, dividers, eyebrows, breadcrumbs, accent italics, translucency or negative tracking */
+.nav{background:var(--paper);backdrop-filter:none;border-bottom:0}
+.mark i{color:inherit;font-style:normal}
+h1{letter-spacing:normal}
+.role{font-style:normal;color:var(--muted)}
+.facts,.story,.paper,.to-top-wrap,.pager,.pager a.next,.foot{border:0}
+.facts{padding-top:0}
+.paper{padding-top:0}
+.tags li{border:0;padding:0;border-radius:0;color:var(--muted)}
+.tags li:not(:last-child)::after{content:","}
+.tags{gap:0 .35em}
+.show-all,.to-top{border-radius:0}
+.lb{background:#080c0a}
+.lb button{border:0;border-radius:0}
+.lb .c{color:#c9d0cc}
+.vid video{border-radius:0}
+.pic:hover img{transform:none}
 </style>
 <meta property="og:type" content="article">
 <meta property="og:title" content="Project · Thanida Boonkangvan">
@@ -196,7 +214,7 @@ h1{grid-column:1/span 9;margin:12px 0 0;font-family:var(--display);font-weight:4
 <body>
 <nav class="nav" aria-label="Main">
   <div class="wrap">
-    <a class="mark" href="index.html" aria-label="Thanida Boonkangvan, home"><span class="tb" aria-hidden="true"></span><span>Thanida <i>B.</i></span></a>
+    <a class="mark" href="index.html" aria-label="Thanida Boonkangvan, home"><span class="tb" aria-hidden="true"></span><span>Thanida B.</span></a>
     <ul>
       <li><a href="portfolio.html#work">Work</a></li>
       <li><a href="portfolio.html#archive">Archive</a></li>
@@ -214,7 +232,7 @@ h1{grid-column:1/span 9;margin:12px 0 0;font-family:var(--display);font-weight:4
   <div class="c" id="lb-c"></div>
 </div>
 
-<script src="projects.js?v=20261206a"></script>
+<script src="projects.js?v=20261207a"></script>
 <script>
 (function(){
   var P = window.PROJECTS || [];
@@ -236,7 +254,6 @@ h1{grid-column:1/span 9;margin:12px 0 0;font-family:var(--display);font-weight:4
     imgs = p.images || [];
     var h = '';
     h += '<header class="head">';
-    h +=   '<div class="crumbs small"><a href="portfolio.html#archive">Archive</a><span>/</span><span>'+esc(p.category)+'</span></div>';
     h +=   '<h1>'+esc(p.title)+'</h1>';
     if(p.role) h += '<p class="role">'+esc(p.role)+'</p>';
     h +=   '<dl class="facts">';
@@ -277,13 +294,11 @@ h1{grid-column:1/span 9;margin:12px 0 0;font-family:var(--display);font-weight:4
       var cls = 'story' + (media ? '' : ' solo') + (list.length >= 3 ? ' many' : '') + (wide ? ' wide' : (media && flip ? ' flip' : ''));
       if(media && !wide) flip = !flip;
       var c = '';
-      if(o.kicker) c += '<span class="kicker">'+esc(o.kicker)+'</span>';
       if(o.title) c += '<h2>'+esc(o.title)+'</h2>';
       if(o.meta) c += '<span class="small">'+esc(o.meta)+'</span>';
       if(o.text) c += '<p'+(o.big?' class="big"':'')+'>'+esc(o.text)+'</p>';
       c += tags(o.tags);
       (o.links || (o.link ? [o.link] : [])).forEach(function(l){ c += '<a class="ext" href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.label)+' ↗</a>'; });
-      if(list.length > 2) c += '<span class="count">'+list.length+' photos</span>';
       if(o.paper) c += '<details class="paper"><summary>Read the full paper</summary><h3>'+esc(o.paper.title)+'</h3><span class="small">'+esc(o.paper.byline)+'</span>'+o.paper.paras.map(function(x){return '<p>'+esc(x)+'</p>'}).join('')+'</details>';
       var LIMIT = 8, body;
       // long-scroll layout: every photo in one column, the text pinned beside it

@@ -115,24 +115,31 @@ body.leaving .desc,body.leaving .enter,body.leaving .top,body.leaving .bottom{tr
   .enter{margin-left:0}
   .name{font-size:clamp(2.8rem,15vw,4.5rem)}
 }
+
+/* Plain pass: no glow, grain, gradients, pills, italics or negative tracking */
+.name,.name .l1{letter-spacing:normal}
+.desc{font-style:normal;color:var(--paper);opacity:1;animation:none}
+.enter{border-radius:0;border-color:var(--paper);opacity:1;animation:none}
+.enter::before{display:none}
+.enter:hover,.enter:focus-visible{background:var(--paper);color:var(--night);border-color:var(--paper)}
+.photo::after{background:rgba(11,16,14,.6)}
+.photo img{animation:none;transform:none}
+.ch{transform:none;animation:none}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Thanida Boonkangvan", "url": "https://thanidabkv.github.io/", "image": "https://thanidabkv.github.io/images/film/01.jpg", "jobTitle": "Brand Strategist & Designer", "description": "Public relations student at Syracuse University's Newhouse School with a minor in architecture, working in brand strategy, bilingual Thai/English PR, content strategy and graphic design.", "email": "mailto:thanidabkv@gmail.com", "alumniOf": {"@type": "CollegeOrUniversity", "name": "Syracuse University, S.I. Newhouse School of Public Communications"}, "address": {"@type": "PostalAddress", "addressLocality": "Syracuse", "addressRegion": "NY", "addressCountry": "US"}, "knowsLanguage": ["Thai", "English", "Korean", "Chinese"], "knowsAbout": ["Public relations", "Brand strategy", "Graphic design", "Content strategy", "Bilingual communications", "KOL and influencer marketing", "Film photography", "Architecture"], "sameAs": ["https://www.linkedin.com/in/thanidabkv", "https://app.joinhandshake.com/profiles/thanidabkv"]}</script>
 </head>
 <body>
 <main class="stage">
   <div class="photo" aria-hidden="true"><img src="images/film/01.jpg" alt=""></div>
-  <div class="glow" aria-hidden="true"></div>
-  <div class="grain" aria-hidden="true"></div>
 
   <div class="top">
-    <span class="brand"><span class="tb" role="img" aria-label="tb monogram"></span><span class="mono">Portfolio · 2026</span></span>
-    <span class="mono">Syracuse, NY — Bangkok, TH</span>
+    <span class="brand"><span class="tb" role="img" aria-label="tb monogram"></span></span>
   </div>
 
   <div class="center">
     <h1 class="name" aria-label="Thanida Boonkangvan"><span class="l1" aria-hidden="true">Thanida</span><span class="l2" aria-hidden="true">Boonkangvan</span></h1>
-    <p class="desc"><span class="role">Brand Strategist &amp; Designer · PR</span>Design, storytelling and strategy for brands that connect with people.</p>
-    <button class="enter" id="enter" type="button">Step inside <span class="arrow">→</span></button>
+    <p class="desc">Design, storytelling and strategy for brands that connect with people.</p>
+    <button class="enter" id="enter" type="button">Step inside</button>
   </div>
 
   <div class="bottom">
@@ -140,28 +147,9 @@ body.leaving .desc,body.leaving .enter,body.leaving .top,body.leaving .bottom{tr
     <span class="mono links"><a href="https://www.linkedin.com/in/thanidabkv">LinkedIn</a><a href="mailto:thanidabkv@gmail.com">Email</a></span>
   </div>
 </main>
-<div class="pour" aria-hidden="true"><i class="a"></i><i class="b"></i></div>
 
 <script>
-// Split the name into letters for the staggered rise
-var n=0;
-document.querySelectorAll('.name .l1, .name .l2').forEach(function(line){
-  var t=line.textContent; line.textContent='';
-  for(var c of t){var s=document.createElement('span');s.className='ch';s.style.setProperty('--i',n++);s.textContent=c;line.appendChild(s)}
-});
-// Glow follows the pointer, slowly
-var glow=document.querySelector('.glow');
-addEventListener('pointermove',function(e){glow.style.setProperty('--gx',e.clientX+'px');glow.style.setProperty('--gy',e.clientY+'px')});
-// Enter: pour the glaze, then go to the portfolio
-document.getElementById('enter').addEventListener('click',function(){
-  if(document.body.classList.contains('leaving'))return;
-  document.body.classList.add('leaving');
-  try{sessionStorage.setItem('arrive','1')}catch(e){}
-  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  setTimeout(function(){location.href='portfolio.html'}, reduce?50:1150);
-});
-// Coming back with the browser's back button: reset
-addEventListener('pageshow',function(e){if(e.persisted)document.body.classList.remove('leaving')});
+document.getElementById('enter').addEventListener('click',function(){location.href='portfolio.html'});
 </script>
 </body>
 </html>
