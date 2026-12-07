@@ -332,11 +332,12 @@ html.has-reel .work-list{display:none}
 .reel-head h2{margin:0;font:400 var(--step-3)/1 var(--display)}
 .reel-head h2 i{color:var(--glaze)}
 .reel-go{display:flex;gap:10px;flex-wrap:wrap}
-.reel-go .go{position:relative;display:inline-flex;align-items:center;gap:10px;padding:11px 20px 11px 22px;border:1px solid color-mix(in srgb,currentColor 40%,transparent);border-radius:999px;
-  font:500 .9rem var(--body);letter-spacing:.02em;text-decoration:none;color:inherit;overflow:hidden;isolation:isolate;transition:color .3s,border-color .3s}
-.reel-go .go::before{content:"";position:absolute;inset:0;z-index:-1;background:#A9C6B6;transform:translateY(101%);transition:transform .45s cubic-bezier(.2,.75,.15,1)}
+.reel-go .go{position:relative;display:inline-flex;align-items:center;gap:10px;padding:7px 22px 9px;border:1.5px solid color-mix(in srgb,var(--edge) 70%,transparent);
+  border-radius:34px 26px 38px 24px/26px 36px 24px 32px;font:400 1.55rem/1 var(--hand);color:var(--edge);text-decoration:none;overflow:hidden;isolation:isolate;transition:color .3s,border-color .3s,transform .3s}
+.reel-go .go:nth-child(2){border-radius:26px 38px 24px 34px/34px 24px 36px 26px}
+.reel-go .go::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--edge);transform:translateY(101%);transition:transform .45s cubic-bezier(.2,.75,.15,1)}
 .reel-go .go:hover::before,.reel-go .go:focus-visible::before{transform:none}
-.reel-go .go:hover,.reel-go .go:focus-visible{color:#0E1412;border-color:#A9C6B6}
+.reel-go .go:hover,.reel-go .go:focus-visible{color:#0E1412;border-color:var(--edge);transform:rotate(-1deg)}
 .reel-go .go span{transition:transform .45s cubic-bezier(.2,.75,.15,1)}
 .reel-go .go:hover span{transform:translateX(4px)}
 .reel-vp{align-self:center}
@@ -357,7 +358,7 @@ html:not(.has-reel) .reel{display:none}
 .reel .fr img{display:block;height:var(--h);width:calc(var(--h) * 1.5);object-fit:cover;filter:saturate(.85) brightness(.92);transition:filter .4s}
 .reel .cell.on .fr img{filter:none}
 .reel .cell .no{position:absolute;bottom:calc(var(--h) * -.15);left:calc(var(--h) * .1);font:400 calc(var(--h) * .085)/1 var(--hand);color:var(--edge)}
-.reel .brand{position:absolute;top:calc(var(--h) * -.15);left:calc(var(--h) * .5);font:600 calc(var(--h) * .048)/1 var(--body);letter-spacing:.2em;color:var(--edge);opacity:.75}
+.reel .brand{position:absolute;top:calc(var(--h) * -.043);left:calc(var(--h) * .5);font:600 max(8px,calc(var(--h) * .032))/1 var(--body);letter-spacing:.2em;color:var(--edge);opacity:.75}
 /* the grease-pencil circle a photographer draws around the keeper on a contact sheet */
 .reel .pick{position:absolute;left:calc(var(--h) * -.02);right:calc(var(--h) * -.02);top:calc(var(--h) * -.1);bottom:calc(var(--h) * -.1);pointer-events:none;
   border:3px solid var(--grease);border-radius:46% 54% 50% 50% / 58% 44% 56% 42%;transform:rotate(-3deg) scale(.96);opacity:0;transition:opacity .35s,transform .45s cubic-bezier(.2,.7,.2,1)}
