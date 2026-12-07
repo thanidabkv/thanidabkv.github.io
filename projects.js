@@ -2293,7 +2293,7 @@ window.PROJECTS = [
   "id": "vivaldi-pr",
   "title": "Vivaldi Public Relations",
   "category": "Brand Work",
-  "summary": "Drafted 5+ bilingual Thai/English press releases for Hyundai Santa Fe, RAVA Beach Club and a live Coway crisis response. Represented the agency on-site at the Hyundai Santa Fe launch managing VIP relations, vetted KOL partners for Vimut Hospital on audience and brand fit, and supported real-time sentiment monitoring at live product launches.",
+  "summary": "Drafted 5+ bilingual Thai/English press releases for Hyundai Santa Fe, RAVA Beach Club and a live Coway crisis response. Represented the agency on-site at the Hyundai Santa Fe launch managing VIP relations, vetted 14 KOL partners for Vimut Hospital's HPV vaccine campaign on audience and brand fit, and supported real-time sentiment monitoring at live product launches.",
   "tags": [
    "PR Strategy",
    "Bilingual Campaigns",
