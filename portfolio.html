@@ -326,8 +326,15 @@ html.arriving .name span,html.arriving .name em,html.arriving .hero-fig{animatio
 /* ---- Selected Work: a 35mm strip on a light table (reel.js) ---- */
 :root{--hand:"Nanum Pen Script","Bradley Hand",cursive;--arch:"Architects Daughter","Bradley Hand",cursive}
 html.has-reel .work-list{display:none}
-.reel{--edge:#D9A441;--film:#17110D;--grease:#E8513B;position:relative;background:#0E1412;color:#EDEFEA;padding:clamp(28px,4vw,48px) 0 clamp(28px,4vw,44px);overflow:hidden}
-.reel::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(var(--h,260px) * 1.9);background:radial-gradient(ellipse 60% 70% at 50% 55%,rgba(237,239,234,.11),transparent 72%);pointer-events:none}
+.reel{--edge:#D9A441;--film:#17110D;--grease:#E8513B;position:relative;background:#0E1412;color:#EDEFEA;overflow:hidden;
+  min-height:calc(100svh - 58px);display:grid;grid-template-rows:auto 1fr auto;padding:clamp(24px,3vw,40px) 0 clamp(24px,3vw,40px)}
+.reel-head{position:relative;max-width:var(--max);width:100%;margin:0 auto;padding:0 var(--gutter);display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.reel-head h2{margin:0;font:400 var(--step-3)/1 var(--display)}
+.reel-head h2 i{color:var(--glaze)}
+.reel-head .hand{color:var(--edge);font-size:1.5rem}
+.reel-vp{align-self:center}
+#work{border-top:0}
+.reel::before{content:"";position:absolute;left:0;right:0;top:50%;transform:translateY(-60%);height:calc(var(--h,260px) * 2.2);background:radial-gradient(ellipse 60% 70% at 50% 55%,rgba(237,239,234,.11),transparent 72%);pointer-events:none}
 html:not(.has-reel) .reel{display:none}
 .reel-vp{position:relative;overflow:hidden;cursor:grab;touch-action:pan-y;padding:calc(var(--h) * .22) 0;outline:none}
 .reel-vp:focus-visible{box-shadow:inset 0 0 0 2px var(--glaze)}
@@ -388,27 +395,31 @@ html:not(.has-reel) .reel{display:none}
   .work-next{grid-template-columns:1fr}
 }
 
-/* ---- Archive: a building, one floor per category (plan.js) ---- */
+/* ---- Archive: a building, every floor stacked (plan.js) ---- */
 html.has-plan #archive .filters,html.has-plan #index{display:none}
-.plan-host{display:grid;grid-template-columns:210px minmax(0,1fr);grid-template-rows:auto 1fr;gap:28px clamp(24px,3vw,44px);align-items:start}
-.plan-host .floors{grid-column:1;grid-row:1}
-.plan-host .peek{grid-column:1;grid-row:2}
-.plan-host .plan{grid-column:2;grid-row:1/span 2}
-/* the floor picker is a little section drawing of the building, top floor first */
-.floors{display:grid;position:relative;padding-top:34px;font-family:var(--arch)}
+.plan-host{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(24px,3vw,48px);align-items:start}
+/* the floor picker: a little section drawing of the building, pinned while you scroll */
+.floors{position:sticky;top:96px;display:grid;padding-top:34px;font-family:var(--arch)}
 .floors::before{content:"";position:absolute;top:0;left:-6px;right:-6px;height:36px;background:var(--ink);clip-path:polygon(0 100%,50% 0,100% 100%,96% 100%,50% 8%,4% 100%)}
-.floors button{position:relative;display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:baseline;text-align:left;padding:12px 10px 10px;min-height:56px;
-  border:2px solid var(--ink);border-top-width:0;background:var(--paper);color:var(--ink);font:inherit;font-size:.95rem;line-height:1.15;cursor:pointer;transition:background .25s,color .25s}
-.floors button:first-of-type{border-top-width:2px}
-.floors button .lv{font-size:.8rem;color:var(--muted)}
-.floors button .ct{font-size:.85rem;color:var(--muted)}
-.floors button .here{display:none;font:400 1.25rem/1 var(--hand);color:var(--glaze);white-space:nowrap}
-.floors button:hover{background:color-mix(in srgb,var(--celadon) 12%,var(--paper))}
-.floors button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
-.floors button[aria-selected="true"] .lv,.floors button[aria-selected="true"] .ct{color:var(--glaze)}
-.floors button[aria-selected="true"] .here{display:inline}
-.floors button[aria-selected="true"] .ct{display:none}
+.floors a{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:baseline;padding:12px 10px 10px;min-height:54px;text-decoration:none;
+  border:2px solid var(--ink);border-top-width:0;background:var(--paper);color:var(--ink);font-size:.95rem;line-height:1.15;transition:background .25s,color .25s}
+.floors a:first-of-type{border-top-width:2px}
+.floors .lv,.floors .ct{font-size:.8rem;color:var(--muted)}
+.floors .here{display:none;font:400 1.25rem/1 var(--hand);color:var(--glaze);white-space:nowrap}
+.floors a:hover{background:color-mix(in srgb,var(--celadon) 12%,var(--paper))}
+.floors a[aria-current]{background:var(--ink);color:var(--paper)}
+.floors a[aria-current] .lv{color:var(--glaze)}
+.floors a[aria-current] .ct{display:none}
+.floors a[aria-current] .here{display:inline}
 .floors .ground{display:block;margin:0 -6px;padding-top:6px;border-top:3px double var(--ink);font-size:.78rem;color:var(--muted);text-align:center}
+.levels{display:grid;gap:clamp(56px,7vw,96px)}
+.level{scroll-margin-top:90px}
+.lv-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:22px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.lv-head .hand{font-size:1.6rem;color:var(--celadon)}
+.lv-head h3{margin:0;font:400 clamp(1.7rem,3vw,2.4rem)/1 var(--display)}
+.lv-head .mono{margin-left:auto}
+.lv-body{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:clamp(20px,2.6vw,36px);align-items:start}
+.level.tall .lv-body{grid-template-columns:minmax(0,420px) minmax(0,1fr)}
 .plan{position:relative;width:100%;background:var(--paper);
   background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:24px 24px;outline:1.5px solid var(--ink);outline-offset:10px}
 .plan svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -422,8 +433,10 @@ html.has-plan #archive .filters,html.has-plan #index{display:none}
 .plan .tblk rect,.plan .tblk path{fill:none;stroke:var(--ink);stroke-width:1.2}
 .plan .tblk text{fill:var(--ink);font-size:12px}
 .plan .tblk .big{font-size:16px}
+.plan:not(.drawn) svg,.plan:not(.drawn) .rooms{visibility:hidden}
 .plan .annot{opacity:0;transition:opacity .6s 1s}
 .plan.drawn .annot{opacity:1}
+.plan.still .annot{transition:none}
 .plan .rooms{position:absolute;inset:0}
 .rm{position:absolute;display:block;overflow:hidden;text-decoration:none;color:var(--ink);padding:5px}
 .rm img{position:absolute;inset:5px;width:calc(100% - 10px);height:calc(100% - 10px);object-fit:cover;opacity:0;transition:opacity .45s}
@@ -437,41 +450,32 @@ html.has-plan #archive .filters,html.has-plan #index{display:none}
 .rm .no{font-size:.75rem;color:var(--muted)}
 .rm .nm{font-size:clamp(.8rem,1vw,.98rem);line-height:1.2;overflow-wrap:break-word;hyphens:auto}
 .rm .yr{font-size:.75rem;color:var(--muted)}
-.rm.on img,.rm:focus-visible img{opacity:1}
-.rm.on::after,.rm:focus-visible::after{opacity:1}
+.rm.on img{opacity:1}
+.rm.on::after{opacity:1}
 .rm.noimg.on::after{opacity:.12}
 .rm.on .lbl,.rm.on .no,.rm.on .yr{color:#fff}
 .rm.noimg.on .lbl,.rm.noimg.on .no,.rm.noimg.on .yr{color:var(--ink)}
-.rm:focus-visible{outline:3px solid var(--celadon);outline-offset:-3px}
 @media (hover:none){.rm img{opacity:.85}.rm::after{opacity:.5}.rm .lbl,.rm .no,.rm .yr{color:#fff}.rm.noimg .lbl,.rm.noimg .no,.rm.noimg .yr{color:var(--ink)}.rm.noimg::after{opacity:0}}
-.peek{display:grid;gap:8px;align-content:start;padding-top:4px}
-.peek .pic{aspect-ratio:4/3;overflow:hidden;background:var(--paper-2);outline:1px solid var(--line);outline-offset:4px;margin-bottom:10px}
-.peek .pic img{width:100%;height:100%;object-fit:cover}
-.peek .pic.code{display:grid;place-items:center;font:400 2.6rem var(--hand);color:var(--celadon)}
-.peek .hand{color:var(--celadon);font-size:1.5rem}
-.peek h3{margin:0;font:400 clamp(1.5rem,2.2vw,2rem)/1.1 var(--display)}
-.peek p{margin:0;color:var(--muted);font-size:.95rem}
-.peek a{justify-self:start;margin-top:6px;font-weight:500;font-size:.95rem;text-decoration:none;color:var(--ink);border-bottom:2px solid var(--celadon)}
-.peek a:hover{color:var(--celadon)}
-.peek.empty{border-left:2px solid var(--ink);padding-left:16px}
-.plan-schedule{margin-top:clamp(48px,6vw,80px)}
-.plan-schedule h3{margin:0 0 12px;font:400 clamp(1.4rem,2.4vw,1.9rem)/1.1 var(--display);display:flex;gap:14px;align-items:baseline}
-.plan-schedule h3 .hand{color:var(--celadon);font-size:1.5rem}
-.plan-schedule table{width:100%;border-collapse:collapse;font-family:var(--arch)}
-.plan-schedule th,.plan-schedule td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);font-size:.92rem}
-.plan-schedule th{font-weight:400;color:var(--muted);font-size:.82rem;border-bottom:2px solid var(--ink)}
-.plan-schedule td.no{color:var(--muted);width:70px}
-.plan-schedule td a{text-decoration:none}
-.plan-schedule tr.on td a,.plan-schedule td a:hover{color:var(--celadon)}
-.plan-schedule td:last-child{width:110px;color:var(--muted)}
+/* the room schedule beside each plan */
+.key{font-family:var(--arch)}
+.key-h{display:block;font-size:.82rem;color:var(--muted);padding-bottom:6px;border-bottom:2px solid var(--ink)}
+.key ol{list-style:none;margin:0;padding:0}
+.key a{display:grid;grid-template-columns:42px minmax(0,1fr);column-gap:8px;padding:9px 4px;border-bottom:1px solid var(--line);text-decoration:none;font-size:.9rem;line-height:1.25;transition:background .2s}
+.key .no{color:var(--muted);grid-row:span 2}
+.key .yr{grid-column:2;font-size:.76rem;color:var(--muted)}
+.key li.on a,.key a:focus-visible{background:color-mix(in srgb,var(--celadon) 14%,var(--paper))}
+.key li.on .nm{color:var(--celadon)}
+@media (max-width:1100px){
+  .lv-body,.level.tall .lv-body{grid-template-columns:1fr}
+  .key ol{columns:2;column-gap:28px}
+  .key li{break-inside:avoid}
+}
 @media (max-width:900px){
-  .plan-host{grid-template-columns:1fr;grid-template-rows:auto;gap:28px}
-  .plan-host .floors,.plan-host .plan{grid-column:1;grid-row:auto}
-  .plan-host .peek{display:none}
-  .floors{max-width:420px;width:100%;justify-self:center}
-  .floors button{min-height:46px;padding:10px}
+  .plan-host{grid-template-columns:1fr}
+  .floors{display:none}
   .plan{outline-offset:6px}
 }
+@media (max-width:560px){.key ol{columns:1}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Thanida Boonkangvan", "url": "https://thanidabkv.github.io/", "image": "https://thanidabkv.github.io/images/film/01.jpg", "jobTitle": "Brand Strategist & Designer", "description": "Public relations student at Syracuse University's Newhouse School with a minor in architecture, working in brand strategy, bilingual Thai/English PR, content strategy and graphic design.", "email": "mailto:thanidabkv@gmail.com", "alumniOf": {"@type": "CollegeOrUniversity", "name": "Syracuse University, S.I. Newhouse School of Public Communications"}, "address": {"@type": "PostalAddress", "addressLocality": "Syracuse", "addressRegion": "NY", "addressCountry": "US"}, "knowsLanguage": ["Thai", "English", "Korean", "Chinese"], "knowsAbout": ["Public relations", "Brand strategy", "Graphic design", "Content strategy", "Bilingual communications", "KOL and influencer marketing", "Film photography", "Architecture"], "sameAs": ["https://www.linkedin.com/in/thanidabkv", "https://app.joinhandshake.com/profiles/thanidabkv"]}</script>
 <meta name="twitter:card" content="summary_large_image">
@@ -515,14 +519,9 @@ html.has-plan #archive .filters,html.has-plan #index{display:none}
 </header>
 
 <section id="work" class="panel" data-panel="work">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Selected <i>Work</i></h2>
-      <span class="mono">8 projects · 2022 — Present</span>
-    </div>
-  </div>
-
+  <noscript><div class="wrap"><div class="sec-head"><h2>Selected <i>Work</i></h2><span class="mono">8 projects · 2022 — Present</span></div></div></noscript>
   <div class="reel" id="reel">
+    <div class="reel-head"><h2>Selected <i>Work</i></h2><span class="hand">8 frames, 2022 to now</span></div>
     <div class="reel-vp" tabindex="0" aria-label="Film strip of selected projects. Use the arrow keys to move along it."><div class="reel-strip"></div></div>
     <div class="reel-foot">
       <div class="reel-cap" aria-live="polite"></div>
@@ -646,7 +645,6 @@ html.has-plan #archive .filters,html.has-plan #index{display:none}
       <span class="mono">31 projects · 5 floors</span>
     </div>
     <div class="plan-host" id="plan-host"></div>
-    <div class="plan-schedule" id="plan-schedule"></div>
     <div class="filters" role="group" aria-label="Filter the archive"><button class="chip" type="button" data-f="all" aria-pressed="true">All<span class="n">31</span></button><button class="chip" type="button" data-f="Brand Work" aria-pressed="false">Brand Work<span class="n">12</span></button><button class="chip" type="button" data-f="Spatial Design" aria-pressed="false">Spatial Design<span class="n">8</span></button><button class="chip" type="button" data-f="Photography" aria-pressed="false">Photography<span class="n">4</span></button><button class="chip" type="button" data-f="Mindfulness" aria-pressed="false">Mindfulness<span class="n">5</span></button><button class="chip" type="button" data-f="Coursework" aria-pressed="false">Coursework<span class="n">2</span></button></div>
       <ol class="sheet" id="index">
         <li data-c="Brand Work"><a href="project.html#student-council"><span class="fr"><img src="images/w/president-of-student-council/01.jpg" alt="" loading="lazy" style="object-position:50% 50%;transform-origin:50% 50%"></span><span class="edge"><span class="no">01</span><span class="k">Brand Work</span></span><span class="t">President, Student Council '24</span><span class="y">2022–2024</span></a></li>
@@ -778,8 +776,8 @@ html.has-plan #archive .filters,html.has-plan #index{display:none}
   </div>
 </section>
 
-<script src="reel.js?v=20261207c"></script>
-<script src="plan.js?v=20261207d"></script>
+<script src="reel.js?v=20261207d"></script>
+<script src="plan.js?v=20261207e"></script>
 <script>
 document.getElementById('copy-email').addEventListener('click', function(){
   var b=this, t='thanidabkv@gmail.com';
