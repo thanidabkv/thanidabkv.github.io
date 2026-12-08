@@ -466,7 +466,7 @@ window.LOVES = [
   function sizeVars(){ var c = board.querySelector('.spot'); if (!c) return; board.style.setProperty('--cw', c.getBoundingClientRect().width * 1.08 + 'px'); }
 
   // the intro layout Thanida arranged lives in the CSS (min-width:981px); DEF holds any default nudges
-  var DEF = { 'i:name': [0.0237, 0.0217], 'i:bio-pr': [-0.2857, 0.1814], 'i:bio-arch': [-0.1890, 0.1517] };   // desktop: where Thanida placed the name and notes
+  var DEF = { 'i:name': [0.0152, -0.0102], 'i:bio-1': [0.4766, -0.1471], 'i:bio-pr': [0.0583, 0.1886], 'i:bio-arch': [-0.0180, 0.1865] };   // desktop: where Thanida placed the name and notes
   var KEY = 'tb-board-v8', saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
   saved = Object.assign({}, DEF, saved);
@@ -525,7 +525,7 @@ window.LOVES = [
     }
     var ib = intro.getBoundingClientRect().bottom, low = 0;
     intro.querySelectorAll('h1,[data-move]').forEach(function(el){ if (el.closest('.badge-wrap')) return; var r = el.getBoundingClientRect(); if (r.height) low = Math.max(low, r.bottom); });
-    if (low) intro.style.marginBottom = Math.round(low + 10 - ib) + 'px';
+    if (low) intro.style.marginBottom = Math.round(low - 26 - ib) + 'px';
     // the badge and the quote under it hang down the right side: keep "Get to know me" below them
     if (loves && me && bw){ var gap = bw.getBoundingClientRect().bottom + 28 - me.getBoundingClientRect().top; if (gap > 0) { var base = Math.max(parseFloat(getComputedStyle(loves).marginBottom) || 0, parseFloat(getComputedStyle(me).marginTop) || 0); loves.style.marginBottom = Math.ceil(base + gap) + 'px'; } }
   }
