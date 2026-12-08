@@ -44,6 +44,18 @@ a{color:inherit}
     repeating-linear-gradient(90deg,rgba(255,255,255,.045) 0 1px,rgba(0,0,0,.022) 1px 2px,rgba(255,255,255,0) 2px 3px),
     linear-gradient(180deg,#c3c7c9,#a7acaf 40%,#b4b8bb 70%,#a9aeb1);
   box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 -1px 0 rgba(0,0,0,.15) inset,0 40px 70px -30px rgba(20,27,24,.55),0 8px 18px rgba(20,27,24,.18)}
+/* the board as a real object: a walnut frame, hung on a warm plaster wall, with late sun coming in at an angle */
+body{background:#e8e2d8 radial-gradient(ellipse 80% 60% at 18% 0%,rgba(255,236,206,.55),transparent 70%)}
+.board{border:clamp(12px,1.3vw,20px) solid #5b3b24;border-radius:3px;
+  border-image:repeating-linear-gradient(90deg,#6b4529 0 3px,#5a3920 3px 5px,#73492c 5px 9px,#4f321c 9px 10px,#664127 10px 14px) 20;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.25),inset 0 6px 10px -4px rgba(0,0,0,.35),inset 6px 0 10px -6px rgba(0,0,0,.25),
+    0 46px 70px -30px rgba(40,28,16,.55),18px 26px 40px -18px rgba(40,28,16,.35)}
+.board::after{content:"";position:absolute;inset:0;z-index:20;pointer-events:none;mix-blend-mode:soft-light;
+  background:
+    linear-gradient(118deg,rgba(255,222,170,.8) 0%,rgba(255,222,170,.3) 28%,transparent 46%),
+    linear-gradient(118deg,transparent 52%,rgba(40,28,16,.3) 58%,rgba(40,28,16,.3) 63%,transparent 69%),
+    linear-gradient(118deg,transparent 72%,rgba(40,28,16,.16) 77%,rgba(40,28,16,.16) 81%,transparent 86%)}
+.board .screw{display:none}
 .screw{position:absolute;width:12px;height:12px;border-radius:50%;transform:translate(-50%,-50%);z-index:1;pointer-events:none;
   background:radial-gradient(circle at 35% 30%,#fff,#c9cdcf 40%,#8d9295 75%);box-shadow:0 1px 2px rgba(0,0,0,.35)}
 .screw::after{content:"";position:absolute;left:2px;right:2px;top:50%;height:1px;background:rgba(0,0,0,.35);transform:rotate(-30deg)}
@@ -99,6 +111,16 @@ a{color:inherit}
 .magnet{position:absolute;width:24px;height:24px;border-radius:50%;left:var(--mx,50%);top:-10px;transform:translateX(-50%);
   background:radial-gradient(circle at 34% 30%,#fff 0 12%,var(--mc,#d8dcde) 34%,color-mix(in srgb,var(--mc,#d8dcde) 55%,#000) 100%);box-shadow:0 3px 5px rgba(0,0,0,.35)}
 .tape{position:absolute;width:62px;height:19px;top:-9px;left:var(--mx,50%);transform:translateX(-50%) rotate(-4deg);background:rgba(240,232,205,.8);box-shadow:0 1px 1px rgba(0,0,0,.08)}
+/* other fasteners mixed in with the magnets: push pins, ball-head pins and safety pins */
+.pushpin{position:absolute;top:-9px;left:var(--mx,50%);width:22px;height:22px;transform:translateX(-50%);z-index:3}
+.pushpin::before{content:"";position:absolute;left:9px;top:12px;width:26px;height:12px;border-radius:50%;background:rgba(20,27,24,.35);filter:blur(4px);transform:rotate(28deg)}
+.pushpin::after{content:"";position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 36% 30%,#fff 0 9%,color-mix(in srgb,var(--mc) 70%,#fff) 18%,var(--mc) 42%,color-mix(in srgb,var(--mc) 60%,#000) 100%);
+  box-shadow:3px 4px 0 -1px color-mix(in srgb,var(--mc) 55%,#000),0 0 0 1px rgba(0,0,0,.12)}
+.sewpin{position:absolute;top:-4px;left:calc(var(--mx,50%) - 30px);width:66px;height:2px;transform:rotate(-24deg);transform-origin:10% 50%;z-index:3;
+  background:linear-gradient(180deg,#f4f6f7,#8d9599);border-radius:0 2px 2px 0;filter:drop-shadow(2px 4px 2px rgba(20,27,24,.35))}
+.sewpin::before{content:"";position:absolute;left:-6px;top:-5px;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 10%,var(--mc) 40%,color-mix(in srgb,var(--mc) 55%,#000) 100%)}
+.safety{position:absolute;top:-8px;left:calc(var(--mx,50%) - 30px);width:64px;height:19px;transform:rotate(-6deg);z-index:3;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 70 20'%3E%3Cdefs%3E%3ClinearGradient id='m' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fbfcfc'/%3E%3Cstop offset='.45' stop-color='%23b9c0c3'/%3E%3Cstop offset='1' stop-color='%235f676b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M8 6 H60 a5 5 0 1 1 0 9 H14' fill='none' stroke='url%28%23m%29' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M14 15 H62' fill='none' stroke='url%28%23m%29' stroke-width='1.4'/%3E%3Cpath d='M62 15 l5 -.4' stroke='%237c8488' stroke-width='1'/%3E%3Crect x='1' y='3' width='16' height='15' rx='3' fill='url%28%23m%29' stroke='%236c7478' stroke-width='.6'/%3E%3Cpath d='M4 7 h10' stroke='%23fff' stroke-width='.8' opacity='.8'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(1px 3px 2px rgba(20,27,24,.3))}
 .note{width:var(--w);min-height:var(--w);background:#fff3a6;padding:16px;display:grid;gap:14px;align-content:space-between;text-decoration:none;color:var(--ink)}
 .note.pink{background:#ffd3dc}
 .note b{font:400 1.45rem/1 var(--hand)}
@@ -551,7 +573,8 @@ window.BOARD = [
     var w = kind === 'index' ? .7 : pol ? .48 + rnd(i, 1) * .05 : kind === 'print tall' ? .34 : .54 + rnd(i, 1) * .06;
     var px = Math.round((rnd(i, 2) - .5) * 16) + [5, 0, -5][n % 3], py = 22 + Math.round(rnd(i, 3) * 14), pr = Math.round((rnd(i, 4) - .5) * 8);
     var right = rnd(i, 5) > .5, lx = px + (right ? 10 + Math.round(rnd(i, 6) * 6) : -10 - Math.round(rnd(i, 6) * 6)), lr = Math.round((rnd(i, 8) - .5) * 8);
-    var fix = rnd(i, 9) > .62 ? '<i class="tape"></i>' : '<i class="magnet" style="--mc:' + MAG[i % MAG.length] + ';--mx:' + (40 + Math.round(rnd(i, 10) * 20)) + '%"></i>';
+    var fr = rnd(i, 9), fst = 'style="--mc:' + MAG[i % MAG.length] + ';--mx:' + (40 + Math.round(rnd(i, 10) * 20)) + '%"';
+    var fix = fr > .7 ? '<i class="tape"></i>' : fr > .58 ? '<i class="pushpin" ' + fst + '></i>' : fr > .48 ? '<i class="sewpin" ' + fst + '></i>' : fr > .4 ? '<i class="safety" style="--mx:' + (40 + Math.round(rnd(i, 10) * 20)) + '%"></i>' : '<i class="magnet" ' + fst + '></i>';
     var href = 'project.html#' + p.id;
     var body = kind === 'index'
       ? '<b>' + esc(p.code) + '</b><span>' + esc(p.t.replace(/^[A-Z]+ \d+:\s*/, '')) + '</span>'
