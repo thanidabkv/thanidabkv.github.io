@@ -190,6 +190,9 @@ body{background:#e8e2d8 radial-gradient(ellipse 80% 60% at 18% 0%,rgba(255,236,2
 .badge-wrap .lanyard .c-foot span{font-size:.56rem}
 .badge-wrap .lanyard .bars{height:18px}
 .badge-wrap figcaption{margin-top:12px}
+.badge-wrap .lanyard .c-photo{position:relative}
+.badge-wrap .lanyard .c-photo img{position:absolute;inset:0}
+.badge-wrap .lanyard .c-foot{position:relative;z-index:1}
 .intro h1{font-size:clamp(2.7rem,6vw,6.2rem)}
 .badge-wrap{margin:26px 0 0;align-self:start;position:relative;z-index:6}
 .badge-wrap .lanyard{transform-origin:50% 30px}
@@ -200,6 +203,16 @@ body{background:#e8e2d8 radial-gradient(ellipse 80% 60% at 18% 0%,rgba(255,236,2
 .badge-wrap figcaption{font-size:.8rem;color:var(--muted)}
 @media (max-width:980px){.badge-wrap{justify-self:center;width:min(260px,80%);margin-top:8px}}
 
+/* intro: the name fills the top of the board, the note and labels sit under it, the badge hangs on the right */
+.intro{grid-template-columns:minmax(0,1fr) auto 240px;grid-template-rows:auto auto;align-items:start;column-gap:clamp(24px,3vw,48px)}
+.intro > div:first-child{grid-column:1/3;grid-row:1;padding-top:clamp(8px,1.5vw,24px)}
+.intro h1{font-size:clamp(3.4rem,10.4vw,10.6rem);line-height:.86}
+.intro h1 em{padding-left:clamp(0px,4vw,70px)}
+.intro .scrawl{font-size:2rem;margin-top:14px}
+.intro .txt{grid-column:1;grid-row:2;justify-self:end;margin-top:10px}
+.intro .legend{grid-column:2;grid-row:2;align-self:center}
+.badge-wrap{grid-column:3;grid-row:1/3}
+@media (max-width:980px){.intro > div:first-child,.intro .txt,.intro .legend,.badge-wrap{grid-column:auto;grid-row:auto}.intro .txt{justify-self:start}}
 @media (max-width:980px){
   .groups{grid-template-columns:1fr}
   .intro{grid-template-columns:1fr}
