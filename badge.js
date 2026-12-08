@@ -5,7 +5,7 @@
   var L = document.getElementById('lanyard');
   if (!L) return;
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var charms = [].slice.call(L.querySelectorAll('.charm')).map(function(el, i){ return { el: el, a: 0, v: 0, k: .018 + i * .006 }; });
+  var charms = [].slice.call(L.querySelectorAll('.charm')).map(function(el, i){ return { el: el, r: parseFloat(el.dataset.rest) || 0, a: 0, v: 0, k: .018 + i * .006 }; });
   var a = 0, v = 0, drag = null, on = false, raf = 0, first = true;
 
   function pivot(){ var r = L.parentElement.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + 9 }; }
@@ -32,7 +32,7 @@
     charms.forEach(function(c){
       c.v += -c.k * (c.a - a * .85 - idle) - .07 * c.v; c.a += c.v;
       if (Math.abs(c.v) > .00005) still = false;
-      c.el.style.transform = 'rotate(' + (c.a * 57.3).toFixed(2) + 'deg)';
+      c.el.style.transform = 'rotate(' + (c.r + c.a * 57.3).toFixed(2) + 'deg)';
     });
     L.style.transform = 'rotate(' + (-a * 57.3).toFixed(3) + 'deg)';
     if (on && (drag || !still || !reduce)) raf = requestAnimationFrame(tick);
