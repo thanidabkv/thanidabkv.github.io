@@ -180,7 +180,7 @@
   function layout(){
     L.forEach(function(lv){
       var w = lv.plan.clientWidth; if (!w) return;
-      var n = byFloor[lv.f].length, v = w * .92 / (n > 8 ? 4 : Math.ceil(n / 2)) < 125;
+      var n = byFloor[lv.f].length, v = w * .92 / (n > 8 ? 4 : Math.ceil(n / 2)) < 88;   // only phones get the plan stood on end
       if (v !== lv.vertical) { lv.vertical = v; draw(lv); } else fit(lv);
     });
   }
