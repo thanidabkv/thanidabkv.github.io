@@ -177,6 +177,12 @@ section{border-top:1px solid var(--line)}
 .contact .mono{color:color-mix(in srgb,var(--paper) 60%,transparent)}
 
 /* Experience */
+.res-meta{display:inline-flex;align-items:center;flex-wrap:wrap;gap:10px 16px;justify-content:flex-end}
+.pdf-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 22px 11px;background:var(--celadon);color:#EDEFEA;font:400 1.45rem/1 var(--hand);letter-spacing:0;text-transform:none;text-decoration:none;border-radius:22px 16px 24px 14px/16px 24px 14px 22px;box-shadow:0 2px 0 rgba(20,27,24,.25);transform:rotate(-1deg);transition:transform .25s,background .25s}
+.pdf-btn span{display:inline-block;transition:transform .25s}
+.pdf-btn:hover,.pdf-btn:focus-visible{background:var(--ink);color:#EDEFEA;transform:rotate(0) translateY(-1px)}
+.pdf-btn:hover span{transform:translateY(3px)}
+@media (prefers-reduced-motion:reduce){.pdf-btn,.pdf-btn span{transition:none}}
 .exp-wrap{padding-bottom:clamp(64px,9vw,120px)}
 .exp{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .exp li{display:grid;grid-template-columns:minmax(150px,3fr) 9fr;gap:24px;padding-block:22px;border-bottom:1px solid var(--line)}
@@ -781,7 +787,7 @@ html.work-dark .work-next{margin-top:0;padding-top:clamp(28px,3vw,40px)}
   <div class="wrap">
     <div class="sec-head">
       <h2><i>Resume</i></h2>
-      <span class="mono">B.S. Public Relations · Minor in Architecture · <a class="hand" href="resume.pdf" target="_blank" rel="noopener">download the PDF ↓</a></span>
+      <span class="mono res-meta">B.S. Public Relations · Minor in Architecture <a class="pdf-btn" href="resume.pdf" target="_blank" rel="noopener">download my resume <span aria-hidden="true">↓</span></a></span>
     </div>
     <div class="about-grid">
       <p class="pull rebus">I shoot on my grandfather's <a href="project.html#film-camera"><span class="k">Nikon FM2</span> <span class="pic" style="--r:-3deg"><img src="images/thumbs/nikon-fm2-body.jpg" alt="" loading="lazy"></span><sup>L3</sup></a>, so I'm used to getting it right in <i>one frame</i>.</p>
