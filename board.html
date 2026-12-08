@@ -451,14 +451,23 @@ window.LOVES = [
       else { el.style.setProperty('--dx', '0px'); el.style.setProperty('--dy', '0px'); }
     });
   }
-  apply = applyAll; addEventListener('resize', applyAll); applyAll();
+  // on desktop, What I love starts just under the lowest intro piece, wherever those pieces have been dragged
+  function fitIntro(){
+    var intro = board.querySelector('.intro'); intro.style.marginBottom = '';
+    if (innerWidth <= 980) return;
+    var ib = intro.getBoundingClientRect().bottom, low = 0;
+    intro.querySelectorAll('h1,[data-move]').forEach(function(el){ if (el.closest('.badge-wrap')) return; var r = el.getBoundingClientRect(); if (r.height) low = Math.max(low, r.bottom); });
+    if (low) intro.style.marginBottom = Math.round(low + 10 - ib) + 'px';
+  }
+  var applyBase = applyAll; applyAll = function(){ applyBase(); fitIntro(); };
+  apply = applyAll; addEventListener('resize', applyAll); applyAll(); addEventListener('load', fitIntro);
   function begin(el, x, y){ var s = saved[keyOf(el)] || [0, 0], bw = board.getBoundingClientRect().width; return { el: el, x: x, y: y, dx: s[0] * bw, dy: s[1] * bw, bw: bw, on: false }; }
   function lift(c){ c.on = true; c.el.classList.add(c.el.dataset.move ? 'moving' : 'grab'); c.el.style.zIndex = (c.el.dataset.move ? 40 : 0) + (++z); }
   function follow(c, x, y){ place(c.el, c.dx + x - c.x, c.dy + y - c.y); }
   function drop(c, x, y){
     c.el.classList.remove('grab', 'moving');
     if (!c.on) return;
-    saved[keyOf(c.el)] = [(c.dx + x - c.x) / c.bw, (c.dy + y - c.y) / c.bw]; save();
+    saved[keyOf(c.el)] = [(c.dx + x - c.x) / c.bw, (c.dy + y - c.y) / c.bw]; save(); if (c.el.dataset.move) fitIntro();
     justMoved = true; setTimeout(function(){ justMoved = false; }, 60);
   }
   function target(e){ return e.target.closest('.obj') || e.target.closest('[data-move]'); }
