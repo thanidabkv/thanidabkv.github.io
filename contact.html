@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contact · Thanida Boonkangvan</title>
+<meta name="description" content="Write to Thanida Boonkangvan, PR student at Syracuse Newhouse, about a Summer 2027 brand or PR internship or a project.">
+<meta property="og:title" content="Contact · Thanida Boonkangvan">
+<meta property="og:description" content="Looking for a Summer 2027 brand/PR internship. Send a postcard.">
+<meta property="og:image" content="https://thanidabkv.github.io/images/film/01.jpg">
+<meta property="og:url" content="https://thanidabkv.github.io/contact.html">
+<link rel="canonical" href="https://thanidabkv.github.io/contact.html">
+<link rel="icon" type="image/png" href="images/brand/favicon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="images/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Hanken+Grotesk:wght@400;500;600&family=Nanum+Pen+Script&display=swap">
+<style>
+/* Contact is a postcard: a hand-written note on the left, the stamp, postmark and "address" lines on the right.
+   The address lines are the real ways to reach Thanida: email, LinkedIn and the resume. */
+:root{
+  --paper:#EDEFEA; --ink:#141B18; --muted:#58655F; --celadon:#3D6A58; --glaze:#A9C6B6;
+  --display:"EB Garamond","Adobe Garamond Pro",Garamond,Georgia,serif;
+  --body:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;
+  --hand:"Nanum Pen Script","Bradley Hand",cursive;
+  --scrib:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M3 12C42 5 84 15 122 9S180 6 197 10' fill='none' stroke='%233D6A58' stroke-width='3.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M14 16C66 11 132 16 188 12' fill='none' stroke='%233D6A58' stroke-width='1.8' stroke-linecap='round' opacity='.55' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;min-height:100vh}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--celadon);outline-offset:3px}
+
+/* the same top bar as the rest of the site */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--paper) 86%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(20,27,24,.12)}
+.nav .wrap{max-width:1440px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:14px clamp(16px,3vw,40px)}
+.mark{font-family:var(--display);font-size:1.15rem;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;gap:10px;color:var(--ink)}
+.mark i{color:var(--celadon)}
+.tb{display:inline-block;height:1.9em;aspect-ratio:348/471;background:currentColor;-webkit-mask:url(images/brand/tb-mark-ink.png) center/contain no-repeat;mask:url(images/brand/tb-mark-ink.png) center/contain no-repeat;flex:none}
+.nav ul{display:flex;gap:clamp(14px,3vw,32px);list-style:none;margin:0;padding:0}
+.nav a.l{font-size:.9rem;text-decoration:none;color:var(--muted);transition:color .2s}
+.nav a.l:hover{color:var(--ink)}
+.nav a.tab{position:relative;padding-block:4px}
+.nav a.tab[aria-current="page"]{color:var(--ink)}
+.nav a.tab[aria-current="page"]::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1.5px;background:var(--celadon)}
+@media (max-width:420px){.mark>span:not(.tb){display:none}.nav ul{gap:14px}}
+
+main{flex:1;display:grid;place-items:center;padding:clamp(36px,6vw,80px) clamp(16px,4vw,48px) clamp(48px,7vw,96px)}
+.head{width:min(980px,100%);margin-bottom:clamp(24px,3.5vw,44px)}
+.head h1{margin:0;font:400 clamp(2.6rem,6vw,4.8rem)/.95 var(--display);letter-spacing:-.02em}
+.head h1 i{font-style:normal;background:var(--scrib) left 100%/100% .3em no-repeat;padding-bottom:.1em}
+.head p{margin:14px 0 0;max-width:52ch;font-size:1.05rem;line-height:1.6;color:var(--muted)}
+
+/* the postcard */
+.card{position:relative;width:min(980px,100%);aspect-ratio:3/2;display:grid;grid-template-columns:1.05fr 1fr;background:#fbf9f3;border-radius:3px;transform:rotate(-1.2deg);
+  box-shadow:0 1px 0 rgba(0,0,0,.04),0 22px 40px -18px rgba(20,27,24,.35),0 4px 10px -4px rgba(20,27,24,.15);
+  background-image:radial-gradient(rgba(20,27,24,.035) 1px,transparent 1.2px);background-size:5px 5px}
+.card::after{content:"";position:absolute;top:9%;bottom:9%;left:51.2%;width:1.5px;background:rgba(20,27,24,.18)}
+.msg{padding:clamp(24px,4vw,52px);display:flex;flex-direction:column;gap:clamp(10px,1.4vw,16px);font:400 clamp(1.35rem,2.3vw,1.95rem)/1.18 var(--hand);color:#2c3a34}
+.msg p{margin:0}
+.msg .sign{margin-top:auto;font-size:1.25em;color:var(--celadon);transform:rotate(-3deg);transform-origin:left}
+.side{position:relative;padding:clamp(22px,3.6vw,48px) clamp(22px,3.6vw,48px) clamp(24px,4vw,52px) clamp(28px,4.4vw,58px);display:flex;flex-direction:column;justify-content:flex-end}
+
+/* stamp: celadon, perforated edge, the tb mark */
+.stamp{position:absolute;top:clamp(18px,3vw,36px);right:clamp(18px,3vw,36px);width:clamp(74px,10vw,104px);aspect-ratio:4/5;padding:6px;transform:rotate(3deg);
+  background:radial-gradient(circle at 50% 50%,#fbf9f3 3px,transparent 3.5px) -5px -5px/10px 10px,#fbf9f3;filter:drop-shadow(0 1px 1px rgba(20,27,24,.25))}
+.stamp div{height:100%;background:var(--celadon);color:#EDEFEA;display:grid;place-items:center;align-content:center;gap:4px;text-align:center}
+.stamp .tb{height:clamp(28px,4vw,40px);color:#EDEFEA}
+.stamp small{font:600 clamp(.48rem,.7vw,.6rem)/1 var(--body);letter-spacing:.14em}
+/* postmark: a ring with the town and wavy cancel lines running off it */
+.postmark{position:absolute;top:clamp(26px,4.4vw,52px);right:clamp(70px,10vw,112px);width:clamp(92px,12vw,124px);opacity:.62;transform:rotate(-14deg);color:#3b4a44;pointer-events:none}
+
+.addr{list-style:none;margin:0;padding:0;display:grid}
+.addr li{border-bottom:1.5px solid rgba(20,27,24,.22);padding:clamp(10px,1.4vw,14px) 2px 6px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.addr .k{font:500 .66rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);min-width:5.6em}
+.addr a{font:400 clamp(1.35rem,2.3vw,1.9rem)/1.1 var(--hand);color:var(--ink);text-decoration:none;background:var(--scrib) left 100%/100% .22em no-repeat;background-size:0 .22em;transition:background-size .3s}
+.addr a:hover,.addr a:focus-visible{background-size:100% .22em}
+.addr button{margin-left:auto;font:500 .78rem/1 var(--body);color:var(--celadon);background:none;border:0;padding:4px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.from{margin:clamp(14px,2vw,22px) 0 0;font:500 .66rem/1.5 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+.foot{max-width:1440px;width:100%;margin:0 auto;padding:18px clamp(16px,3vw,40px) 28px;display:flex;justify-content:space-between;gap:16px;font-size:.85rem;color:var(--muted)}
+
+/* phones: the postcard turns upright, message on top, address below */
+@media (max-width:720px){
+  .card{aspect-ratio:auto;grid-template-columns:1fr;transform:rotate(-.6deg)}
+  .card::after{display:none}
+  .msg{padding:26px 22px 30px}
+  .side{border-top:1.5px solid rgba(20,27,24,.18);margin:0 18px;padding:96px 4px 26px}
+  .stamp{top:16px;right:0}
+  .postmark{top:24px;right:66px}
+}
+@media (prefers-reduced-motion:reduce){.addr a{transition:none}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="mark" href="index.html" aria-label="Thanida Boonkangvan, home"><span class="tb" aria-hidden="true"></span><span>Thanida <i>B.</i></span></a>
+    <ul>
+      <li><a class="l" href="portfolio.html#work">Work</a></li>
+      <li><a class="l" href="portfolio.html#archive">Archive</a></li>
+      <li><a class="l" href="board.html">About</a></li>
+      <li><a class="l" href="portfolio.html#resume">Resume</a></li>
+      <li><a class="l tab" href="contact.html" aria-current="page">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <div class="head">
+    <h1>Let's work <i>together</i></h1>
+    <p>I'm a PR student at Syracuse Newhouse, looking for a Summer 2027 brand/PR internship. Send me a note about a role or a project.</p>
+  </div>
+
+  <article class="card" aria-label="Postcard with my contact details">
+    <div class="msg">
+      <p>Hi there,</p>
+      <p>I'm Thanida. I write press releases, design brand identities and shoot on film.</p>
+      <p>If your team needs someone for brand, PR or design work, I'd love to hear about it.</p>
+      <p class="sign">— Thanida</p>
+    </div>
+    <div class="side">
+      <div class="stamp" aria-hidden="true"><div><span class="tb"></span><small>TH · 2026</small></div></div>
+      <svg class="postmark" viewBox="0 0 130 70" aria-hidden="true">
+        <circle cx="35" cy="35" r="30" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="35" cy="35" r="23" fill="none" stroke="currentColor" stroke-width="1"/>
+        <defs><path id="pm-arc" d="M12 35a23 23 0 0 1 46 0"/><path id="pm-arc2" d="M14 37a21 21 0 0 0 42 0"/></defs>
+        <text font-family="Hanken Grotesk, Arial, sans-serif" font-size="7.4" font-weight="600" letter-spacing="1.6" fill="currentColor"><textPath href="#pm-arc" startOffset="50%" text-anchor="middle">SYRACUSE</textPath></text>
+        <text font-family="Hanken Grotesk, Arial, sans-serif" font-size="7" font-weight="600" letter-spacing="1.6" fill="currentColor"><textPath href="#pm-arc2" startOffset="50%" text-anchor="middle">NY · 2026</textPath></text>
+        <path d="M70 22c8-4 14 4 22 0s14 4 22 0 10 2 14 0M70 35c8-4 14 4 22 0s14 4 22 0 10 2 14 0M70 48c8-4 14 4 22 0s14 4 22 0 10 2 14 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <ul class="addr">
+        <li><span class="k">Email</span><a href="mailto:thanidabkv@gmail.com">thanidabkv@gmail.com</a><button type="button" id="copy">copy</button></li>
+        <li><span class="k">LinkedIn</span><a href="https://www.linkedin.com/in/thanidabkv">in/thanidabkv ↗</a></li>
+        <li><span class="k">Resume</span><a href="resume.pdf" download="Thanida-Boonkangvan-Resume.pdf">download the PDF ↓</a></li>
+      </ul>
+      <p class="from">Syracuse, NY · Bangkok, TH</p>
+    </div>
+  </article>
+</main>
+
+<footer class="foot"><span>© 2026 Thanida Boonkangvan</span><a href="board.html">More about me →</a></footer>
+
+<script>
+document.getElementById('copy').addEventListener('click', function(){
+  var b = this;
+  function done(){ b.textContent = 'copied'; setTimeout(function(){ b.textContent = 'copy'; }, 1600); }
+  try { navigator.clipboard.writeText('thanidabkv@gmail.com').then(done, function(){}); } catch (e) {}
+});
+</script>
+</body>
+</html>
