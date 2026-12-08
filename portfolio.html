@@ -195,8 +195,13 @@ section{border-top:1px solid var(--line)}
 .meta-grid .cert{padding-top:12px;border-top:1px solid var(--line)}
 .meta-grid a{color:var(--ink);text-underline-offset:3px}
 @media (max-width:900px){.meta-grid{grid-template-columns:1fr}}
-/* education, skills and the rest line up with the job column above */
-@media (min-width:561px){.exp-wrap .meta-grid{margin-left:max(174px,calc((100% - 24px) * .25 + 24px))}}
+/* jobs on the left, education / skills / activities / languages in a column beside them */
+@media (min-width:901px){
+  .exp-wrap{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(260px,1fr);column-gap:clamp(36px,5vw,80px);align-items:start}
+  .exp-wrap > .sec-head{grid-column:1/-1}
+  .exp-wrap > .meta-grid{grid-template-columns:1fr;gap:0;margin-top:0;border-top:1px solid var(--line)}
+  .exp-wrap > .meta-grid > div{padding-block:26px;border-bottom:1px solid var(--line)}
+}
 @media (max-width:560px){.exp li{grid-template-columns:1fr;gap:6px}}
 
 /* Arrival from the home page: the paper layer lifts off */
@@ -251,8 +256,8 @@ html.arriving .name span,html.arriving .name em,html.arriving .hero-fig{animatio
 
 /* one job per row, newest first */
 .exp{display:block;border-top:1px solid var(--line)}
-.exp > li{grid-template-columns:minmax(150px,3fr) 9fr;gap:6px 24px;padding-block:26px;border-bottom:1px solid var(--line)}
-@media (min-width:561px){.exp > li > .mono{grid-column:2;grid-row:1;padding-top:0}.exp > li > div{grid-column:2;grid-row:2}}
+.exp > li{grid-template-columns:1fr;gap:6px;padding-block:26px;border-bottom:1px solid var(--line)}
+.exp > li > .mono{padding-top:0}
 
 
 @media (max-width:900px){
