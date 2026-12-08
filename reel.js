@@ -1,7 +1,7 @@
 /* Selected Work as a 35mm strip on a light table.
    Built from the .work-list articles already on the page, so the page still works without JavaScript.
    Drag the strip (or use the arrows / keys); the frame in the middle gets circled in grease pencil.
-   The last frame is left blank on purpose. */
+   The last two frames are blank on purpose: one points to the Archive, one is for you. */
 (function(){
   var list = document.querySelector('.work-list'), reel = document.getElementById('reel');
   if (!list || !reel) return;
@@ -25,8 +25,11 @@
           + '<i class="pick" aria-hidden="true"></i><span class="no">' + (i + 1) + 'A</span></div>';
       }).join('')
     + '<div class="cell blank" data-i="' + W.length + '"><span class="brand">THANIDA 400</span>'
-    + '<a class="fr" href="#contact"><span class="fog"></span><span class="say">This frame is waiting<br><i>for your project</i></span><span class="go">let\'s work together →</span></a>'
+    + '<a class="fr" href="#archive"><span class="fog"></span><span class="say">The rest of the roll<br><i>is in the Archive</i></span><span class="go">take the stairs →</span></a>'
     + '<i class="pick" aria-hidden="true"></i><span class="no">' + (W.length + 1) + 'A</span></div>'
+    + '<div class="cell blank" data-i="' + (W.length + 1) + '"><span class="brand">THANIDA 400</span>'
+    + '<a class="fr" href="#contact"><span class="fog"></span><span class="say">This frame is waiting<br><i>for your project</i></span><span class="go">let\'s work together →</span></a>'
+    + '<i class="pick" aria-hidden="true"></i><span class="no">' + (W.length + 2) + 'A</span></div>'
     + '<div class="leader end"></div></div>';
 
   var cells = [].slice.call(strip.querySelectorAll('.cell')), cur = 0, target = 0, min = 0, onI = -1, ready = false;
@@ -80,6 +83,9 @@
     cap.innerHTML = p
       ? '<span class="no">' + (i + 1) + 'A</span><span class="role">' + esc(p.role) + '</span><h3>' + esc(p.title) + '</h3><p>' + esc(p.text) + '</p>'
         + '<span class="meta">' + esc(p.place) + ' · ' + esc(p.date) + '</span><a href="' + p.href + '">Read the story <span aria-hidden="true">→</span></a>'
+      : i === W.length
+      ? '<span class="no">' + (i + 1) + 'A</span><span class="role">Rest of the roll</span><h3>More work in the Archive</h3><p>Campaigns, events, design, writing and coursework, one floor for each.</p>'
+        + '<span class="meta">5 floors</span><a href="#archive">Open the Archive <span aria-hidden="true">→</span></a>'
       : '<span class="no">' + (i + 1) + 'A</span><span class="role">Unexposed</span><h3>Your project, maybe?</h3><p>I\'m looking for summer 2027 internships and freelance work in brand, PR and design.</p>'
         + '<span class="meta">Syracuse, NY · Bangkok, TH</span><a href="#contact">Say hello <span aria-hidden="true">→</span></a>';
   }
