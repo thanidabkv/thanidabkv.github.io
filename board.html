@@ -86,7 +86,7 @@ body{background:#e8e2d8 radial-gradient(ellipse 80% 60% at 18% 0%,rgba(255,236,2
 .legend a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .legend b{font-weight:600;color:var(--ink);margin-right:6px}
 
-.obj{position:absolute;left:50%;top:50%;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;
+.obj{position:absolute;left:50%;top:50%;cursor:grab;touch-action:manipulation;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;
   transform:translate(calc(-50% + var(--dx,0px)),var(--dy,0px)) rotate(var(--r,0deg));transition:filter .25s;filter:drop-shadow(0 6px 8px rgba(20,27,24,.28)) drop-shadow(0 1px 1px rgba(20,27,24,.2))}
 .obj:hover{z-index:6;filter:drop-shadow(0 14px 16px rgba(20,27,24,.3)) drop-shadow(0 2px 2px rgba(20,27,24,.2))}
 .obj.grab{cursor:grabbing;filter:drop-shadow(0 24px 24px rgba(20,27,24,.32)) drop-shadow(0 3px 3px rgba(20,27,24,.2))}
@@ -227,12 +227,11 @@ body{background:#e8e2d8 radial-gradient(ellipse 80% 60% at 18% 0%,rgba(255,236,2
 }
 @media (max-width:560px){
   .spots{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:190px}
-  .obj{--dx:0px!important;--dy:0px!important;cursor:pointer}
 }
 @media (prefers-reduced-motion: reduce){.obj{transition:none}}
 @media (max-width:980px){.intro .legend{display:flex;flex-wrap:wrap;gap:12px 10px}.intro .legend li:nth-child(even){transform:rotate(1deg)}.intro .side{margin-top:4px}}
 @media (max-width:560px){.intro h1{font-size:clamp(2.4rem,13vw,3.4rem)}.intro .bio{font-size:1.3rem;gap:8px}.intro .bio p{white-space:normal}.intro .legend a{font-size:1.1rem}.intro h1 em{padding-left:12px}.intro .notes .txt{margin-left:0;padding:20px 18px 14px}.intro .notes .links{gap:14px;flex-wrap:nowrap}.groups .spot:not(.love) .card{left:50%!important;width:calc(100% + 6px)!important;flex-wrap:wrap;gap:2px 6px}.groups .spot .card b{flex-basis:100%}.note{padding:12px;gap:8px}.note b{font-size:1.25rem}.note span{overflow-wrap:normal}}
-@media (min-width:981px){[data-move]{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}[data-move] a{-webkit-user-drag:none}[data-move].moving{cursor:grabbing;z-index:999!important;position:relative}.intro .scrawl[data-move].moving{position:absolute}}
+[data-move]{cursor:grab;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}[data-move] a{-webkit-user-drag:none}[data-move].moving{cursor:grabbing;z-index:999!important;position:relative}.intro .scrawl[data-move].moving{position:absolute}
 /* ---- Intro as Thanida arranged it: name, side note, tags + card, two notes ---- */
 @media (min-width:981px){
 .intro{grid-template-columns:auto auto minmax(0,1fr) 240px;grid-template-rows:auto auto auto;row-gap:0}
@@ -261,7 +260,7 @@ body{background:#e8e2d8 radial-gradient(ellipse 80% 60% at 18% 0%,rgba(255,236,2
   background-image:repeating-linear-gradient(180deg,transparent 0 21px,rgba(61,106,88,.12) 21px 22px)}
 .memo p{margin:0;font:400 .88rem/22px var(--body);color:#2a312e}
 .index.story{width:94%;aspect-ratio:auto;box-sizing:border-box;padding:16px 18px 18px;gap:8px}
-.index.story small{font:500 .62rem/28px var(--body);letter-spacing:.1em;text-transform:uppercase;color:#8a5a55;margin-top:-16px}
+.index.story small{font:400 1.15rem/28px var(--hand);color:#b0463c;margin-top:-16px}
 .index.story b{font-size:2rem}
 .index.story span{font:400 1.25rem/22px var(--hand)}
 .index.story span b{font:inherit;color:#2a4e86;text-decoration:underline;text-decoration-color:rgba(61,106,88,.5);text-underline-offset:3px}
@@ -302,16 +301,17 @@ body{background:#e8e2d8 radial-gradient(ellipse 80% 60% at 18% 0%,rgba(255,236,2
 .intro .bio .b1{justify-self:end;text-align:right;align-self:start;margin:26px 0 0!important}
 .intro .bio .trio p:nth-child(2){justify-self:start;align-self:start;margin:26px 0 0!important}
 }
-/* the story slip stays tucked away and pops up over the print on hover; touch screens keep it showing under the print */
-@media (hover:hover){
+/* the story slip stays tucked away and pops up over the print on hover, or on a tap on touch screens */
+@media all{
 .love{position:relative}
 .love .memo{position:absolute;left:4%;top:42%;margin:0;opacity:0;pointer-events:none;z-index:7;box-shadow:0 14px 22px -8px rgba(20,27,24,.4);
   transform:translate(var(--dx,0px),calc(var(--dy,0px) + 10px)) rotate(var(--r,0deg));transition:opacity .2s,transform .25s,filter .25s}
 .love:hover,.love:focus-within{z-index:8}
+.love .card{z-index:7}.love .memo{z-index:9}
 .love:hover .memo,.love:focus-within .memo{opacity:1;pointer-events:auto;transform:translate(var(--dx,0px),var(--dy,0px)) rotate(var(--r,0deg))}
 .spots.loves{row-gap:34px}
 }
-@media (hover:hover) and (prefers-reduced-motion:reduce){.love .memo{transition:opacity .15s}}
+@media (prefers-reduced-motion:reduce){.love .memo{transition:opacity .15s}}
 </style>
 </head>
 <body>
@@ -420,66 +420,83 @@ window.LOVES = [
   var KEY = 'tb-board-v8', saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
   saved = Object.assign({}, DEF, saved);
-  function apply(){
+  var apply = function(){
     var bw = board.getBoundingClientRect().width;
     board.querySelectorAll('.obj').forEach(function(o){ var s = saved[o.dataset.id]; o.style.setProperty('--dx', s ? s[0] * bw + 'px' : '0px'); o.style.setProperty('--dy', s ? s[1] * bw + 'px' : '0px'); });
-  }
+  };
   function save(){ try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} }
   function tuck(){ board.querySelectorAll('.spot:not(.love):not(.fun)').forEach(function(c){ var p = c.querySelector('.obj:not(.card)'), k = c.querySelector('.card'); if (p && k) k.style.top = (p.offsetTop + p.offsetHeight - 10) + 'px'; }); }
   function layout(){ sizeVars(); edges(); tuck(); apply(); screws(); }
   addEventListener('resize', layout); addEventListener('load', layout); layout();
   board.addEventListener('load', function(e){ if (e.target.tagName === 'IMG') tuck(); }, true);
 
-  var z = 10, drag = null, canDrag = function(){ return innerWidth > 560; };
-  board.addEventListener('pointerdown', function(e){
-    var o = e.target.closest('.obj'); if (!o || !canDrag() || e.button) return;
-    e.preventDefault(); o.setPointerCapture(e.pointerId);
-    var s = saved[o.dataset.id] || [0, 0], bw = board.getBoundingClientRect().width;
-    drag = { o: o, x: e.clientX, y: e.clientY, dx: s[0] * bw, dy: s[1] * bw, bw: bw, moved: 0 };
-    o.style.zIndex = ++z; o.classList.add('grab');
-  });
-  board.addEventListener('pointermove', function(e){
-    if (!drag) return;
-    var mx = e.clientX - drag.x, my = e.clientY - drag.y; drag.moved = Math.max(drag.moved, Math.abs(mx) + Math.abs(my));
-    drag.o.style.setProperty('--dx', (drag.dx + mx) + 'px'); drag.o.style.setProperty('--dy', (drag.dy + my) + 'px');
-  });
-  board.addEventListener('pointerup', function(e){
-    if (!drag) return; var d = drag; drag = null; d.o.classList.remove('grab');
-    if (d.moved < 5) { go(d.o); return; }
-    saved[d.o.dataset.id] = [(d.dx + e.clientX - d.x) / d.bw, (d.dy + e.clientY - d.y) / d.bw]; save();
-  });
-  board.addEventListener('pointercancel', function(){ if (drag) { drag.o.classList.remove('grab'); drag = null; apply(); } });
-  // links on the board are opened by go(), so a drag never follows them by accident
-  board.addEventListener('click', function(e){ var a = e.target.closest('a.obj'); if (a && canDrag()) e.preventDefault(); if (!canDrag()) { var o = e.target.closest('.obj'); if (o && !a) go(o); } });
-  function go(o){ if (o.dataset.go) location.href = o.dataset.go; }
-  board.addEventListener('keydown', function(e){ var o = e.target.closest('.obj'); if (o && e.key === 'Enter') go(o); });
-  // the intro pieces (name, note, card, tags) can be moved too, and saved with the rest
-  var mv = null, justMoved = false, wide = function(){ return innerWidth > 980; };
-  function applyIntro(){
-    var bw = board.getBoundingClientRect().width;
-    board.querySelectorAll('[data-move]').forEach(function(m){ var s = wide() && saved['i:' + m.dataset.move]; m.style.translate = s ? (s[0] * bw) + 'px ' + (s[1] * bw) + 'px' : ''; if (s) { m.style.position = 'relative'; m.style.zIndex = 40; } });
+  // anything on the board can be moved: prints, labels, notes and the intro pieces.
+  // mouse: just drag. touch: hold for a moment, then drag (a quick swipe still scrolls the page).
+  // each screen size keeps its own arrangement, so a phone layout never knocks the desktop one about
+  var z = 10, cur = null, justMoved = false, hold = 0;
+  function pre(){ return innerWidth > 980 ? '' : innerWidth > 560 ? 't:' : 'p:'; }
+  function keyOf(el){ return pre() + (el.dataset.move ? 'i:' + el.dataset.move : el.dataset.id); }
+  function place(el, x, y){
+    if (el.dataset.move) { el.style.translate = x + 'px ' + y + 'px'; el.style.position = 'relative'; if (!el.style.zIndex) el.style.zIndex = 40; }
+    else { el.style.setProperty('--dx', x + 'px'); el.style.setProperty('--dy', y + 'px'); }
   }
-  addEventListener('resize', applyIntro); applyIntro();
+  function applyAll(){
+    var bw = board.getBoundingClientRect().width;
+    board.querySelectorAll('.obj,[data-move]').forEach(function(el){
+      var s = saved[keyOf(el)];
+      if (s) place(el, s[0] * bw, s[1] * bw);
+      else if (el.dataset.move) { el.style.translate = ''; el.style.position = ''; el.style.zIndex = ''; }
+      else { el.style.setProperty('--dx', '0px'); el.style.setProperty('--dy', '0px'); }
+    });
+  }
+  apply = applyAll; addEventListener('resize', applyAll); applyAll();
+  function begin(el, x, y){ var s = saved[keyOf(el)] || [0, 0], bw = board.getBoundingClientRect().width; return { el: el, x: x, y: y, dx: s[0] * bw, dy: s[1] * bw, bw: bw, on: false }; }
+  function lift(c){ c.on = true; c.el.classList.add(c.el.dataset.move ? 'moving' : 'grab'); c.el.style.zIndex = (c.el.dataset.move ? 40 : 0) + (++z); }
+  function follow(c, x, y){ place(c.el, c.dx + x - c.x, c.dy + y - c.y); }
+  function drop(c, x, y){
+    c.el.classList.remove('grab', 'moving');
+    if (!c.on) return;
+    saved[keyOf(c.el)] = [(c.dx + x - c.x) / c.bw, (c.dy + y - c.y) / c.bw]; save();
+    justMoved = true; setTimeout(function(){ justMoved = false; }, 60);
+  }
+  function target(e){ return e.target.closest('.obj') || e.target.closest('[data-move]'); }
+  // mouse and pen
   board.addEventListener('pointerdown', function(e){
-    var m = e.target.closest('[data-move]'); if (!m || !wide() || e.button) return;
-    var s = saved['i:' + m.dataset.move] || [0, 0], bw = board.getBoundingClientRect().width;
-    mv = { m: m, x: e.clientX, y: e.clientY, dx: s[0] * bw, dy: s[1] * bw, bw: bw, moved: 0, id: e.pointerId };
+    if (e.pointerType === 'touch' || e.button) return;
+    var el = target(e); if (!el) return;
+    if (!el.dataset.move) e.preventDefault();
+    cur = begin(el, e.clientX, e.clientY); cur.id = e.pointerId;
   });
   addEventListener('pointermove', function(e){
-    if (!mv) return;
-    var mx = e.clientX - mv.x, my = e.clientY - mv.y; mv.moved = Math.max(mv.moved, Math.abs(mx) + Math.abs(my));
-    if (mv.moved < 5) return;
-    if (!mv.on) { mv.on = true; mv.m.classList.add('moving'); try { mv.m.setPointerCapture(mv.id); } catch (er) {} }
-    e.preventDefault(); mv.m.style.translate = (mv.dx + mx) + 'px ' + (mv.dy + my) + 'px';
+    if (!cur || e.pointerType === 'touch') return;
+    if (!cur.on) { if (Math.abs(e.clientX - cur.x) + Math.abs(e.clientY - cur.y) < 5) return; lift(cur); try { cur.el.setPointerCapture(cur.id); } catch (er) {} }
+    e.preventDefault(); follow(cur, e.clientX, e.clientY);
   });
-  addEventListener('pointerup', function(e){
-    if (!mv) return; var d = mv; mv = null; d.m.classList.remove('moving');
-    if (!d.on) return;
-    d.m.style.position = 'relative'; d.m.style.zIndex = 40 + (++z);
-    justMoved = true; setTimeout(function(){ justMoved = false; }, 50);
-    saved['i:' + d.m.dataset.move] = [(d.dx + e.clientX - d.x) / d.bw, (d.dy + e.clientY - d.y) / d.bw]; save();
+  addEventListener('pointerup', function(e){ if (!cur || e.pointerType === 'touch') return; var c = cur; cur = null; drop(c, e.clientX, e.clientY); });
+  addEventListener('pointercancel', function(e){ if (!cur || e.pointerType === 'touch') return; cur.el.classList.remove('grab', 'moving'); cur = null; applyAll(); });
+  // touch: press and hold, then drag
+  board.addEventListener('touchstart', function(e){
+    if (e.touches.length > 1) { clearTimeout(hold); cur = null; return; }
+    var el = target(e); if (!el) return;
+    var t = e.touches[0]; cur = begin(el, t.clientX, t.clientY); var c = cur;
+    clearTimeout(hold); hold = setTimeout(function(){ if (cur === c) { lift(c); if (navigator.vibrate) navigator.vibrate(8); } }, 300);
+  }, { passive: true });
+  board.addEventListener('touchmove', function(e){
+    if (!cur) return; var t = e.touches[0];
+    if (!cur.on) { if (Math.abs(t.clientX - cur.x) + Math.abs(t.clientY - cur.y) > 8) { clearTimeout(hold); cur = null; } return; }
+    e.preventDefault(); follow(cur, t.clientX, t.clientY);
+  }, { passive: false });
+  board.addEventListener('touchend', function(e){
+    clearTimeout(hold); if (!cur) return; var c = cur, t = e.changedTouches[0]; cur = null;
+    if (c.on) { e.preventDefault(); drop(c, t.clientX, t.clientY); }
   });
+  board.addEventListener('touchcancel', function(){ clearTimeout(hold); if (cur) { cur.el.classList.remove('grab', 'moving'); cur = null; applyAll(); } });
+  // a drag never counts as a click; a plain click on a print or note follows its link
   board.addEventListener('click', function(e){ if (justMoved) { e.preventDefault(); e.stopPropagation(); } }, true);
+  board.addEventListener('click', function(e){ var o = e.target.closest('.obj'); if (o && !o.matches('a') && o.dataset.go) go(o); });
+  function go(o){ if (o.dataset.go) location.href = o.dataset.go; }
+  board.addEventListener('keydown', function(e){ var o = e.target.closest('.obj'); if (o && e.key === 'Enter') go(o); });
+  function applyIntro(){ applyAll(); }
   document.getElementById('tidy').onclick = function(){ saved = Object.assign({}, DEF); save(); apply(); applyIntro(); };
 })();
 </script>
