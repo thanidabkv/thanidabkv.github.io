@@ -244,6 +244,8 @@ body{background:#e8e2d8 radial-gradient(ellipse 80% 60% at 18% 0%,rgba(255,236,2
 .intro .bio .b3{grid-column:2/4;grid-row:3;align-self:end;justify-self:start;margin:0 0 6px clamp(40px,5vw,90px)}
 .badge-wrap{grid-column:4;grid-row:1/4}
 }
+/* desktop: the badge hangs off to the right instead of stretching the intro, so What I love comes up into the space under the name */
+@media (min-width:981px){.intro{position:relative}.badge-wrap{position:absolute;right:8px;top:0;margin-top:26px;width:240px}#loves{margin-right:calc(240px + clamp(24px,3vw,48px))}}
 @media (min-width:981px) and (max-width:1200px){.intro .bio .trio{font-size:.8em;margin-top:clamp(48px,6vw,72px)}}
 /* About board: the loves, typed slips, story cards. These sit in the flow, not absolutely */
 .groups.solo{display:block}
