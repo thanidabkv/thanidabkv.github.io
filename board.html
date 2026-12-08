@@ -222,6 +222,7 @@ body{background:#e8e2d8 radial-gradient(ellipse 80% 60% at 18% 0%,rgba(255,236,2
   .obj{--dx:0px!important;--dy:0px!important;cursor:pointer}
 }
 @media (prefers-reduced-motion: reduce){.obj{transition:none}}
+@media (min-width:561px){[data-move]{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}[data-move] a{-webkit-user-drag:none}[data-move].moving{cursor:grabbing;z-index:50;position:relative}.intro .scrawl[data-move].moving{position:absolute}}
 </style>
 </head>
 <body>
@@ -576,10 +577,10 @@ window.BOARD = [
   var groups = [], order = [];
   P.forEach(function(p, i){ if (!groups[p.c]) { groups[p.c] = []; order.push(p.c); } groups[p.c].push(i); });
 
-  var h = '<header class="intro"><div><h1><span>Thanida</span><em>Boonkangvan</em></h1><p class="scrawl">everything I\'ve made since 2020, on one wall</p></div>'
-    + '<div class="txt"><p>Brand strategist and designer studying public relations at Syracuse University, with a minor in architecture. ' + P.length + ' projects, pinned up by category.</p>'
+  var h = '<header class="intro"><div><h1 data-move="name"><span>Thanida</span><em>Boonkangvan</em></h1><p class="scrawl" data-move="scrawl">everything I\'ve made since 2020, on one wall</p></div>'
+    + '<div class="txt" data-move="card"><p>Brand strategist and designer studying public relations at Syracuse University, with a minor in architecture. ' + P.length + ' projects, pinned up by category.</p>'
     + '<div class="links"><a href="portfolio.html#contact">Contact</a><a href="resume.pdf">Resume</a><a href="portfolio.html#archive">The archive</a></div></div>'
-    + '<div class="side"><ul class="legend">' + order.map(function(c){ return '<li><a href="#' + slug(c) + '"><b>' + groups[c].length + '</b>' + esc(c) + '</a></li>'; }).join('') + '</ul></div></header>';
+    + '<div class="side"><ul class="legend">' + order.map(function(c){ return '<li data-move="tag-' + slug(c) + '"><a href="#' + slug(c) + '"><b>' + groups[c].length + '</b>' + esc(c) + '</a></li>'; }).join('') + '</ul></div></header>';
 
   function spot(p, i, n){
     var kind = p.img ? KIND[i % KIND.length] : 'index', pol = kind === 'polaroid';
@@ -656,7 +657,33 @@ window.BOARD = [
   board.addEventListener('click', function(e){ var a = e.target.closest('a.obj'); if (a && canDrag()) e.preventDefault(); if (!canDrag()) { var o = e.target.closest('.obj'); if (o && !a) go(o); } });
   function go(o){ location.href = o.dataset.go; }
   board.addEventListener('keydown', function(e){ var o = e.target.closest('.obj'); if (o && e.key === 'Enter') go(o); });
-  document.getElementById('tidy').onclick = function(){ saved = {}; save(); apply(); };
+  // the intro pieces (name, note, card, tags) can be moved too, and saved with the rest
+  var mv = null, justMoved = false;
+  function applyIntro(){
+    var bw = board.getBoundingClientRect().width;
+    board.querySelectorAll('[data-move]').forEach(function(m){ var s = canDrag() && saved['i:' + m.dataset.move]; m.style.translate = s ? (s[0] * bw) + 'px ' + (s[1] * bw) + 'px' : ''; });
+  }
+  addEventListener('resize', applyIntro); applyIntro();
+  board.addEventListener('pointerdown', function(e){
+    var m = e.target.closest('[data-move]'); if (!m || !canDrag() || e.button) return;
+    var s = saved['i:' + m.dataset.move] || [0, 0], bw = board.getBoundingClientRect().width;
+    mv = { m: m, x: e.clientX, y: e.clientY, dx: s[0] * bw, dy: s[1] * bw, bw: bw, moved: 0, id: e.pointerId };
+  });
+  addEventListener('pointermove', function(e){
+    if (!mv) return;
+    var mx = e.clientX - mv.x, my = e.clientY - mv.y; mv.moved = Math.max(mv.moved, Math.abs(mx) + Math.abs(my));
+    if (mv.moved < 5) return;
+    if (!mv.on) { mv.on = true; mv.m.classList.add('moving'); try { mv.m.setPointerCapture(mv.id); } catch (er) {} }
+    e.preventDefault(); mv.m.style.translate = (mv.dx + mx) + 'px ' + (mv.dy + my) + 'px';
+  });
+  addEventListener('pointerup', function(e){
+    if (!mv) return; var d = mv; mv = null; d.m.classList.remove('moving');
+    if (!d.on) return;
+    justMoved = true; setTimeout(function(){ justMoved = false; }, 50);
+    saved['i:' + d.m.dataset.move] = [(d.dx + e.clientX - d.x) / d.bw, (d.dy + e.clientY - d.y) / d.bw]; save();
+  });
+  board.addEventListener('click', function(e){ if (justMoved) { e.preventDefault(); e.stopPropagation(); } }, true);
+  document.getElementById('tidy').onclick = function(){ saved = {}; save(); apply(); applyIntro(); };
 })();
 </script>
 <script src="badge.js?v=20261207d"></script>
