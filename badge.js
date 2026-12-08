@@ -1,4 +1,4 @@
-/* The About-page name badge: it hangs from a pin on a lanyard and swings.
+/* The name badge on the Board: it hangs from a pin on a lanyard and swings.
    Drag it sideways to swing it; a mouse passing over gives it a small nudge.
    The charms on the clip lag behind and settle on their own springs. */
 (function(){
@@ -8,7 +8,7 @@
   var charms = [].slice.call(L.querySelectorAll('.charm')).map(function(el, i){ return { el: el, r: parseFloat(el.dataset.rest) || 0, a: 0, v: 0, k: .018 + i * .006 }; });
   var a = 0, v = 0, drag = null, on = false, raf = 0, first = true;
 
-  function pivot(){ var r = L.parentElement.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + 9 }; }
+  function pivot(){ var r = L.parentElement.getBoundingClientRect(); var oy = parseFloat(getComputedStyle(L).transformOrigin.split(' ')[1]) || 9; return { x: r.left + r.width / 2, y: r.top + oy }; }
   function ang(e){ var P = pivot(); return Math.atan2(e.clientX - P.x, Math.max(40, e.clientY - P.y)); }
 
   L.addEventListener('pointerdown', function(e){

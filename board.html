@@ -169,9 +169,11 @@ a{color:inherit}
 .badge-wrap .lanyard .bars{height:18px}
 .badge-wrap figcaption{margin-top:12px}
 .intro h1{font-size:clamp(2.7rem,6vw,6.2rem)}
-.badge-wrap{margin:-34px 0 0;align-self:start;position:relative;z-index:6}
-.lanyard .pin{width:34px;height:34px;background:radial-gradient(circle at 34% 30%,#fff 0 12%,#3D6A58 36%,#1f3a2f 100%);box-shadow:0 4px 7px rgba(0,0,0,.35)}
-.lanyard .strap{height:clamp(54px,5vw,80px);margin-top:-14px}
+.badge-wrap{margin:26px 0 0;align-self:start;position:relative;z-index:6}
+.badge-wrap .lanyard{transform-origin:50% 30px}
+.lanyard .pin{top:13px;width:30px;height:30px;z-index:5;background:radial-gradient(circle at 34% 30%,#fff 0 11%,#D9A441 34%,#7a5a1c 100%);box-shadow:0 3px 4px rgba(0,0,0,.35),0 7px 9px -3px rgba(20,27,24,.35)}
+.lanyard .strap{height:clamp(70px,6vw,96px);margin-top:-30px;border-radius:2px 2px 0 0;box-shadow:0 2px 4px rgba(20,27,24,.18)}
+.lanyard .strap span{padding-top:44px}
 .lanyard .card::before{background:#b4b9bc}
 .badge-wrap figcaption{font-size:.8rem;color:var(--muted)}
 @media (max-width:980px){.badge-wrap{justify-self:center;width:min(260px,80%);margin-top:8px}}
@@ -621,7 +623,7 @@ window.BOARD = [
   document.getElementById('tidy').onclick = function(){ saved = {}; save(); apply(); };
 })();
 </script>
-<script src="badge.js?v=20261207c"></script>
+<script src="badge.js?v=20261207d"></script>
 <script src="/footer.js?v=20261207c"></script>
 </body>
 </html>
