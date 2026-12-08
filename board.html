@@ -208,11 +208,11 @@ body{background:#e8e2d8 radial-gradient(ellipse 80% 60% at 18% 0%,rgba(255,236,2
 .intro > div:first-child{grid-column:1/3;grid-row:1;padding-top:clamp(8px,1.5vw,24px)}
 .intro h1{font-size:clamp(3.4rem,10.4vw,10.6rem);line-height:.86}
 .intro h1 em{padding-left:clamp(0px,4vw,70px)}
-.intro .scrawl{font-size:1.75rem;margin:0 0 22px}
+.intro > div:first-child{position:relative}.intro .scrawl{position:absolute;right:clamp(0px,2vw,40px);top:clamp(24px,4vw,70px);margin:0;font-size:clamp(1.7rem,2.5vw,2.5rem);max-width:17ch}
 .intro .txt{grid-column:1;grid-row:2;justify-self:end;margin-top:10px}
-.intro .side{grid-column:2;grid-row:2;align-self:start;margin-top:-30px}
+.intro .side{grid-column:2;grid-row:2;align-self:center}
 .badge-wrap{grid-column:3;grid-row:1/3}
-@media (max-width:980px){.intro > div:first-child,.intro .txt,.intro .side,.badge-wrap{grid-column:auto;grid-row:auto}.intro .txt{justify-self:start}.intro .side{margin-top:22px}}
+@media (max-width:980px){.intro > div:first-child,.intro .txt,.intro .side,.badge-wrap{grid-column:auto;grid-row:auto}.intro .txt{justify-self:start}.intro .scrawl{position:static;margin-top:14px}}
 @media (max-width:980px){
   .groups{grid-template-columns:1fr}
   .intro{grid-template-columns:1fr}
@@ -576,10 +576,10 @@ window.BOARD = [
   var groups = [], order = [];
   P.forEach(function(p, i){ if (!groups[p.c]) { groups[p.c] = []; order.push(p.c); } groups[p.c].push(i); });
 
-  var h = '<header class="intro"><div><h1><span>Thanida</span><em>Boonkangvan</em></h1></div>'
+  var h = '<header class="intro"><div><h1><span>Thanida</span><em>Boonkangvan</em></h1><p class="scrawl">everything I\'ve made since 2020, on one wall</p></div>'
     + '<div class="txt"><p>Brand strategist and designer studying public relations at Syracuse University, with a minor in architecture. ' + P.length + ' projects, pinned up by category.</p>'
     + '<div class="links"><a href="portfolio.html#contact">Contact</a><a href="resume.pdf">Resume</a><a href="portfolio.html#archive">The archive</a></div></div>'
-    + '<div class="side"><p class="scrawl">everything I\'ve made since 2020, on one wall</p><ul class="legend">' + order.map(function(c){ return '<li><a href="#' + slug(c) + '"><b>' + groups[c].length + '</b>' + esc(c) + '</a></li>'; }).join('') + '</ul></div></header>';
+    + '<div class="side"><ul class="legend">' + order.map(function(c){ return '<li><a href="#' + slug(c) + '"><b>' + groups[c].length + '</b>' + esc(c) + '</a></li>'; }).join('') + '</ul></div></header>';
 
   function spot(p, i, n){
     var kind = p.img ? KIND[i % KIND.length] : 'index', pol = kind === 'polaroid';
