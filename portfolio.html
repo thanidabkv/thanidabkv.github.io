@@ -330,7 +330,12 @@ html.arriving .name span,html.arriving .name em,html.arriving .hero-fig{animatio
 /* ---- About photos ---- */
 .portrait{grid-column:1/span 4;grid-row:1/span 2;margin:0;display:grid;gap:10px;align-self:start}
 .portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 30%;border-radius:2px}
-.about-grid .pull{grid-column:1/span 9;align-self:start}
+.about-grid .pull{grid-column:1/span 9;align-self:center;max-width:none}
+.res-dl{grid-column:10/-1;align-self:center;justify-self:center}
+.res-dl .pdf-btn{font-size:clamp(1.6rem,2.2vw,2.1rem);padding:16px 30px 17px;white-space:nowrap}
+@media (min-width:901px){.about-grid{display:flex;align-items:center;gap:clamp(32px,4vw,72px)}.about-grid .pull{flex:1 1 auto}.res-dl{flex:none}}
+@media (max-width:900px){.res-dl{grid-column:1/-1;justify-self:start;margin-top:8px}}
+@media (min-width:1000px){.pull .l2{display:block;white-space:nowrap}.about-grid .pull{font-size:min(4.2rem,3.9vw)}}
 .about-grid .facts{grid-column:9/-1;align-self:start}
 .purpose{grid-column:6/-1;margin:0;display:grid;gap:8px;max-width:58ch}
 .purpose p{margin:0;font-family:var(--display);font-size:var(--step-1);line-height:1.4}
@@ -807,10 +812,10 @@ html.work-dark .work-next{margin-top:0;padding-top:clamp(28px,3vw,40px)}
   <div class="wrap">
     <div class="sec-head">
       <h2><i>Resume</i></h2>
-      <span class="mono res-meta">B.S. Public Relations · Minor in Architecture <a class="pdf-btn" href="resume.pdf" target="_blank" rel="noopener">download my resume <span aria-hidden="true">↓</span></a></span>
     </div>
     <div class="about-grid">
-      <p class="pull rebus">I shoot on my grandfather's <a href="project.html#film-camera"><span class="k">Nikon FM2</span> <span class="pic" style="--r:-3deg"><img src="images/thumbs/nikon-fm2-body.jpg" alt="" loading="lazy"></span><sup>L3</sup></a>, so I'm used to getting it right in <i>one frame</i>.</p>
+      <p class="pull rebus">I shoot on my grandfather's <a href="project.html#film-camera"><span class="k">Nikon FM2</span> <span class="pic" style="--r:-3deg"><img src="images/thumbs/nikon-fm2-body.jpg" alt="" loading="lazy"></span><sup>L3</sup></a>, <span class="l2">so I'm used to getting it right in <i>one frame</i>.</span></p>
+      <div class="res-dl"><a class="pdf-btn" href="resume.pdf" target="_blank" rel="noopener">download my resume <span aria-hidden="true">↓</span></a></div>
     </div>
   </div>
 </section>

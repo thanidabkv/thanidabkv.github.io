@@ -471,8 +471,8 @@ window.LOVES = [
   var bf = document.getElementById('badge'); if (bf) board.querySelector('.intro').appendChild(bf);
   // the numbers card hangs under the badge on desktop; on phones and tablets it gets its own row
   var st = document.getElementById('stats'), mq = matchMedia('(max-width:980px)');
-  function placeStats(){ if (!st || !bf) return; if (mq.matches) bf.parentNode.insertBefore(st, bf.nextSibling); else bf.appendChild(st); }
-  placeStats(); if (mq.addEventListener) mq.addEventListener('change', function(){ placeStats(); if (window.applyAll) applyAll(); });
+  function placeStats(){ if (!st || !bf) return; if (mq.matches) { if (st.parentNode === bf) bf.parentNode.insertBefore(st, bf.nextSibling); } else if (st.parentNode !== bf) bf.appendChild(st); }
+  placeStats();
 
   function edges(){}
   // screws on the corners and along the edges of the sheet
@@ -485,7 +485,7 @@ window.LOVES = [
   function sizeVars(){ var c = board.querySelector('.spot'); if (!c) return; board.style.setProperty('--cw', c.getBoundingClientRect().width * 1.08 + 'px'); }
 
   // the intro layout Thanida arranged lives in the CSS (min-width:981px); DEF holds any default nudges
-  var DEF = { 'i:name': [0.0237, 0.0217], 'i:bio-1': [0.4479, -0.1307], 'i:bio-pr': [-0.0095, 0.0867], 'i:bio-arch': [-0.0163, 0.0889] };   // desktop: where Thanida placed the name and notes
+  var DEF = { 'i:name': [0.0237, 0.0217], 'i:bio-1': [0.4479, -0.1557], 'i:bio-pr': [-0.0095, 0.0617], 'i:bio-arch': [-0.0163, 0.0639] };   // desktop: where Thanida placed the name and notes
   var KEY = 'tb-board-v8', saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
   saved = Object.assign({}, DEF, saved);
@@ -520,6 +520,7 @@ window.LOVES = [
   }
   // on desktop, What I love starts just under the lowest intro piece, wherever those pieces have been dragged
   function fitIntro(){
+    placeStats();
     var intro = board.querySelector('.intro'); intro.style.marginBottom = '';
     var loves = document.getElementById('loves'), me = document.getElementById('me'), bw = document.getElementById('badge');
     if (loves) loves.style.marginBottom = '';
@@ -528,10 +529,12 @@ window.LOVES = [
     intro.querySelectorAll('h1,[data-move]').forEach(function(el){ if (el.closest('.badge-wrap')) return; var r = el.getBoundingClientRect(); if (r.height) low = Math.max(low, r.bottom); });
     if (low) intro.style.marginBottom = Math.round(low + 10 - ib) + 'px';
     // the badge and the quote under it hang down the right side: keep "Get to know me" below them
-    if (loves && me && bw){ var gap = bw.getBoundingClientRect().bottom + 28 - me.getBoundingClientRect().top; if (gap > 0) loves.style.marginBottom = 'calc(' + getComputedStyle(loves).marginBottom + ' + ' + Math.ceil(gap) + 'px)'; }
+    if (loves && me && bw){ var gap = bw.getBoundingClientRect().bottom + 28 - me.getBoundingClientRect().top; if (gap > 0) { var base = Math.max(parseFloat(getComputedStyle(loves).marginBottom) || 0, parseFloat(getComputedStyle(me).marginTop) || 0); loves.style.marginBottom = Math.ceil(base + gap) + 'px'; } }
   }
   var applyBase = applyAll; applyAll = function(){ applyBase(); fitIntro(); };
   apply = applyAll; addEventListener('resize', applyAll); applyAll(); addEventListener('load', fitIntro); if (document.fonts) document.fonts.ready.then(fitIntro);
+  // re-measure whenever the badge column changes size (photo loading, fonts, the card moving in)
+  if (window.ResizeObserver && bf) { var roT; new ResizeObserver(function(){ clearTimeout(roT); roT = setTimeout(fitIntro, 60); }).observe(bf); }
   function begin(el, x, y){ var s = saved[keyOf(el)] || [0, 0], bw = board.getBoundingClientRect().width; return { el: el, x: x, y: y, dx: s[0] * bw, dy: s[1] * bw, bw: bw, on: false }; }
   function lift(c){ c.on = true; c.el.classList.add(c.el.dataset.move ? 'moving' : 'grab'); c.el.style.zIndex = (c.el.dataset.move ? 40 : 0) + (++z); }
   function follow(c, x, y){ place(c.el, c.dx + x - c.x, c.dy + y - c.y); }
