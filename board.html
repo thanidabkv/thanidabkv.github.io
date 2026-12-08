@@ -73,7 +73,7 @@ body{background:#e8e2d8 radial-gradient(ellipse 80% 60% at 18% 0%,rgba(255,236,2
 .intro{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) auto;gap:20px clamp(24px,3vw,48px);align-items:end;padding:0 8px 8px}
 
 .intro .txt{display:grid;gap:14px}
-.intro h1{margin:0;font-weight:400;line-height:.92;font-size:clamp(2.7rem,7.4vw,7.6rem);color:#9ba1a5;text-shadow:0 -1px 0 rgba(20,27,24,.42),-1px 0 0 rgba(20,27,24,.16),0 1px 0 rgba(255,255,255,.95),1px 1.5px 0 rgba(255,255,255,.5)}
+.intro h1{margin:0;font-weight:400;line-height:.92;font-size:clamp(2.7rem,7.4vw,7.6rem);color:#aab0b3;text-shadow:0 -1px 0 rgba(20,27,24,.38),-1px 0 0 rgba(20,27,24,.16),0 1px 0 rgba(255,255,255,.95),1px 1.5px 0 rgba(255,255,255,.5)}
 .intro h1 span{display:block;font-family:Georgia,"Times New Roman",serif;letter-spacing:-.02em}
 .intro h1 em{display:block;font-family:var(--display);font-style:italic;color:inherit}
 .intro p{margin:0;font-size:.92rem;line-height:1.55;color:rgba(20,27,24,.78);max-width:30ch}
@@ -216,7 +216,7 @@ body{background:#e8e2d8 radial-gradient(ellipse 80% 60% at 18% 0%,rgba(255,236,2
 .intro .notes{grid-column:1;grid-row:2;justify-self:end;display:flex;flex-direction:column;align-items:flex-start;gap:26px;margin-top:6px}
 .intro .bio{display:flex;flex-direction:column;align-items:flex-start;gap:12px;font:400 clamp(1.5rem,2vw,1.95rem)/1.1 var(--hand);color:#2c3a34}
 .intro .bio p{margin:0;max-width:none;white-space:nowrap;font:inherit;color:inherit}
-.intro .bio .b1{transform:rotate(-3deg)}.intro .bio .trio{display:flex;flex-direction:column;align-items:flex-start;gap:inherit;margin-left:clamp(14px,2.5vw,40px)}.intro .bio .trio p:nth-child(1){transform:rotate(2deg)}.intro .bio .trio p:nth-child(2){transform:rotate(-1.5deg);margin-left:18px}.intro .bio .trio p:nth-child(3){transform:rotate(1deg);margin-left:6px}.intro .bio .b3{transform:rotate(-1.5deg);margin-left:clamp(4px,1vw,14px)}
+.intro .bio .b1{transform:rotate(-3deg)}.intro .bio .trio{display:flex;flex-direction:column;align-items:flex-start;gap:inherit;margin-left:clamp(14px,2.5vw,40px)}.intro .bio .trio p[data-move="bio-pr"]{transform:rotate(2deg)}.intro .bio .trio p[data-move="bio-nh"]{transform:rotate(-1.5deg);margin-left:18px}.intro .bio .trio p[data-move="bio-arch"]{transform:rotate(1deg);margin-left:6px}.intro .bio .b3{transform:rotate(-1.5deg);margin-left:clamp(4px,1vw,14px)}
 .intro .notes .txt{max-width:none;padding:22px 26px 16px;margin-left:clamp(0px,4vw,60px)}
 .intro .side{grid-column:2;grid-row:2;align-self:center}
 .badge-wrap{grid-column:3;grid-row:1/3}
@@ -278,13 +278,13 @@ body{background:#e8e2d8 radial-gradient(ellipse 80% 60% at 18% 0%,rgba(255,236,2
 .intro{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-areas:"name name name" "card card card" "l1 badge r1" "u1 u1 u1" "u2 u2 u2" "b3 b3 b3";column-gap:8px;row-gap:0;align-items:center;padding-left:14px;padding-right:14px}
 .intro .notes,.intro .bio,.intro .bio .trio,.intro .side{display:contents}
 .badge-wrap{grid-area:badge;width:auto;margin:0;zoom:.6;justify-self:center}
-.intro .bio .trio p:nth-child(1),.intro .bio .trio p:nth-child(3){font-size:.9em}.intro .bio .trio p:nth-child(1){white-space:nowrap}
+.intro .bio .trio p[data-move="bio-pr"],.intro .bio .trio p[data-move="bio-arch"]{font-size:.9em}.intro .bio .trio p[data-move="bio-pr"]{white-space:nowrap}
 .intro .bio{font-size:1.2rem;line-height:1.05}
 .intro .bio p{white-space:normal;margin:0!important;overflow-wrap:normal}
-.intro .bio .trio p:nth-child(1){grid-area:l1;justify-self:end;text-align:right;align-self:start;margin-top:56px!important;transform:rotate(-5deg)}
-.intro .bio .trio p:nth-child(3){grid-area:r1;justify-self:start;align-self:start;margin-top:44px!important;transform:rotate(4deg)}
+.intro .bio .trio p[data-move="bio-pr"]{grid-area:l1;justify-self:end;text-align:right;align-self:start;margin-top:56px!important;transform:rotate(-5deg)}
+.intro .bio .trio p[data-move="bio-arch"]{grid-area:r1;justify-self:start;align-self:start;margin-top:44px!important;transform:rotate(4deg)}
 .intro .bio .b1{grid-area:u1;justify-self:start;margin:8px 0 0 6px!important;transform:rotate(-3deg)}
-.intro .bio .trio p:nth-child(2){grid-area:u2;justify-self:end;margin:10px 6px 0 0!important;transform:rotate(2deg)}
+.intro .bio .trio p[data-move="bio-nh"]{grid-area:u2;justify-self:end;margin:10px 6px 0 0!important;transform:rotate(2deg)}
 .intro > div:first-child{grid-area:name;padding:4px 0 14px}
 .intro .notes .txt{grid-area:card;justify-self:center;margin:6px 0 30px}
 .intro .legend{grid-area:tags;margin-top:22px}
@@ -296,10 +296,10 @@ body{background:#e8e2d8 radial-gradient(ellipse 80% 60% at 18% 0%,rgba(255,236,2
 .badge-wrap{zoom:.9}
 .intro .notes .txt{margin:22px 0 0}
 .intro .bio{font-size:clamp(1.35rem,2.6vw,1.7rem)}
-.intro .bio .trio p:nth-child(1){align-self:end;margin-bottom:26px!important}
-.intro .bio .trio p:nth-child(3){align-self:end;margin-bottom:26px!important}
+.intro .bio .trio p[data-move="bio-pr"]{align-self:end;margin-bottom:26px!important}
+.intro .bio .trio p[data-move="bio-arch"]{align-self:end;margin-bottom:26px!important}
 .intro .bio .b1{justify-self:end;text-align:right;align-self:start;margin:26px 0 0!important}
-.intro .bio .trio p:nth-child(2){justify-self:start;align-self:start;margin:26px 0 0!important}
+.intro .bio .trio p[data-move="bio-nh"]{justify-self:start;align-self:start;margin:26px 0 0!important}
 }
 /* the story slip stays tucked away and pops up over the print on hover, or on a tap on touch screens */
 @media all{
@@ -374,7 +374,7 @@ window.LOVES = [
 
   function slug(c){ return c.replace(/[^a-z]+/gi, '-').toLowerCase(); }
   var h = '<header class="intro"><div><h1 data-move="name"><span>Thanida</span><em>Boonkangvan</em></h1></div>'
-    + '<div class="notes"><div class="bio"><p class="b1" data-move="bio-1">brand strategist + designer</p><div class="trio"><p data-move="bio-pr">PR major</p><p data-move="bio-nh">Newhouse, Syracuse University</p><p data-move="bio-arch">architecture minor</p></div><p class="b3" data-move="bio-3">the things I love, taped up below</p></div><div class="txt" data-move="card">'
+    + '<div class="notes"><div class="bio"><p class="b1" data-move="bio-1">brand strategist + designer</p><div class="trio"><p data-move="bio-pr">PR major</p><p data-move="bio-arch">architecture minor</p></div></div><div class="txt" data-move="card">'
     + '<div class="links"><a href="portfolio.html#contact">contact</a><a href="portfolio.html#resume">resume</a><a href="portfolio.html#archive">the archive</a></div></div></div>'
     + '</header>';
 
