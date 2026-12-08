@@ -609,7 +609,7 @@ window.BOARD = [
     var px = Math.round((rnd(i, 2) - .5) * 16) + [5, 0, -5][n % 3], py = 22 + Math.round(rnd(i, 3) * 14), pr = Math.round((rnd(i, 4) - .5) * 8);
     var right = rnd(i, 5) > .5, lx = px + (right ? 10 + Math.round(rnd(i, 6) * 6) : -10 - Math.round(rnd(i, 6) * 6)), lr = Math.round((rnd(i, 8) - .5) * 8);
     var fr = rnd(i, 9), fst = 'style="--mc:' + MAG[i % MAG.length] + ';--mx:' + (40 + Math.round(rnd(i, 10) * 20)) + '%"';
-    var fix = fr > .4 ? '<i class="tape"></i>' : '<i class="magnet" ' + fst + '></i>';
+    var fix = '<i class="tape"></i>';
     var href = 'project.html#' + p.id;
     var body = kind === 'index'
       ? '<b>' + esc(p.code) + '</b><span>' + esc(p.t.replace(/^[A-Z]+ \d+:\s*/, '')) + '</span>'
@@ -628,7 +628,7 @@ window.BOARD = [
   });
   put('<section class="group" id="notes" aria-label="Notes"><h2 class="tag" style="transform:rotate(1deg)">Notes</h2><div class="spots">'
     + '<div class="spot"><a class="obj note pink" data-id="free" data-go="portfolio.html#contact" href="portfolio.html#contact" style="--w:calc(var(--cw) * .9);--r:4deg;top:30px" draggable="false"><i class="tape"></i><b>this spot\'s free. your project?</b><span>let\'s work together →</span></a></div>'
-    + '<div class="spot"><a class="obj note" data-id="note" data-go="mailto:thanidabkv@gmail.com" href="mailto:thanidabkv@gmail.com" style="--w:calc(var(--cw) * .9);--r:-3deg;top:30px" draggable="false"><i class="magnet" style="--mc:#3D6A58"></i><b>working on something? leave me a note</b><span>thanidabkv@<wbr>gmail.com</span></a></div>'
+    + '<div class="spot"><a class="obj note" data-id="note" data-go="mailto:thanidabkv@gmail.com" href="mailto:thanidabkv@gmail.com" style="--w:calc(var(--cw) * .9);--r:-3deg;top:30px" draggable="false"><i class="tape"></i><b>working on something? leave me a note</b><span>thanidabkv@<wbr>gmail.com</span></a></div>'
     + '</div></section>', 1);
   h += '<div class="groups">' + cols.map(function(c){ return '<div class="col">' + c.join('') + '</div>'; }).join('') + '</div>';
   board.innerHTML = h;
