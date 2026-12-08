@@ -230,8 +230,8 @@ body{background:#e8e2d8 radial-gradient(ellipse 80% 60% at 18% 0%,rgba(255,236,2
 }
 @media (prefers-reduced-motion: reduce){.obj{transition:none}}
 @media (max-width:980px){.intro .legend{display:flex;flex-wrap:wrap;gap:12px 10px}.intro .legend li:nth-child(even){transform:rotate(1deg)}.intro .side{margin-top:4px}}
-@media (max-width:560px){.intro h1{font-size:clamp(2.4rem,13vw,3.4rem)}.intro .bio{font-size:1.3rem;gap:8px}.intro .bio p{white-space:normal}.intro .legend a{font-size:1.1rem}.intro h1 em{padding-left:12px}.intro .notes .txt{margin-left:0;padding:20px 18px 14px}.intro .notes .links{gap:14px;flex-wrap:nowrap}.note{padding:12px;gap:8px}.note b{font-size:1.25rem}.note span{overflow-wrap:normal}}
-@media (min-width:981px){[data-move]{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}[data-move] a{-webkit-user-drag:none}[data-move].moving{cursor:grabbing;z-index:50;position:relative}.intro .scrawl[data-move].moving{position:absolute}}
+@media (max-width:560px){.intro h1{font-size:clamp(2.4rem,13vw,3.4rem)}.intro .bio{font-size:1.3rem;gap:8px}.intro .bio p{white-space:normal}.intro .legend a{font-size:1.1rem}.intro h1 em{padding-left:12px}.intro .notes .txt{margin-left:0;padding:20px 18px 14px}.intro .notes .links{gap:14px;flex-wrap:nowrap}.groups .spot .card{left:50%!important;width:calc(100% + 6px)!important;flex-wrap:wrap;gap:2px 6px}.groups .spot .card b{flex-basis:100%}.note{padding:12px;gap:8px}.note b{font-size:1.25rem}.note span{overflow-wrap:normal}}
+@media (min-width:981px){[data-move]{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}[data-move] a{-webkit-user-drag:none}[data-move].moving{cursor:grabbing;z-index:999!important;position:relative}.intro .scrawl[data-move].moving{position:absolute}}
 /* ---- Intro as Thanida arranged it: name, side note, tags + card, two notes ---- */
 @media (min-width:981px){
 .intro{grid-template-columns:auto auto minmax(0,1fr) 240px;grid-template-rows:auto auto auto;row-gap:0}
@@ -244,6 +244,7 @@ body{background:#e8e2d8 radial-gradient(ellipse 80% 60% at 18% 0%,rgba(255,236,2
 .intro .bio .b3{grid-column:2/4;grid-row:3;align-self:end;justify-self:start;margin:0 0 6px clamp(40px,5vw,90px)}
 .badge-wrap{grid-column:4;grid-row:1/4}
 }
+@media (min-width:981px) and (max-width:1200px){.intro .bio .trio{font-size:.8em;margin-top:clamp(48px,6vw,72px)}}
 </style>
 </head>
 <body>
@@ -592,14 +593,14 @@ window.BOARD = [
   // a small seeded random, so every visitor sees the same messy-but-tidy board
   function rnd(i, k){ var x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); }
   var MAG = ['#d94f3d','#3D6A58','#e7b93c','#2f5fb3','#d8dcde','#e48aa3','#141B18'], CARD = ['','lilac','mint','butter','blush'];
-  var KIND = ['print','polaroid','print','print tall','polaroid','print'];
+  var KIND = ['print','print','print tall','print','print','print tall'];
 
   function slug(c){ return c.replace(/[^a-z]+/gi, '-').toLowerCase(); }
   var groups = [], order = [];
   P.forEach(function(p, i){ if (!groups[p.c]) { groups[p.c] = []; order.push(p.c); } groups[p.c].push(i); });
 
   var h = '<header class="intro"><div><h1 data-move="name"><span>Thanida</span><em>Boonkangvan</em></h1></div>'
-    + '<div class="notes"><div class="bio"><p class="b1" data-move="bio-1">brand strategist + designer</p><div class="trio"><p data-move="bio-pr">PR major</p><p data-move="bio-nh">Newhouse, Syracuse</p><p data-move="bio-arch">architecture minor</p></div><p class="b3" data-move="bio-3">' + P.length + ' projects, pinned up by category</p></div><div class="txt" data-move="card">'
+    + '<div class="notes"><div class="bio"><p class="b1" data-move="bio-1">brand strategist + designer</p><div class="trio"><p data-move="bio-pr">PR major</p><p data-move="bio-nh">Newhouse, Syracuse University</p><p data-move="bio-arch">architecture minor</p></div><p class="b3" data-move="bio-3">' + P.length + ' projects, pinned up by category</p></div><div class="txt" data-move="card">'
     + '<div class="links"><a href="portfolio.html#contact">contact</a><a href="resume.pdf">resume</a><a href="portfolio.html#archive">the archive</a></div></div></div>'
     + '<div class="side"><ul class="legend">' + order.map(function(c){ return '<li data-move="tag-' + slug(c) + '"><a href="#' + slug(c) + '"><b>' + groups[c].length + '</b>' + esc(c) + '</a></li>'; }).join('') + '</ul></div></header>';
 
@@ -607,7 +608,7 @@ window.BOARD = [
     var kind = p.img ? KIND[i % KIND.length] : 'index', pol = kind === 'polaroid';
     var w = kind === 'index' ? .7 : pol ? .48 + rnd(i, 1) * .05 : kind === 'print tall' ? .34 : .54 + rnd(i, 1) * .06;
     var px = Math.round((rnd(i, 2) - .5) * 16) + [5, 0, -5][n % 3], py = 22 + Math.round(rnd(i, 3) * 14), pr = Math.round((rnd(i, 4) - .5) * 8);
-    var right = rnd(i, 5) > .5, lx = px + (right ? 10 + Math.round(rnd(i, 6) * 6) : -10 - Math.round(rnd(i, 6) * 6)), lr = Math.round((rnd(i, 8) - .5) * 8);
+    var right = n % 3 === 0 ? true : n % 3 === 2 ? false : rnd(i, 5) > .5, lx = px + (right ? 4 + Math.round(rnd(i, 6) * 4) : -4 - Math.round(rnd(i, 6) * 4)), lr = Math.round((rnd(i, 8) - .5) * 8);
     var fr = rnd(i, 9), fst = 'style="--mc:' + MAG[i % MAG.length] + ';--mx:' + (40 + Math.round(rnd(i, 10) * 20)) + '%"';
     var fix = '<i class="tape"></i>';
     var href = 'project.html#' + p.id;
@@ -686,7 +687,7 @@ window.BOARD = [
   var mv = null, justMoved = false, wide = function(){ return innerWidth > 980; };
   function applyIntro(){
     var bw = board.getBoundingClientRect().width;
-    board.querySelectorAll('[data-move]').forEach(function(m){ var s = wide() && saved['i:' + m.dataset.move]; m.style.translate = s ? (s[0] * bw) + 'px ' + (s[1] * bw) + 'px' : ''; });
+    board.querySelectorAll('[data-move]').forEach(function(m){ var s = wide() && saved['i:' + m.dataset.move]; m.style.translate = s ? (s[0] * bw) + 'px ' + (s[1] * bw) + 'px' : ''; if (s) { m.style.position = 'relative'; m.style.zIndex = 40; } });
   }
   addEventListener('resize', applyIntro); applyIntro();
   board.addEventListener('pointerdown', function(e){
@@ -704,6 +705,7 @@ window.BOARD = [
   addEventListener('pointerup', function(e){
     if (!mv) return; var d = mv; mv = null; d.m.classList.remove('moving');
     if (!d.on) return;
+    d.m.style.position = 'relative'; d.m.style.zIndex = 40 + (++z);
     justMoved = true; setTimeout(function(){ justMoved = false; }, 50);
     saved['i:' + d.m.dataset.move] = [(d.dx + e.clientX - d.x) / d.bw, (d.dy + e.clientY - d.y) / d.bw]; save();
   });
