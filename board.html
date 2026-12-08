@@ -209,10 +209,12 @@ body{background:#e8e2d8 radial-gradient(ellipse 80% 60% at 18% 0%,rgba(255,236,2
 .intro h1{font-size:clamp(3.4rem,10.4vw,10.6rem);line-height:.86}
 .intro h1 em{padding-left:clamp(0px,4vw,70px)}
 .intro > div:first-child{position:relative}.intro .scrawl{position:absolute;right:clamp(0px,2vw,40px);top:clamp(24px,4vw,70px);margin:0;font-size:clamp(1.7rem,2.5vw,2.5rem);max-width:17ch}
-.intro .txt{grid-column:1;grid-row:2;justify-self:end;margin-top:10px}
+.intro .notes{grid-column:1;grid-row:2;justify-self:end;display:flex;flex-direction:column;align-items:flex-start;gap:26px;margin-top:6px}
+.intro .bio{margin:0;max-width:26ch;font:400 clamp(1.45rem,1.9vw,1.85rem)/1.12 var(--hand);color:#2c3a34;transform:rotate(-2deg);transform-origin:left}
+.intro .notes .txt{max-width:none;padding:22px 26px 16px;margin-left:clamp(0px,4vw,60px)}
 .intro .side{grid-column:2;grid-row:2;align-self:center}
 .badge-wrap{grid-column:3;grid-row:1/3}
-@media (max-width:980px){.intro > div:first-child,.intro .txt,.intro .side,.badge-wrap{grid-column:auto;grid-row:auto}.intro .txt{justify-self:start}.intro .scrawl{position:static;margin-top:14px}}
+@media (max-width:980px){.intro > div:first-child,.intro .notes,.intro .side,.badge-wrap{grid-column:auto;grid-row:auto}.intro .notes{justify-self:start}.intro .scrawl{position:static;margin-top:14px}}
 @media (max-width:980px){
   .groups{grid-template-columns:1fr}
   .intro{grid-template-columns:1fr}
@@ -222,7 +224,8 @@ body{background:#e8e2d8 radial-gradient(ellipse 80% 60% at 18% 0%,rgba(255,236,2
   .obj{--dx:0px!important;--dy:0px!important;cursor:pointer}
 }
 @media (prefers-reduced-motion: reduce){.obj{transition:none}}
-@media (min-width:561px){[data-move]{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}[data-move] a{-webkit-user-drag:none}[data-move].moving{cursor:grabbing;z-index:50;position:relative}.intro .scrawl[data-move].moving{position:absolute}}
+@media (max-width:560px){.intro h1{font-size:clamp(2.4rem,13vw,3.4rem)}.intro h1 em{padding-left:12px}.intro .notes .txt{margin-left:0;padding:20px 18px 14px}.intro .notes .links{gap:14px;flex-wrap:nowrap}}
+@media (min-width:981px){[data-move]{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}[data-move] a{-webkit-user-drag:none}[data-move].moving{cursor:grabbing;z-index:50;position:relative}.intro .scrawl[data-move].moving{position:absolute}}
 </style>
 </head>
 <body>
@@ -578,8 +581,8 @@ window.BOARD = [
   P.forEach(function(p, i){ if (!groups[p.c]) { groups[p.c] = []; order.push(p.c); } groups[p.c].push(i); });
 
   var h = '<header class="intro"><div><h1 data-move="name"><span>Thanida</span><em>Boonkangvan</em></h1><p class="scrawl" data-move="scrawl">everything I\'ve made since 2020, on one wall</p></div>'
-    + '<div class="txt" data-move="card"><p>Brand strategist and designer studying public relations at Syracuse University, with a minor in architecture. ' + P.length + ' projects, pinned up by category.</p>'
-    + '<div class="links"><a href="portfolio.html#contact">Contact</a><a href="resume.pdf">Resume</a><a href="portfolio.html#archive">The archive</a></div></div>'
+    + '<div class="notes"><p class="bio" data-move="bio">Brand strategist and designer studying public relations at Syracuse University, with a minor in architecture. ' + P.length + ' projects, pinned up by category.</p><div class="txt" data-move="card">'
+    + '<div class="links"><a href="portfolio.html#contact">Contact</a><a href="resume.pdf">Resume</a><a href="portfolio.html#archive">The archive</a></div></div></div>'
     + '<div class="side"><ul class="legend">' + order.map(function(c){ return '<li data-move="tag-' + slug(c) + '"><a href="#' + slug(c) + '"><b>' + groups[c].length + '</b>' + esc(c) + '</a></li>'; }).join('') + '</ul></div></header>';
 
   function spot(p, i, n){
@@ -658,14 +661,14 @@ window.BOARD = [
   function go(o){ location.href = o.dataset.go; }
   board.addEventListener('keydown', function(e){ var o = e.target.closest('.obj'); if (o && e.key === 'Enter') go(o); });
   // the intro pieces (name, note, card, tags) can be moved too, and saved with the rest
-  var mv = null, justMoved = false;
+  var mv = null, justMoved = false, wide = function(){ return innerWidth > 980; };
   function applyIntro(){
     var bw = board.getBoundingClientRect().width;
-    board.querySelectorAll('[data-move]').forEach(function(m){ var s = canDrag() && saved['i:' + m.dataset.move]; m.style.translate = s ? (s[0] * bw) + 'px ' + (s[1] * bw) + 'px' : ''; });
+    board.querySelectorAll('[data-move]').forEach(function(m){ var s = wide() && saved['i:' + m.dataset.move]; m.style.translate = s ? (s[0] * bw) + 'px ' + (s[1] * bw) + 'px' : ''; });
   }
   addEventListener('resize', applyIntro); applyIntro();
   board.addEventListener('pointerdown', function(e){
-    var m = e.target.closest('[data-move]'); if (!m || !canDrag() || e.button) return;
+    var m = e.target.closest('[data-move]'); if (!m || !wide() || e.button) return;
     var s = saved['i:' + m.dataset.move] || [0, 0], bw = board.getBoundingClientRect().width;
     mv = { m: m, x: e.clientX, y: e.clientY, dx: s[0] * bw, dy: s[1] * bw, bw: bw, moved: 0, id: e.pointerId };
   });
