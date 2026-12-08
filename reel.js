@@ -24,8 +24,8 @@
           + '<a class="fr" href="' + p.href + '" aria-label="' + esc(p.title) + '"><img src="' + p.src + '" alt="' + esc(p.title) + '" draggable="false" loading="lazy"></a>'
           + '<i class="pick" aria-hidden="true"></i><span class="no">' + (i + 1) + 'A</span></div>';
       }).join('')
-    + '<div class="cell blank" data-i="' + W.length + '"><span class="brand">THANIDA 400</span>'
-    + '<a class="fr" href="#archive"><span class="fog"></span><span class="say">The rest of the roll<br><i>is in the Archive</i></span><span class="go">take the stairs →</span></a>'
+    + '<div class="cell blank arch" data-i="' + W.length + '"><span class="brand">THANIDA 400</span>'
+    + '<a class="fr" href="#archive"><svg class="bp" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M30 30H270V110H160V175H30Z" stroke-width="3"/><path d="M110 30V110M190 30V110M30 110H110M30 145H110M110 110V175"/><path d="M110 70a22 22 0 0 1 22 22M190 70a22 22 0 0 0-22 22" stroke-dasharray="3 3"/><path d="M122 120h30M122 130h30M122 140h30M122 150h30M122 160h30M137 115v55" stroke-width="1"/></g><g fill="currentColor" font-family="Architects Daughter, cursive" font-size="10"><text x="40" y="48">C1</text><text x="120" y="48">D1</text><text x="200" y="48">P1</text><text x="40" y="128">W1</text><text x="40" y="162">S1</text></g></svg><span class="say">The rest of the roll<br><i>is in the Archive</i></span><span class="go">take the stairs →</span></a>'
     + '<i class="pick" aria-hidden="true"></i><span class="no">' + (W.length + 1) + 'A</span></div>'
     + '<div class="cell blank" data-i="' + (W.length + 1) + '"><span class="brand">THANIDA 400</span>'
     + '<a class="fr" href="#contact"><span class="fog"></span><span class="say">This frame is waiting<br><i>for your project</i></span><span class="go">let\'s work together →</span></a>'
