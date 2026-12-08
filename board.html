@@ -182,7 +182,7 @@ body{background:#e8e2d8 radial-gradient(ellipse 80% 60% at 18% 0%,rgba(255,236,2
 .lanyard .decode{position:absolute;right:0;bottom:calc(100% + 4px);font:400 1rem/1 var(--hand,cursive);color:#3D6A58;white-space:nowrap;opacity:0;transform:translateY(3px);transition:opacity .3s,transform .3s;pointer-events:none}
 .lanyard .card:hover .decode{opacity:1;transform:none}
 .intro{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) auto 240px}
-.badge-wrap .lanyard .card{width:216px;padding:24px 14px 13px;gap:8px;border-radius:12px}
+.badge-wrap .lanyard .card{width:216px;height:344px;padding:24px 14px 13px;gap:8px;border-radius:12px}
 .badge-wrap .lanyard .c-name{font-size:1.5rem}
 .badge-wrap .lanyard .c-top{font-size:.5rem}
 .badge-wrap .lanyard .c-top .tb{height:24px}
@@ -190,7 +190,7 @@ body{background:#e8e2d8 radial-gradient(ellipse 80% 60% at 18% 0%,rgba(255,236,2
 .badge-wrap .lanyard .c-foot span{font-size:.56rem}
 .badge-wrap .lanyard .bars{height:18px}
 .badge-wrap figcaption{margin-top:12px}
-.badge-wrap .lanyard .c-photo{position:relative}
+.badge-wrap .lanyard .c-photo{position:relative;align-self:stretch;height:100%}
 .badge-wrap .lanyard .c-photo img{position:absolute;inset:0}
 .badge-wrap .lanyard .c-foot{position:relative;z-index:1}
 .intro h1{font-size:clamp(2.7rem,6vw,6.2rem)}
@@ -224,7 +224,8 @@ body{background:#e8e2d8 radial-gradient(ellipse 80% 60% at 18% 0%,rgba(255,236,2
   .obj{--dx:0px!important;--dy:0px!important;cursor:pointer}
 }
 @media (prefers-reduced-motion: reduce){.obj{transition:none}}
-@media (max-width:560px){.intro h1{font-size:clamp(2.4rem,13vw,3.4rem)}.intro h1 em{padding-left:12px}.intro .notes .txt{margin-left:0;padding:20px 18px 14px}.intro .notes .links{gap:14px;flex-wrap:nowrap}}
+@media (max-width:980px){.intro .legend{display:flex;flex-wrap:wrap;gap:12px 10px}.intro .legend li:nth-child(even){transform:rotate(1deg)}.intro .side{margin-top:4px}}
+@media (max-width:560px){.intro h1{font-size:clamp(2.4rem,13vw,3.4rem)}.intro .bio{font-size:1.4rem;max-width:none;transform:rotate(-1deg)}.intro .legend a{font-size:1.1rem}.intro h1 em{padding-left:12px}.intro .notes .txt{margin-left:0;padding:20px 18px 14px}.intro .notes .links{gap:14px;flex-wrap:nowrap}}
 @media (min-width:981px){[data-move]{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}[data-move] a{-webkit-user-drag:none}[data-move].moving{cursor:grabbing;z-index:50;position:relative}.intro .scrawl[data-move].moving{position:absolute}}
 </style>
 </head>
