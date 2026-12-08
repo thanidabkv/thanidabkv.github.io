@@ -1478,6 +1478,33 @@ window.PROJECTS = [
     ]
    },
    {
+    "title": "Restaurant Website",
+    "kicker": "Live site · Thai and English",
+    "text": "The restaurant's own website, in Thai and English. I designed it in Figma first as my VIS 207 scroll story, then built it in HTML, CSS and JavaScript. It covers what a first-time guest asks: what to order, how to eat khanom jeen, opening hours and the 10-minute walk from Wat Phra Mahathat.",
+    "tags": [
+     "Web Design",
+     "Figma",
+     "Bilingual Copy"
+    ],
+    "embeds": [
+     {
+      "tab": "Live site",
+      "src": "https://thanidabkv.github.io/khanomjeenmeungkhon/",
+      "url": "https://thanidabkv.github.io/khanomjeenmeungkhon/",
+      "open": "Open the site",
+      "desk": true,
+      "title": "The live Khanom Jeen Meung Khon website"
+     },
+     {
+      "tab": "Figma prototype",
+      "src": "https://embed.figma.com/proto/AepWklvJpkzOY47Dzcaj9b/03_ScrollStory_Boonkangvan?node-id=59-430&page-id=1%3A4&starting-point-node-id=59%3A430&scaling=scale-down-width&content-scaling=fixed&hide-ui=1&embed-host=share",
+      "url": "https://www.figma.com/proto/AepWklvJpkzOY47Dzcaj9b/03_ScrollStory_Boonkangvan?node-id=59-430&page-id=1%3A4&starting-point-node-id=59%3A430",
+      "open": "Open in Figma",
+      "title": "Figma prototype of the Khanom Jeen Meung Khon website"
+     }
+    ]
+   },
+   {
     "title": "Instagram Content",
     "kicker": "From Canva · 20 posts",
     "text": "A social series built around the restaurant's Southern Thai heritage, pairing close-up food photography with the new identity and bilingual copy: \"A legend that so many long to taste. The original, secret-recipe dishes of Mueang Khon.\"",
@@ -4367,10 +4394,14 @@ window.PROJECTS = [
      6,
      7
     ],
-    "link": {
-     "label": "View the animated series",
-     "url": "https://express.adobe.com/publishedV2/urn:aaid:sc:VA6C2:5c5cb781-978a-530d-9dba-4fb6cb563af4"
-    }
+    "videos": [
+     [
+      "images/video/atsa-expo.mp4",
+      "images/video/atsa-expo.jpg",
+      864,
+      1080
+     ]
+    ]
    },
    {
     "kicker": "Project 03",
@@ -4390,14 +4421,35 @@ window.PROJECTS = [
      12
     ],
     "side": true,
+    "embeds": [
+     {
+      "tab": "Figma prototype",
+      "src": "https://embed.figma.com/proto/AepWklvJpkzOY47Dzcaj9b/03_ScrollStory_Boonkangvan?node-id=59-430&page-id=1%3A4&starting-point-node-id=59%3A430&scaling=scale-down-width&content-scaling=fixed&hide-ui=1&embed-host=share",
+      "url": "https://www.figma.com/proto/AepWklvJpkzOY47Dzcaj9b/03_ScrollStory_Boonkangvan?node-id=59-430&page-id=1%3A4&starting-point-node-id=59%3A430",
+      "open": "Open in Figma",
+      "title": "Figma prototype of the Five Curries, One Noodle scroll story"
+     },
+     {
+      "tab": "Live site",
+      "src": "https://thanidabkv.github.io/khanomjeenmeungkhon/",
+      "url": "https://thanidabkv.github.io/khanomjeenmeungkhon/",
+      "open": "Open the site",
+      "desk": true,
+      "title": "The live Five Curries, One Noodle scroll story"
+     }
+    ],
     "links": [
      {
       "label": "View the Figma design",
-      "url": "https://www.figma.com/design/AepWklvJpkzOY47Dzcaj9b/03_ScrollStory_Boonkangvan?node-id=1-4"
+      "url": "https://www.figma.com/design/AepWklvJpkzOY47Dzcaj9b/03_ScrollStory_Boonkangvan?node-id=1-4",
+      "img": "images/w/vis-207/03-link-figma.jpg",
+      "alt": "The Figma file for the scroll story, with three page frames"
      },
      {
       "label": "Visit the final website",
-      "url": "https://thanidabkv.github.io/khanomjeenmeungkhon/"
+      "url": "https://thanidabkv.github.io/khanomjeenmeungkhon/",
+      "img": "images/w/vis-207/03-link-site.jpg",
+      "alt": "The live Khanom Jeen Meung Khon scroll story home screen"
      }
     ]
    },

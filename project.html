@@ -102,7 +102,22 @@ h1{grid-column:1/span 9;margin:12px 0 0;font-family:var(--display);font-weight:4
   .story.scroll .copy{position:static}
 }
 .vid{margin:0}
-.vid video{display:block;width:100%;height:auto;background:#000;border-radius:2px}
+/* A live prototype (Figma) in a sheet; it scrolls inside the frame. Loads only when it nears the screen. */
+.proto{margin:0;display:grid;gap:8px}
+.proto .sheet{display:block;background:#fff;padding:6px;border:1px solid var(--line);box-shadow:0 1px 2px rgba(20,27,24,.08),0 10px 22px -12px rgba(20,27,24,.35)}
+.proto .stage{display:block;position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;background:#1d1712}
+.proto iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+/* a page built for 1440px is drawn at that width and shrunk to fit, so it shows its desktop layout */
+.proto iframe.desk{width:1440px;height:calc(100% / var(--k,1));transform:scale(var(--k,1));transform-origin:0 0}
+.proto .tabs{display:flex;gap:6px}
+.proto .tabs button{font:500 .82rem var(--body);padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.proto .tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.proto .tabs button:hover{color:var(--ink)}
+.proto .tabs button[aria-selected="true"]:hover{color:var(--paper)}
+.proto figcaption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.proto figcaption a{color:var(--ink);text-underline-offset:4px;text-decoration-color:var(--celadon)}
+@media (max-width:900px){.proto .stage{aspect-ratio:3/4}.proto iframe.desk{width:100%;height:100%;transform:none}}
+.vid video{display:block;width:auto;max-width:100%;height:auto;max-height:84vh;margin-inline:auto;background:#000;border-radius:2px}
 .story .pics-wrap .pics,.story .pics-wrap .pics-more{grid-column:1/-1;grid-row:auto}
 .show-all{justify-self:start;align-self:start;margin-top:6px;font:500 .95rem var(--body);padding:13px 24px;border:1px solid var(--ink);border-radius:999px;background:var(--ink);color:var(--paper);cursor:pointer;transition:background .25s,border-color .25s}
 .show-all:hover{background:var(--celadon);border-color:var(--celadon)}
@@ -122,6 +137,16 @@ h1{grid-column:1/span 9;margin:12px 0 0;font-family:var(--display);font-weight:4
 .ext{justify-self:start;font:500 .9rem var(--body);color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--celadon)}
 .ext:hover{color:var(--celadon)}
 .story.solo .copy > .ext{grid-column:5/-1}
+/* Links that carry a picture show as two sheets laid on the desk, slightly askew, instead of a text link */
+.pages{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:6px}
+.page{display:grid;gap:10px;text-decoration:none;color:var(--ink)}
+.page .sheet{display:block;background:#fff;padding:6px;border:1px solid var(--line);box-shadow:0 1px 2px rgba(20,27,24,.08),0 8px 18px -10px rgba(20,27,24,.35);transform:rotate(-1.2deg);transition:transform .3s ease}
+.page:nth-child(2) .sheet{transform:rotate(1deg)}
+.page .sheet img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.page:hover .sheet,.page:focus-visible .sheet{transform:rotate(0) translateY(-3px)}
+.page .lbl{font:500 .86rem var(--body);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--celadon)}
+.page:hover .lbl{color:var(--celadon)}
+.story.solo .copy > .pages{grid-column:5/-1}
 .tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
 .tags li{font-size:.8rem;padding:4px 11px;border:1px solid var(--line);border-radius:999px}
 .count{font-size:.8rem;color:var(--muted)}
@@ -226,7 +251,7 @@ h1{grid-column:1/span 9;margin:12px 0 0;font-family:var(--display);font-weight:4
   <div class="c" id="lb-c"></div>
 </div>
 
-<script src="projects.js?v=20261207c"></script>
+<script src="projects.js?v=20261208e"></script>
 <script>
 (function(){
   var P = window.PROJECTS || [];
@@ -286,17 +311,20 @@ h1{grid-column:1/span 9;margin:12px 0 0;font-family:var(--display);font-weight:4
     }
     var flip = false;
     function story(o){
-      var list = o.imgs || [], vids = o.videos || [], media = list.length + vids.length;
+      var list = o.imgs || [], vids = o.videos || [], media = list.length + vids.length + (o.embeds || []).length;
       var wide = !vids.length && list.length === 1 && imgs[list[0]][1] > imgs[list[0]][2]*1.9;
-      var cls = 'story' + (media ? '' : ' solo') + (list.length >= 3 ? ' many' : '') + (wide ? ' wide' : (media && flip ? ' flip' : ''));
-      if(media && !wide) flip = !flip;
+      var em0 = (o.embeds || []).length && !list.length;
+      var cls = 'story' + (media ? '' : ' solo') + (list.length >= 3 || em0 ? ' many' : '') + (wide ? ' wide' : (media && flip && !em0 ? ' flip' : ''));
+      if(media && !wide && !em0) flip = !flip;
       var c = '';
       if(o.kicker) c += '<span class="kicker">'+esc(o.kicker)+'</span>';
       if(o.title) c += '<h2>'+esc(o.title)+'</h2>';
       if(o.meta) c += '<span class="small">'+esc(o.meta)+'</span>';
       if(o.text) c += '<p'+(o.big?' class="big"':'')+'>'+esc(o.text)+'</p>';
       c += tags(o.tags);
-      (o.links || (o.link ? [o.link] : [])).forEach(function(l){ c += '<a class="ext" href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.label)+' ↗</a>'; });
+      var ls = o.links || (o.link ? [o.link] : []), pg = ls.filter(function(l){return l.img});
+      ls.forEach(function(l){ if(!l.img) c += '<a class="ext" href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.label)+' ↗</a>'; });
+      if(pg.length) c += '<div class="pages">'+pg.map(function(l){ return '<a class="page" href="'+esc(l.url)+'" target="_blank" rel="noopener"><span class="sheet"><img loading="lazy" src="'+esc(l.img)+'" alt="'+esc(l.alt||l.label)+'" width="1200" height="750"></span><span class="lbl">'+esc(l.label)+' ↗</span></a>'; }).join('')+'</div>';
       if(list.length > 2) c += '<span class="count">'+list.length+' photos</span>';
       if(o.paper) c += '<details class="paper"><summary>Read the full paper</summary><h3>'+esc(o.paper.title)+'</h3><span class="small">'+esc(o.paper.byline)+'</span>'+o.paper.paras.map(function(x){return '<p>'+esc(x)+'</p>'}).join('')+'</details>';
       var LIMIT = 8, body;
@@ -311,6 +339,9 @@ h1{grid-column:1/span 9;margin:12px 0 0;font-family:var(--display);font-weight:4
       } else body = pics(list);
       // videos ([src, poster, width, height]) sit above the section's photos; nothing loads until play is pressed
       var vh = vids.map(function(v){return '<figure class="vid"><video controls playsinline preload="none" poster="'+v[1]+'" width="'+v[2]+'" height="'+v[3]+'"><source src="'+v[0]+'" type="video/mp4"></video></figure>'}).join('');
+      // live frames (Figma prototype, the built site) in one sheet; tabs swap which one is loaded, and each scrolls inside
+      var em = o.embeds || [];
+      if(em.length) vh = '<figure class="proto">'+(em.length > 1 ? '<div class="tabs" role="tablist">'+em.map(function(e,k){return '<button type="button" role="tab" aria-selected="'+(k?'false':'true')+'" data-src="'+esc(e.src)+'" data-url="'+esc(e.url)+'" data-open="'+esc(e.open)+'" data-title="'+esc(e.title)+'"'+(e.desk?' data-desk="1"':'')+'>'+esc(e.tab)+'</button>'}).join('')+'</div>' : '')+'<span class="sheet"><span class="stage"><iframe loading="lazy"'+(em[0].desk?' class="desk"':'')+' src="'+esc(em[0].src)+'" title="'+esc(em[0].title)+'" allowfullscreen></iframe></span></span><figcaption><span>Scroll inside the frame.</span><a href="'+esc(em[0].url)+'" target="_blank" rel="noopener">'+esc(em[0].open)+' ↗</a></figcaption></figure>' + vh;
       if(vh) body = body.indexOf('<div class="pics-wrap">') === 0 ? body.replace('<div class="pics-wrap">', '<div class="pics-wrap">'+vh) : '<div class="pics-wrap">'+vh+body+'</div>';
       return '<section class="'+cls+'"><div class="copy">'+c+'</div>'+body+'</section>';
     }
@@ -331,6 +362,7 @@ h1{grid-column:1/span 9;margin:12px 0 0;font-family:var(--display);font-weight:4
     h += '<nav class="pager" aria-label="More projects"><a class="prev" href="project.html#'+prev.id+'"><span class="small">← Previous</span><strong>'+esc(prev.title)+'</strong></a><a class="next" href="project.html#'+next.id+'"><span class="small">Next →</span><strong>'+esc(next.title)+'</strong></a></nav>';
     h += '<div class="foot small"><a href="portfolio.html#archive">← Back to the archive</a></div>';
     page.innerHTML = h;
+    if(typeof watchDesk === 'function') watchDesk();
     scrollTo(0,0);
   }
 
@@ -338,7 +370,12 @@ h1{grid-column:1/span 9;margin:12px 0 0;font-family:var(--display);font-weight:4
   var lb=document.getElementById('lb'), lbi=document.getElementById('lb-img'), lbc=document.getElementById('lb-c'), cur=0;
   function show(i){cur=(i+imgs.length)%imgs.length; lbi.src=imgs[cur][0]; lbi.alt='Image '+(cur+1); lbc.textContent=(cur+1)+' / '+imgs.length; lb.hidden=false; document.body.style.overflow='hidden'}
   function hide(){lb.hidden=true; document.body.style.overflow=''}
-  page.addEventListener('click',function(e){if(e.target.closest('.to-top')){window.scrollTo({top:0,behavior:'smooth'});return;} var b=e.target.closest('.show-all'); if(b){var m=b.previousElementSibling; m.hidden=!m.hidden; b.textContent=m.hidden?b.dataset.more:'Show fewer ↑'; if(m.hidden) b.closest('section').scrollIntoView({block:'start'}); return;} var t=e.target.closest('[data-i]'); if(t) show(+t.dataset.i)});
+  function fitDesk(){ page.querySelectorAll('.proto .stage').forEach(function(st){ if(st.clientWidth) st.style.setProperty('--k', Math.min(1, st.clientWidth/1440)); }); }
+  // re-measure whenever a frame changes size (first layout, window resize, fonts settling); render() calls this after drawing
+  var ro = 'ResizeObserver' in window ? new ResizeObserver(fitDesk) : null;
+  function watchDesk(){ if(ro){ ro.disconnect(); page.querySelectorAll('.proto .stage').forEach(function(st){ ro.observe(st); }); } fitDesk(); }
+  addEventListener('resize', fitDesk);
+  page.addEventListener('click',function(e){var tb=e.target.closest('.proto .tabs button'); if(tb){var f=tb.closest('.proto'), fr=f.querySelector('iframe'), a=f.querySelector('figcaption a'); f.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-selected', x===tb?'true':'false')}); if(fr.getAttribute('src')!==tb.dataset.src){fr.src=tb.dataset.src; fr.title=tb.dataset.title;} fr.classList.toggle('desk', !!tb.dataset.desk); fitDesk(); a.href=tb.dataset.url; a.textContent=tb.dataset.open+' ↗'; return;} if(e.target.closest('.to-top')){window.scrollTo({top:0,behavior:'smooth'});return;} var b=e.target.closest('.show-all'); if(b){var m=b.previousElementSibling; m.hidden=!m.hidden; b.textContent=m.hidden?b.dataset.more:'Show fewer ↑'; if(m.hidden) b.closest('section').scrollIntoView({block:'start'}); return;} var t=e.target.closest('[data-i]'); if(t) show(+t.dataset.i)});
   document.getElementById('lb-x').onclick=hide;
   document.getElementById('lb-p').onclick=function(){show(cur-1)};
   document.getElementById('lb-n').onclick=function(){show(cur+1)};
