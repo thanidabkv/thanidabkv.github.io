@@ -12,7 +12,7 @@
     var edge = a.querySelectorAll('.edge .mono');
     return { title: txt(a.querySelector('h3')), role: txt(a.querySelector('.text > .mono')), text: txt(a.querySelector('.text p')),
              href: a.querySelector('a.more').getAttribute('href'), place: txt(edge[0]), date: txt(edge[1]),
-             src: 'images/strip/' + String(i + 1).padStart(2, '0') + '.jpg' };
+             src: 'images/strip/' + String(i + 1).padStart(2, '0') + '.jpg?v=2' };
   });
   document.documentElement.classList.add('has-reel');
 
