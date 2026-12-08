@@ -574,7 +574,7 @@ window.PROJECTS = [
     "title": "2026–2027 Term Launch",
     "kicker": "ATSA · Fall 2026 Posts",
     "meta": "Remote · Sep–Oct 2026",
-    "text": "Posts opening ATSA's 2026–2027 term: a Welcome banner set against a skyline that blends Bangkok and U.S. landmarks, a Join Our Team call for new subcommittee members and interns, and a Townhall invitation for the virtual open space with regional representatives.",
+    "text": "Posts opening ATSA's 2026–2027 term: a Welcome banner set against a skyline that blends Bangkok and U.S. landmarks, the org chart introducing the Board of Directors and Executive Board, a Join Our Team call for new subcommittee members and interns, and a Townhall invitation for the virtual open space with regional representatives.",
     "tags": [
      "Graphic Design",
      "Social Media",
@@ -582,6 +582,7 @@ window.PROJECTS = [
     ],
     "imgs": [
      100,
+     107,
      101,
      102
     ]
@@ -623,7 +624,7 @@ window.PROJECTS = [
     "title": "Community Events & Updates",
     "kicker": "ATSA · LINE OA & Events",
     "meta": "Remote · Sep–Oct 2026",
-    "text": "Posts for Ekkamai After Dark, ATSA's New York Halloween costume party with Columbia, NYU and Pratt at Ekkamai Thaitown; the ATSA × ThaiFest by The Beach post for the free festival at Santa Monica Pier; and the 2026–2027 org chart introducing the Board of Directors and Executive Board.",
+    "text": "Posts for Ekkamai After Dark, ATSA's New York Halloween costume party with Columbia, NYU and Pratt at Ekkamai Thaitown, and the ATSA × ThaiFest by The Beach post for the free festival at Santa Monica Pier.",
     "tags": [
      "Graphic Design",
      "Event Promotion",
@@ -632,8 +633,7 @@ window.PROJECTS = [
     "imgs": [
      105,
      106,
-     103,
-     107
+     103
     ]
    },
    {

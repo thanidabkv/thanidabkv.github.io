@@ -17,6 +17,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Hanken+Grotesk:wght@400;500;600&family=Nanum+Pen+Script&display=swap">
 <style>
+/* no single words left hanging on the last line */
+body{text-wrap:pretty;text-wrap-style:pretty}
+h1,h2,h3,h4{text-wrap:balance;text-wrap-style:balance}
+
 /* Contact is a postcard: a hand-written note on the left, the stamp, postmark and "address" lines on the right.
    The address lines are the real ways to reach Thanida: email, LinkedIn and the resume. */
 :root{
@@ -51,7 +55,7 @@ main{flex:1;display:grid;place-items:center;padding:clamp(36px,6vw,80px) clamp(1
 .head{width:min(980px,100%);margin-bottom:clamp(24px,3.5vw,44px)}
 .head h1{margin:0;font:400 clamp(2.6rem,6vw,4.8rem)/.95 var(--display);letter-spacing:-.02em}
 .head h1 i{font-style:normal;background:var(--scrib) left 100%/100% .3em no-repeat;padding-bottom:.1em}
-.head p{margin:14px 0 0;max-width:52ch;font-size:1.05rem;line-height:1.6;color:var(--muted)}
+.head p{margin:clamp(22px,2.6vw,34px) 0 0;max-width:70ch;font-size:1.05rem;line-height:1.6;color:var(--muted);text-wrap:balance}
 
 /* the postcard */
 .card{position:relative;width:min(980px,100%);aspect-ratio:3/2;display:grid;grid-template-columns:1.05fr 1fr;background:#fbf9f3;border-radius:3px;transform:rotate(-1.2deg);
@@ -119,7 +123,7 @@ main{flex:1;display:grid;place-items:center;padding:clamp(36px,6vw,80px) clamp(1
       <p>Hi there,</p>
       <p>I'm Thanida. I write press releases, design brand identities and shoot on film.</p>
       <p>If your team needs someone for brand, PR or design work, I'd love to hear about it.</p>
-      <p class="sign">— Thanida</p>
+      <p class="sign">— Thanida Boonkangvan</p>
     </div>
     <div class="side">
       <div class="stamp" aria-hidden="true"><div><span class="tb"></span><small>TH · 2026</small></div></div>
@@ -133,7 +137,7 @@ main{flex:1;display:grid;place-items:center;padding:clamp(36px,6vw,80px) clamp(1
       </svg>
       <ul class="addr">
         <li><span class="k">Email</span><a href="mailto:thanidabkv@gmail.com">thanidabkv@gmail.com</a><button type="button" id="copy">copy</button></li>
-        <li><span class="k">LinkedIn</span><a href="https://www.linkedin.com/in/thanidabkv">in/thanidabkv ↗</a></li>
+        <li><span class="k">LinkedIn</span><a href="https://www.linkedin.com/in/thanidabkv">Thanida Boonkangvan ↗</a></li>
         <li><span class="k">Resume</span><a href="resume.pdf" download="Thanida-Boonkangvan-Resume.pdf">download the PDF ↓</a></li>
       </ul>
       <p class="from">Syracuse, NY · Bangkok, TH</p>
@@ -150,5 +154,6 @@ document.getElementById('copy').addEventListener('click', function(){
   try { navigator.clipboard.writeText('thanidabkv@gmail.com').then(done, function(){}); } catch (e) {}
 });
 </script>
+<script src="/widow.js?v=20261207d" defer></script>
 </body>
 </html>

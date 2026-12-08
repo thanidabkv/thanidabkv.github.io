@@ -133,11 +133,26 @@
     // rooms are pictures for the mouse; the schedule beside them is the list a keyboard or screen reader uses
     lv.rooms.innerHTML = P.map(function(p, k){
       var r = R[k];
-      return '<a class="rm side-' + r.side + (p.img ? '' : ' noimg') + '" href="' + p.href + '" data-k="' + k + '" tabindex="-1" aria-hidden="true" style="left:' + (r.x / G.W * 100) + '%;top:' + (r.y / G.H * 100) + '%;width:' + (r.w / G.W * 100) + '%;height:' + (r.h / G.H * 100) + '%;--d:' + (0.5 + k * .05) + 's">'
+      return '<a class="rm side-' + r.side + (p.img ? '' : ' noimg') + '" href="' + p.href + '" data-k="' + k + '" data-door="' + ((door(r) + (r.side === 'w' || r.side === 'e' ? 12 : 0) + 6) / r.h).toFixed(3) + '" tabindex="-1" aria-hidden="true" style="left:' + (r.x / G.W * 100) + '%;top:' + (r.y / G.H * 100) + '%;width:' + (r.w / G.W * 100) + '%;height:' + (r.h / G.H * 100) + '%;--d:' + (0.5 + k * .05) + 's">'
         + (p.img ? '<img src="' + p.img + '" alt="" loading="lazy" style="object-position:' + p.pos + '">' : '<span class="code">' + esc(p.code) + '</span>')
         + '<span class="lbl"><span class="no">' + no(f, k) + '</span><span class="nm">' + esc(p.title) + '</span>' + (p.year ? '<span class="yr">' + esc(p.year) + '</span>' : '') + '</span></a>';
     }).join('');
     if (lv.seen) animate(lv, true);
+    fit(lv);
+  }
+
+  // keep every room's label inside its walls: step the type (and padding) down until it fits
+  function fit(lv){
+    lv.rooms.querySelectorAll('.rm').forEach(function(a){
+      var l = a.querySelector('.lbl'); if (!l) return;
+      l.style.removeProperty('--fit'); l.style.padding = '';
+      var room = a.clientHeight * (1 - (+a.dataset.door || 0)) - 10;   // leave room for the walls and the door swing
+      if (room <= 0) return;
+      var s = 1;
+      while ((l.offsetHeight > room || l.scrollWidth > l.clientWidth + 1) && s > .56) {
+        s -= .06; l.style.setProperty('--fit', s.toFixed(2)); l.style.padding = Math.max(4, Math.round(12 * s)) + 'px';
+      }
+    });
   }
   // walls draw in, then doors swing, then the labels fade up
   function animate(lv, instant){
@@ -166,9 +181,10 @@
     L.forEach(function(lv){
       var w = lv.plan.clientWidth; if (!w) return;
       var n = byFloor[lv.f].length, v = w * .92 / (n > 8 ? 4 : Math.ceil(n / 2)) < 125;
-      if (v !== lv.vertical) { lv.vertical = v; draw(lv); }
+      if (v !== lv.vertical) { lv.vertical = v; draw(lv); } else fit(lv);
     });
   }
+  if (document.fonts) document.fonts.ready.then(function(){ L.forEach(fit); });
   addEventListener('resize', layout);
   if ('ResizeObserver' in window) new ResizeObserver(layout).observe(host); else setInterval(layout, 500);
   layout();

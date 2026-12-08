@@ -18,6 +18,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,700&family=Hanken+Grotesk:wght@400;500;600&family=Architects+Daughter&family=Nanum+Pen+Script&display=swap">
 <style>
+/* no single words left hanging on the last line */
+body{text-wrap:pretty;text-wrap-style:pretty}
+h1,h2,h3,h4{text-wrap:balance;text-wrap-style:balance}
+
 /* Layout: an editorial "brand house" catalogue. Oversized Garamond name, then work as alternating spreads
    with film-edge style metadata, then the archive, about, and contact. Celadon (Thai Sangkhalok glaze) is the one accent. */
 :root{
@@ -322,6 +326,7 @@ html.arriving .name span,html.arriving .name em,html.arriving .hero-fig{animatio
 .rebus .pic img{width:100%;height:100%;object-fit:cover;display:block}
 .rebus .pic:hover,.rebus a:focus-visible .pic{transform:rotate(0) scale(1.9);position:relative;z-index:2}
 .rebus a{color:inherit;text-decoration:none}
+.pull.rebus a,.arch-rebus a{white-space:nowrap}
 .rebus a:hover .k{color:var(--celadon)}
 .rebus sup{font:500 .32em/1 var(--body);letter-spacing:.04em;color:var(--celadon);vertical-align:.95em;margin-left:.15em;border:1px solid currentColor;border-radius:99px;padding:.25em .55em}
 .arch-rebus{font:400 clamp(1.6rem,3.4vw,2.9rem)/1.32 var(--display);letter-spacing:-.012em;margin:0 0 clamp(28px,4vw,48px);max-width:30ch;text-wrap:pretty}
@@ -498,9 +503,9 @@ html.has-plan #archive .filters,html.has-plan #index{display:none}
 .plan.drawn .rm .lbl{animation:lbl .5s var(--d) both}
 .plan.still .rm .lbl{opacity:1;transform:none;animation:none}
 @keyframes lbl{to{opacity:1;transform:none}}
-.rm .no{font-size:.75rem;color:var(--muted)}
-.rm .nm{font-size:clamp(.8rem,1vw,.98rem);line-height:1.2;overflow-wrap:break-word;hyphens:auto}
-.rm .yr{font-size:.75rem;color:var(--muted)}
+.rm .no{font-size:calc(.75rem * var(--fit,1));color:var(--muted)}
+.rm .nm{font-size:calc(clamp(.8rem,1vw,.98rem) * var(--fit,1));line-height:1.2;overflow-wrap:break-word;hyphens:auto}
+.rm .yr{font-size:calc(.75rem * var(--fit,1));color:var(--muted)}
 .rm.on img{opacity:1}
 .rm.on::after{opacity:1}
 .rm.noimg.on::after{opacity:.12}
@@ -723,7 +728,7 @@ html.work-dark .work-next{margin-top:0;padding-top:clamp(28px,3vw,40px)}
       <h2>The <i>Archive</i></h2>
       <span class="mono">31 projects · 5 floors</span>
     </div>
-    <p class="rebus arch-rebus">Here you'll find my work in <a href="#level-1" data-lv="1"><span class="k">Brand</span> <span class="pic" style="--r:-3deg"><img src="images/thumbs/mi-clair.jpg" alt="" loading="lazy"></span><sup>L1</sup></a>, <a href="#level-2" data-lv="2"><span class="k">Spaces</span> <span class="pic" style="--r:2deg"><img src="images/thumbs/creel-house.jpg" alt="" loading="lazy"></span><sup>L2</sup></a>, <a href="#level-3" data-lv="3"><span class="k">Film</span> <span class="pic" style="--r:-2deg"><img src="images/thumbs/film-camera.jpg" alt="" loading="lazy"></span><sup>L3</sup></a>, <a href="#level-4" data-lv="4"><span class="k">Mindfulness</span> <span class="pic tall" style="--r:3deg"><img src="images/thumbs/steps-of-mindfulness.jpg" alt="" loading="lazy"></span><sup>L4</sup></a> and <a href="#level-5" data-lv="5"><span class="k">Coursework</span> <span class="pic" style="--r:-1deg"><img src="images/thumbs/vivaldi-pr.jpg" alt="" loading="lazy"></span><sup>L5</sup></a>. Take the stairs.</p>
+    <p class="rebus arch-rebus">Here you'll find my work in <a href="#level-1" data-lv="1"><span class="k">Brand</span> <span class="pic" style="--r:-3deg"><img src="images/thumbs/mi-clair.jpg" alt="" loading="lazy"></span><sup>L1</sup></a>, <a href="#level-2" data-lv="2"><span class="k">Spaces</span> <span class="pic" style="--r:2deg"><img src="images/thumbs/creel-house.jpg" alt="" loading="lazy"></span><sup>L2</sup></a>, <a href="#level-3" data-lv="3"><span class="k">Film</span> <span class="pic" style="--r:-2deg"><img src="images/thumbs/film-camera.jpg" alt="" loading="lazy"></span><sup>L3</sup></a>, <a href="#level-4" data-lv="4"><span class="k">Mindfulness</span> <span class="pic tall" style="--r:3deg"><img src="images/thumbs/steps-of-mindfulness.jpg" alt="" loading="lazy"></span><sup>L4</sup></a> and <a href="#level-5" data-lv="5"><span class="k">Coursework</span> <span class="pic" style="--r:-1deg"><img src="images/thumbs/vis-207.jpg" alt="" loading="lazy"></span><sup>L5</sup></a>. Take the stairs.</p>
     <div class="plan-host" id="plan-host"></div>
     <div class="filters" role="group" aria-label="Filter the archive"><button class="chip" type="button" data-f="all" aria-pressed="true">All<span class="n">31</span></button><button class="chip" type="button" data-f="Brand Work" aria-pressed="false">Brand Work<span class="n">12</span></button><button class="chip" type="button" data-f="Spatial Design" aria-pressed="false">Spatial Design<span class="n">8</span></button><button class="chip" type="button" data-f="Photography" aria-pressed="false">Photography<span class="n">4</span></button><button class="chip" type="button" data-f="Mindfulness" aria-pressed="false">Mindfulness<span class="n">5</span></button><button class="chip" type="button" data-f="Coursework" aria-pressed="false">Coursework<span class="n">2</span></button></div>
       <ol class="sheet" id="index">
@@ -771,7 +776,7 @@ html.work-dark .work-next{margin-top:0;padding-top:clamp(28px,3vw,40px)}
     </div>
     <div class="about-grid">
       <figure class="portrait small"><img src="images/about/portrait.jpg?v=3" alt="Headshot of Thanida Boonkangvan in a black blazer" loading="lazy"><figcaption class="mono">Thanida Boonkangvan · <a class="hand to-badge" href="board.html">more about me on the board →</a></figcaption></figure>
-      <p class="pull">I shoot on my grandfather's Nikon FM2, so I'm used to getting it right in <i>one frame</i>.</p>
+      <p class="pull rebus">I shoot on my grandfather's <a href="project.html#film-camera"><span class="k">Nikon FM2</span> <span class="pic" style="--r:-3deg"><img src="images/thumbs/nikon-fm2-body.jpg" alt="" loading="lazy"></span><sup>L3</sup></a>, so I'm used to getting it right in <i>one frame</i>.</p>
       
       <dl class="facts">
         <div><dt>Libraries carrying my book</dt><dd>300+</dd></div>
@@ -831,7 +836,7 @@ html.work-dark .work-next{margin-top:0;padding-top:clamp(28px,3vw,40px)}
 </section>
 
 <script src="reel.js?v=20261207k"></script>
-<script src="plan.js?v=20261207f"></script>
+<script src="plan.js?v=20261207h"></script>
 <script>
 // hide the About scroll nudge once the page has moved
 (function(){function f(){document.documentElement.classList.toggle('scrolled',scrollY>80)}addEventListener('scroll',f,{passive:true});f();
@@ -899,5 +904,6 @@ document.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click
   addEventListener('load',function(){if(scrollY<5||location.hash) route(false)});
 })();
 </script>
+<script src="/widow.js?v=20261207d" defer></script>
 </body>
 </html>

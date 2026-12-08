@@ -19,6 +19,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;1,400;1,700&family=Hanken+Grotesk:wght@400;500&display=swap">
 <style>
+/* no single words left hanging on the last line */
+body{text-wrap:pretty;text-wrap-style:pretty}
+h1,h2,h3,h4{text-wrap:balance;text-wrap-style:balance}
+
 /* Layout: a single standalone title card, like the first frame of a fragrance film.
    Name centered-left, one line of description, one button. The button pours a celadon glaze up the screen into the portfolio. */
 :root{
@@ -211,5 +215,6 @@ document.querySelectorAll('a[data-go]').forEach(function(a){a.addEventListener('
 // Coming back with the browser's back button: reset
 addEventListener('pageshow',function(e){if(e.persisted)document.body.classList.remove('leaving')});
 </script>
+<script src="/widow.js?v=20261207d" defer></script>
 </body>
 </html>
