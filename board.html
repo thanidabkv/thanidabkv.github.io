@@ -272,7 +272,7 @@ body{background:#e8e2d8 radial-gradient(ellipse 80% 60% at 18% 0%,rgba(255,236,2
 .legend li:nth-child(6){--f:#d6cbb8}
 /* the count used to pad the tag text off the dark edge; with no count, pad it here */
 .intro .legend a{padding-left:17px}
-@media (max-width:980px){.spots.loves,.spots.me{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:980px){.spots.loves,.spots.me{grid-template-columns:repeat(2,minmax(0,1fr))}.love .card{flex-wrap:wrap;gap:2px 10px;margin-left:0!important}.love .card small{margin-left:auto}}
 @media (max-width:560px){.spots.loves,.spots.me{grid-template-columns:1fr;gap:34px}.love .print,.fun .print{width:90%}.spots.me .note{width:62%}.love .card{margin-left:0!important;max-width:88%;flex-wrap:wrap;gap:2px 10px}.love .card small{margin-left:auto}.spots.loves,.spots.me{padding-left:0;padding-right:0}}
 /* phones: the name on top, then the badge with short notes either side of it, the longer ones under it, then the name, card and tags */
 @media (max-width:560px){
@@ -290,6 +290,16 @@ body{background:#e8e2d8 radial-gradient(ellipse 80% 60% at 18% 0%,rgba(255,236,2
 .intro .legend{grid-area:tags;margin-top:22px}
 .intro .bio .b3{grid-area:b3;justify-self:center;margin:22px 0 4px!important;transform:rotate(-2deg)}
 }
+/* the story slip stays tucked away and pops up over the print on hover; touch screens keep it showing under the print */
+@media (hover:hover){
+.love{position:relative}
+.love .memo{position:absolute;left:4%;top:42%;margin:0;opacity:0;pointer-events:none;z-index:7;box-shadow:0 14px 22px -8px rgba(20,27,24,.4);
+  transform:translate(var(--dx,0px),calc(var(--dy,0px) + 10px)) rotate(var(--r,0deg));transition:opacity .2s,transform .25s,filter .25s}
+.love:hover,.love:focus-within{z-index:8}
+.love:hover .memo,.love:focus-within .memo{opacity:1;pointer-events:auto;transform:translate(var(--dx,0px),var(--dy,0px)) rotate(var(--r,0deg))}
+.spots.loves{row-gap:34px}
+}
+@media (hover:hover) and (prefers-reduced-motion:reduce){.love .memo{transition:opacity .15s}}
 </style>
 </head>
 <body>
@@ -361,7 +371,7 @@ window.LOVES = [
   function love(p, i){
     var pr = Math.round((rnd(i, 4) - .5) * 6), lr = Math.round((rnd(i, 8) - .5) * 6), mr = Math.round((rnd(i, 3) - .5) * 4);
     var lx = Math.round((rnd(i, 6) - .5) * 30), fc = TAGC[i % TAGC.length];
-    return '<div class="spot love" id="love-' + p.id + '">'
+    return '<div class="spot love" id="love-' + p.id + '" tabindex="0">'
       + '<div class="obj print' + (p.whole ? ' whole' : '') + '" data-id="p-' + p.id + '" style="--r:' + pr + 'deg;--mx:' + (40 + Math.round(rnd(i, 10) * 20)) + '%"><i class="tape"></i><img src="' + p.img + '" alt="' + esc(p.alt) + '" loading="lazy"></div>'
       + '<div class="obj card" data-id="l-' + p.id + '" style="--f:' + fc + ';--r:' + lr + 'deg;margin-left:' + lx + 'px"><small>' + esc(p.note) + '</small><b>' + esc(p.t) + '</b></div>'
       + '<div class="obj memo" data-id="m-' + p.id + '" style="--r:' + mr + 'deg"><p>' + p.p + '</p></div></div>';
