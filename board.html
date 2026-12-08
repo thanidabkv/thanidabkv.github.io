@@ -73,6 +73,8 @@ body{background:#e8e2d8 radial-gradient(ellipse 80% 60% at 18% 0%,rgba(255,236,2
 /* spots are smaller than the prints in them, so neighbours overlap like a real collage */
 .spots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:clamp(168px,12.8vw,200px);padding-bottom:90px}
 .spot{position:relative;min-width:0}
+/* Safari leaves the old drop-shadow painted behind a moved card unless each card has its own layer */
+.obj{will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden}
 
 .intro{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) auto;gap:20px clamp(24px,3vw,48px);align-items:end;padding:0 8px 8px}
 
@@ -537,7 +539,7 @@ window.LOVES = [
   // re-measure whenever the badge column changes size (photo loading, fonts, the card moving in)
   if (window.ResizeObserver && bf) { var roT; new ResizeObserver(function(){ clearTimeout(roT); roT = setTimeout(fitIntro, 60); }).observe(bf); }
   function begin(el, x, y){ var s = saved[keyOf(el)] || [0, 0], bw = board.getBoundingClientRect().width; return { el: el, x: x, y: y, dx: s[0] * bw, dy: s[1] * bw, bw: bw, on: false }; }
-  function lift(c){ c.on = true; c.el.classList.add(c.el.dataset.move ? 'moving' : 'grab'); c.el.style.zIndex = (c.el.dataset.move ? 40 : 0) + (++z); }
+  function lift(c){ c.on = true; c.el.classList.add(c.el.dataset.move ? 'moving' : 'grab'); c.el.style.zIndex = (c.el.dataset.move ? 40 : 0) + (++z); var sp = c.el.closest('.love'); if (sp && !c.el.classList.contains('card')) sp.querySelectorAll('.card').forEach(function(k){ k.style.zIndex = ++z; }); }
   function follow(c, x, y){ place(c.el, c.dx + x - c.x, c.dy + y - c.y); }
   function drop(c, x, y){
     c.el.classList.remove('grab', 'moving');
