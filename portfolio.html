@@ -247,8 +247,9 @@ html.arriving .name span,html.arriving .name em,html.arriving .hero-fig{animatio
 .proj .media.duo{aspect-ratio:4/3;overflow:hidden}
 .proj .media.duo img{aspect-ratio:auto;height:100%;object-fit:cover}
 
-.exp{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;border-top:0}
-.exp li{grid-template-columns:minmax(120px,2fr) 5fr;border-top:1px solid var(--line);border-bottom:0}
+/* one job per row, newest first */
+.exp{display:block;border-top:1px solid var(--line)}
+.exp > li{grid-template-columns:minmax(150px,3fr) 9fr;gap:24px;padding-block:26px;border-bottom:1px solid var(--line)}
 
 
 @media (max-width:900px){
@@ -314,8 +315,8 @@ html.arriving .name span,html.arriving .name em,html.arriving .hero-fig{animatio
 /* ---- About photos ---- */
 .portrait{grid-column:1/span 4;grid-row:1/span 2;margin:0;display:grid;gap:10px;align-self:start}
 .portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 30%;border-radius:2px}
-.about-grid .pull{grid-column:6/-1;align-self:end}
-.about-grid .facts{grid-column:6/-1;align-self:start}
+.about-grid .pull{grid-column:1/span 7;align-self:start}
+.about-grid .facts{grid-column:9/-1;align-self:start}
 .purpose{grid-column:6/-1;margin:0;display:grid;gap:8px;max-width:58ch}
 .purpose p{margin:0;font-family:var(--display);font-size:var(--step-1);line-height:1.4}
 /* Rebus lines: tiny pictures set between the words */
@@ -497,7 +498,8 @@ html.has-plan #archive .filters,html.has-plan #index{display:none}
 .rm{position:absolute;display:block;overflow:hidden;text-decoration:none;color:var(--ink);padding:5px}
 .rm img{position:absolute;inset:5px;width:calc(100% - 10px);height:calc(100% - 10px);object-fit:cover;opacity:0;transition:opacity .45s}
 .rm::after{content:"";position:absolute;inset:5px;background:rgba(14,20,18,.45);opacity:0;transition:opacity .45s}
-.rm .code{position:absolute;inset:5px;display:grid;place-items:center;font:400 clamp(1.6rem,3vw,2.6rem) var(--hand);color:var(--celadon);opacity:.6}
+.rm .code{position:absolute;inset:5px;display:grid;place-items:center;font:400 clamp(1.6rem,3vw,2.6rem) var(--hand);color:var(--celadon);opacity:0;transition:opacity .3s}
+.rm.on .code{opacity:.6}
 .rm.side-s .lbl{position:absolute;left:5px;right:5px;bottom:5px}
 .rm .lbl{position:relative;z-index:1;display:grid;gap:2px;padding:clamp(8px,1.3vw,16px);font-family:var(--arch);opacity:0;transform:translateY(6px);transition:color .3s}
 .plan.drawn .rm .lbl{animation:lbl .5s var(--d) both}
@@ -609,7 +611,7 @@ html.work-dark .work-next{margin-top:0;padding-top:clamp(28px,3vw,40px)}
 <section id="work" class="panel" data-panel="work">
   <noscript><div class="wrap"><div class="sec-head"><h2><i>Selected Work</i></h2><span class="mono">8 projects · 2022 — Present</span></div></div></noscript>
   <div class="reel" id="reel">
-    <div class="reel-head"><h2><i>Selected Work</i></h2><div class="work-next"><a href="#archive"><span class="hand">the other 23 live here</span><b>Archive</b></a><a href="board.html"><span class="hand">the person behind it</span><b>About</b></a><a href="contact.html"><span class="hand">let's work together</span><b>Contact</b></a></div></div>
+    <div class="reel-head"><h2><i>Selected Work</i></h2><div class="work-next"><a href="#archive"><b>Archive</b></a><a href="board.html"><b>About</b></a><a href="contact.html"><b>Contact</b></a></div></div>
     <div class="reel-vp" tabindex="0" aria-label="Film strip of selected projects. Use the arrow keys to move along it."><div class="reel-strip"></div></div>
     <div class="reel-foot">
       <div class="reel-cap" aria-live="polite"></div>
@@ -775,7 +777,6 @@ html.work-dark .work-next{margin-top:0;padding-top:clamp(28px,3vw,40px)}
       <span class="mono">B.S. Public Relations · Minor in Architecture · <a class="hand" href="resume.pdf" target="_blank" rel="noopener">download the PDF ↓</a></span>
     </div>
     <div class="about-grid">
-      <figure class="portrait small"><img src="images/about/portrait.jpg?v=3" alt="Headshot of Thanida Boonkangvan in a black blazer" loading="lazy"><figcaption class="mono">Thanida Boonkangvan · <a class="hand to-badge" href="board.html">more about me on the board →</a></figcaption></figure>
       <p class="pull rebus">I shoot on my grandfather's <a href="project.html#film-camera"><span class="k">Nikon FM2</span> <span class="pic" style="--r:-3deg"><img src="images/thumbs/nikon-fm2-body.jpg" alt="" loading="lazy"></span><sup>L3</sup></a>, so I'm used to getting it right in <i>one frame</i>.</p>
       
       <dl class="facts">

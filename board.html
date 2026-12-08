@@ -463,7 +463,7 @@ window.LOVES = [
   function sizeVars(){ var c = board.querySelector('.spot'); if (!c) return; board.style.setProperty('--cw', c.getBoundingClientRect().width * 1.08 + 'px'); }
 
   // the intro layout Thanida arranged lives in the CSS (min-width:981px); DEF holds any default nudges
-  var DEF = {};
+  var DEF = { 'i:name': [0.0237, 0.0217], 'i:bio-1': [0.4479, -0.1307], 'i:bio-pr': [-0.0095, 0.0867], 'i:bio-arch': [-0.0163, 0.0889] };   // desktop: where Thanida placed the name and notes
   var KEY = 'tb-board-v8', saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
   saved = Object.assign({}, DEF, saved);
