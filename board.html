@@ -466,7 +466,7 @@ window.LOVES = [
   function sizeVars(){ var c = board.querySelector('.spot'); if (!c) return; board.style.setProperty('--cw', c.getBoundingClientRect().width * 1.08 + 'px'); }
 
   // the intro layout Thanida arranged lives in the CSS (min-width:981px); DEF holds any default nudges
-  var DEF = { 'i:name': [0.0237, 0.0217], 'i:bio-1': [0.4479, -0.1557], 'i:bio-pr': [-0.0095, 0.0617], 'i:bio-arch': [-0.0163, 0.0639] };   // desktop: where Thanida placed the name and notes
+  var DEF = { 'i:name': [0.0237, 0.0217], 'i:bio-pr': [-0.2857, 0.1814], 'i:bio-arch': [-0.1890, 0.1517] };   // desktop: where Thanida placed the name and notes
   var KEY = 'tb-board-v8', saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
   saved = Object.assign({}, DEF, saved);
@@ -505,8 +505,13 @@ window.LOVES = [
     var loves = document.getElementById('loves'), me = document.getElementById('me'), bw = document.getElementById('badge');
     if (loves) loves.style.marginBottom = '';
     var notes = [].slice.call(intro.querySelectorAll('.bio [data-move]'));
-    notes.forEach(function(n){ n.style.translate = ''; });
+    notes.forEach(function(n){ n.style.top = ''; n.style.left = ''; });
     if (innerWidth <= 980) return;
+    // notes that share a row never sit on top of each other: push the later one right
+    for (var ni = 1; ni < notes.length; ni++) {
+      var pa = notes[ni - 1].getBoundingClientRect(), pb = notes[ni].getBoundingClientRect();
+      if (pb.left < pa.right + 24 && pb.right > pa.left && pb.top < pa.bottom && pb.bottom > pa.top) { notes[ni].style.position = 'relative'; notes[ni].style.left = Math.ceil(pa.right + 28 - pb.left) + 'px'; }
+    }
     // keep the handwritten notes off the letters of "Boonkangvan" at any width
     var em = intro.querySelector('h1 em');
     if (em && em.firstChild) {
@@ -516,7 +521,7 @@ window.LOVES = [
       var base = tr.top + (tr.height - (fm.fontBoundingBoxAscent + fm.fontBoundingBoxDescent)) / 2 + fm.fontBoundingBoxAscent;
       var xTop = base - xm.actualBoundingBoxAscent - 6, lift = 0;
       notes.forEach(function(n){ var r = n.getBoundingClientRect(); if (r.right > tr.left && r.left < tr.right && r.bottom > xTop && r.top < base) lift = Math.max(lift, r.bottom - xTop); });
-      if (lift) notes.forEach(function(n){ n.style.translate = '0 ' + (-Math.ceil(lift)) + 'px'; });
+      if (lift) notes.forEach(function(n){ var r = n.getBoundingClientRect(); if (r.top < base) { n.style.position = 'relative'; n.style.top = (-Math.ceil(lift)) + 'px'; } });
     }
     var ib = intro.getBoundingClientRect().bottom, low = 0;
     intro.querySelectorAll('h1,[data-move]').forEach(function(el){ if (el.closest('.badge-wrap')) return; var r = el.getBoundingClientRect(); if (r.height) low = Math.max(low, r.bottom); });
