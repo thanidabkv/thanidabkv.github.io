@@ -274,8 +274,8 @@ body{background:#e8e2d8 radial-gradient(ellipse 80% 60% at 18% 0%,rgba(255,236,2
 .intro .legend a{padding-left:17px}
 @media (max-width:980px){.spots.loves,.spots.me{grid-template-columns:repeat(2,minmax(0,1fr))}.love .card{flex-wrap:wrap;gap:2px 10px;margin-left:0!important}.love .card small{margin-left:auto}}
 @media (max-width:560px){.spots.loves,.spots.me{grid-template-columns:1fr;gap:34px}.love .print,.fun .print{width:90%}.spots.me .note{width:62%}.love .card{margin-left:0!important;max-width:88%;flex-wrap:wrap;gap:2px 10px}.love .card small{margin-left:auto}.spots.loves,.spots.me{padding-left:0;padding-right:0}}
-/* phones: the name on top, then the badge with short notes either side of it, the longer ones under it, then the name, card and tags */
-@media (max-width:560px){
+/* phones and tablets: the name on top, then the badge with the notes around it, then the card */
+@media (max-width:980px){
 .intro{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-areas:"name name name" "l1 badge r1" "u1 u1 u1" "u2 u2 u2" "card card card" "tags tags tags" "b3 b3 b3";column-gap:4px;row-gap:0;align-items:center;padding-left:0;padding-right:0}
 .intro .notes,.intro .bio,.intro .bio .trio,.intro .side{display:contents}
 .badge-wrap{grid-area:badge;width:auto;margin:0;zoom:.64;justify-self:center}
@@ -289,6 +289,16 @@ body{background:#e8e2d8 radial-gradient(ellipse 80% 60% at 18% 0%,rgba(255,236,2
 .intro .notes .txt{grid-area:card;justify-self:center;margin:22px 0 0}
 .intro .legend{grid-area:tags;margin-top:22px}
 .intro .bio .b3{grid-area:b3;justify-self:center;margin:22px 0 4px!important;transform:rotate(-2deg)}
+}
+/* tablets have room for all four notes beside the badge */
+@media (min-width:561px) and (max-width:980px){
+.intro{grid-template-areas:"name name name" "l1 badge r1" "u1 badge u2" "card card card" "b3 b3 b3";column-gap:clamp(14px,3vw,36px)}
+.badge-wrap{zoom:.9}
+.intro .bio{font-size:clamp(1.35rem,2.6vw,1.7rem)}
+.intro .bio .trio p:nth-child(1){align-self:end;margin-bottom:26px!important}
+.intro .bio .trio p:nth-child(3){align-self:end;margin-bottom:26px!important}
+.intro .bio .b1{justify-self:end;text-align:right;align-self:start;margin:26px 0 0!important}
+.intro .bio .trio p:nth-child(2){justify-self:start;align-self:start;margin:26px 0 0!important}
 }
 /* the story slip stays tucked away and pops up over the print on hover; touch screens keep it showing under the print */
 @media (hover:hover){
