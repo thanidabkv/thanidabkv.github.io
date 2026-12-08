@@ -81,6 +81,11 @@ main{flex:1;display:grid;place-items:center;padding:clamp(36px,6vw,80px) clamp(1
 .addr .k{font:500 .66rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);min-width:5.6em}
 .addr a{font:400 clamp(1.35rem,2.3vw,1.9rem)/1.1 var(--hand);color:var(--ink);text-decoration:none;background:var(--scrib) left 100%/100% .22em no-repeat;background-size:0 .22em;transition:background-size .3s}
 .addr a:hover,.addr a:focus-visible{background-size:100% .22em}
+.addr a.pdf{display:inline-flex;align-items:center;gap:10px;margin:4px 0 6px;padding:8px 20px 9px;background:var(--celadon);color:#EDEFEA;font-size:clamp(1.2rem,1.9vw,1.5rem);border-radius:22px 16px 24px 14px/16px 24px 14px 22px;box-shadow:0 2px 0 rgba(20,27,24,.25);transform:rotate(-1deg);transition:transform .25s,background .25s}
+.addr a.pdf span{display:inline-block;transition:transform .25s}
+.addr a.pdf:hover,.addr a.pdf:focus-visible{background:var(--ink);transform:rotate(0) translateY(-1px)}
+.addr a.pdf:hover span{transform:translateY(3px)}
+@media (prefers-reduced-motion:reduce){.addr a.pdf,.addr a.pdf span{transition:none}}
 .addr button{margin-left:auto;font:500 .78rem/1 var(--body);color:var(--celadon);background:none;border:0;padding:4px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .from{margin:clamp(14px,2vw,22px) 0 0;font:500 .66rem/1.5 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 
@@ -140,7 +145,7 @@ main{flex:1;display:grid;place-items:center;padding:clamp(36px,6vw,80px) clamp(1
       <ul class="addr">
         <li><span class="k">Email</span><a href="mailto:thanidabkv@gmail.com">thanidabkv@gmail.com</a><button type="button" id="copy">copy</button></li>
         <li><span class="k">LinkedIn</span><a href="https://www.linkedin.com/in/thanidabkv">Thanida Boonkangvan ↗</a></li>
-        <li><span class="k">Resume</span><a href="resume.pdf" download="Thanida-Boonkangvan-Resume.pdf">download the PDF ↓</a></li>
+        <li><span class="k">Resume</span><a class="pdf" href="resume.pdf" download="Thanida-Boonkangvan-Resume.pdf">download my resume <span aria-hidden="true">↓</span></a></li>
       </ul>
       <p class="from">Syracuse, NY · Bangkok, TH</p>
     </div>
