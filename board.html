@@ -122,10 +122,10 @@ body{background:#e8e2d8 radial-gradient(ellipse 80% 60% at 18% 0%,rgba(255,236,2
   background:linear-gradient(180deg,#f4f6f7,#8d9599);border-radius:0 2px 2px 0;filter:drop-shadow(2px 4px 2px rgba(20,27,24,.35))}
 .sewpin::before{content:"";position:absolute;left:-6px;top:-5px;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 10%,var(--mc) 40%,color-mix(in srgb,var(--mc) 55%,#000) 100%)}
 .safety{position:absolute;top:-8px;left:calc(var(--mx,50%) - 30px);width:64px;height:19px;transform:rotate(-6deg);z-index:3;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 70 20'%3E%3Cdefs%3E%3ClinearGradient id='m' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fbfcfc'/%3E%3Cstop offset='.45' stop-color='%23b9c0c3'/%3E%3Cstop offset='1' stop-color='%235f676b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M8 6 H60 a5 5 0 1 1 0 9 H14' fill='none' stroke='url%28%23m%29' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M14 15 H62' fill='none' stroke='url%28%23m%29' stroke-width='1.4'/%3E%3Cpath d='M62 15 l5 -.4' stroke='%237c8488' stroke-width='1'/%3E%3Crect x='1' y='3' width='16' height='15' rx='3' fill='url%28%23m%29' stroke='%236c7478' stroke-width='.6'/%3E%3Cpath d='M4 7 h10' stroke='%23fff' stroke-width='.8' opacity='.8'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(1px 3px 2px rgba(20,27,24,.3))}
-.note{width:var(--w);min-height:var(--w);background:#fff3a6;padding:16px;display:grid;gap:14px;align-content:space-between;text-decoration:none;color:var(--ink)}
+.note{width:var(--w);aspect-ratio:1;min-height:0;box-sizing:border-box;background:#fff3a6;padding:16px;display:grid;gap:14px;align-content:space-between;text-decoration:none;color:var(--ink)}
 .note.pink{background:#ffd3dc}
-.note b{font:400 1.45rem/1 var(--hand)}
-.note span{font:400 1.05rem/1.1 var(--hand);color:#5c635f;overflow-wrap:anywhere}
+.note b{font:400 1.4rem/1.05 var(--hand)}
+.note span{font:400 .98rem/1.1 var(--hand);color:#5c635f;overflow-wrap:anywhere}
 
 .hint{max-width:1440px;margin:0 auto;padding:14px clamp(16px,3vw,40px) 48px;font:400 1.4rem/1.2 var(--hand);color:var(--muted)}
 
@@ -213,7 +213,7 @@ body{background:#e8e2d8 radial-gradient(ellipse 80% 60% at 18% 0%,rgba(255,236,2
 .intro .notes{grid-column:1;grid-row:2;justify-self:end;display:flex;flex-direction:column;align-items:flex-start;gap:26px;margin-top:6px}
 .intro .bio{display:flex;flex-direction:column;align-items:flex-start;gap:12px;font:400 clamp(1.5rem,2vw,1.95rem)/1.1 var(--hand);color:#2c3a34}
 .intro .bio p{margin:0;max-width:none;white-space:nowrap;font:inherit;color:inherit}
-.intro .bio p:nth-child(1){transform:rotate(-3deg)}.intro .bio p:nth-child(2){transform:rotate(1.5deg);margin-left:clamp(14px,2.5vw,40px)}.intro .bio p:nth-child(3){transform:rotate(-1.5deg);margin-left:clamp(4px,1vw,14px)}
+.intro .bio .b1{transform:rotate(-3deg)}.intro .bio .trio{display:flex;flex-direction:column;align-items:flex-start;gap:inherit;margin-left:clamp(14px,2.5vw,40px)}.intro .bio .trio p:nth-child(1){transform:rotate(2deg)}.intro .bio .trio p:nth-child(2){transform:rotate(-1.5deg);margin-left:18px}.intro .bio .trio p:nth-child(3){transform:rotate(1deg);margin-left:6px}.intro .bio .b3{transform:rotate(-1.5deg);margin-left:clamp(4px,1vw,14px)}
 .intro .notes .txt{max-width:none;padding:22px 26px 16px;margin-left:clamp(0px,4vw,60px)}
 .intro .side{grid-column:2;grid-row:2;align-self:center}
 .badge-wrap{grid-column:3;grid-row:1/3}
@@ -228,18 +228,18 @@ body{background:#e8e2d8 radial-gradient(ellipse 80% 60% at 18% 0%,rgba(255,236,2
 }
 @media (prefers-reduced-motion: reduce){.obj{transition:none}}
 @media (max-width:980px){.intro .legend{display:flex;flex-wrap:wrap;gap:12px 10px}.intro .legend li:nth-child(even){transform:rotate(1deg)}.intro .side{margin-top:4px}}
-@media (max-width:560px){.intro h1{font-size:clamp(2.4rem,13vw,3.4rem)}.intro .bio{font-size:1.3rem;gap:8px}.intro .bio p{white-space:normal}.intro .legend a{font-size:1.1rem}.intro h1 em{padding-left:12px}.intro .notes .txt{margin-left:0;padding:20px 18px 14px}.intro .notes .links{gap:14px;flex-wrap:nowrap}}
+@media (max-width:560px){.intro h1{font-size:clamp(2.4rem,13vw,3.4rem)}.intro .bio{font-size:1.3rem;gap:8px}.intro .bio p{white-space:normal}.intro .legend a{font-size:1.1rem}.intro h1 em{padding-left:12px}.intro .notes .txt{margin-left:0;padding:20px 18px 14px}.intro .notes .links{gap:14px;flex-wrap:nowrap}.note{padding:12px;gap:8px}.note b{font-size:1.25rem}.note span{overflow-wrap:normal}}
 @media (min-width:981px){[data-move]{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}[data-move] a{-webkit-user-drag:none}[data-move].moving{cursor:grabbing;z-index:50;position:relative}.intro .scrawl[data-move].moving{position:absolute}}
 /* ---- Intro as Thanida arranged it: name, side note, tags + card, two notes ---- */
 @media (min-width:981px){
 .intro{grid-template-columns:auto auto minmax(0,1fr) 240px;grid-template-rows:auto auto auto;row-gap:0}
 .intro .notes,.intro .bio,.intro .side{display:contents}
 .intro > div:first-child{grid-column:1/4;grid-row:1}
-.intro .bio p:nth-child(2){grid-column:1/4;grid-row:1;justify-self:end;align-self:start;margin:clamp(30px,4.5vw,80px) 0 0 0;position:relative;z-index:2;white-space:normal;max-width:12ch}
-.intro .bio p:nth-child(1){grid-column:1/4;grid-row:2;justify-self:start;margin:clamp(6px,1vw,16px) 0 18px}
+.intro .bio .trio{grid-column:1/4;grid-row:1;justify-self:end;align-self:start;margin:clamp(24px,3.5vw,64px) 0 0 0;gap:6px;position:relative;z-index:2}
+.intro .bio .b1{grid-column:1/4;grid-row:2;justify-self:start;margin:clamp(6px,1vw,16px) 0 18px}
 .intro .legend{grid-column:1;grid-row:3;align-self:start}
 .intro .notes .txt{grid-column:2;grid-row:3;align-self:start;justify-self:start;margin:6px 0 0 clamp(24px,3vw,56px)}
-.intro .bio p:nth-child(3){grid-column:2/4;grid-row:3;align-self:end;justify-self:start;margin:0 0 6px clamp(40px,5vw,90px)}
+.intro .bio .b3{grid-column:2/4;grid-row:3;align-self:end;justify-self:start;margin:0 0 6px clamp(40px,5vw,90px)}
 .badge-wrap{grid-column:4;grid-row:1/4}
 }
 </style>
@@ -597,8 +597,8 @@ window.BOARD = [
   P.forEach(function(p, i){ if (!groups[p.c]) { groups[p.c] = []; order.push(p.c); } groups[p.c].push(i); });
 
   var h = '<header class="intro"><div><h1 data-move="name"><span>Thanida</span><em>Boonkangvan</em></h1></div>'
-    + '<div class="notes"><div class="bio"><p data-move="bio-1">brand strategist + designer</p><p data-move="bio-2">PR at Syracuse, architecture minor</p><p data-move="bio-3">' + P.length + ' projects, pinned up by category</p></div><div class="txt" data-move="card">'
-    + '<div class="links"><a href="portfolio.html#contact">Contact</a><a href="resume.pdf">Resume</a><a href="portfolio.html#archive">The archive</a></div></div></div>'
+    + '<div class="notes"><div class="bio"><p class="b1" data-move="bio-1">brand strategist + designer</p><div class="trio"><p data-move="bio-pr">PR major</p><p data-move="bio-nh">Newhouse, Syracuse</p><p data-move="bio-arch">architecture minor</p></div><p class="b3" data-move="bio-3">' + P.length + ' projects, pinned up by category</p></div><div class="txt" data-move="card">'
+    + '<div class="links"><a href="portfolio.html#contact">contact</a><a href="resume.pdf">resume</a><a href="portfolio.html#archive">the archive</a></div></div></div>'
     + '<div class="side"><ul class="legend">' + order.map(function(c){ return '<li data-move="tag-' + slug(c) + '"><a href="#' + slug(c) + '"><b>' + groups[c].length + '</b>' + esc(c) + '</a></li>'; }).join('') + '</ul></div></header>';
 
   function spot(p, i, n, fc){
@@ -625,8 +625,8 @@ window.BOARD = [
       + groups[c].map(function(i, n){ return spot(P[i], i, n, TAGC[g % TAGC.length]); }).join('') + '</div></section>', Math.ceil(groups[c].length / 3));
   });
   put('<section class="group" id="notes" aria-label="Notes"><h2 class="tag" style="transform:rotate(1deg)">Notes</h2><div class="spots">'
-    + '<div class="spot"><a class="obj note pink" data-id="free" data-go="portfolio.html#contact" href="portfolio.html#contact" style="--w:calc(var(--cw) * .52);--r:4deg;top:30px" draggable="false"><i class="tape"></i><b>this spot\'s free. your project?</b><span>let\'s work together →</span></a></div>'
-    + '<div class="spot"><a class="obj note" data-id="note" data-go="mailto:thanidabkv@gmail.com" href="mailto:thanidabkv@gmail.com" style="--w:calc(var(--cw) * .56);--r:-3deg;top:30px" draggable="false"><i class="magnet" style="--mc:#3D6A58"></i><b>working on something? leave me a note</b><span>thanidabkv@gmail.com</span></a></div>'
+    + '<div class="spot"><a class="obj note pink" data-id="free" data-go="portfolio.html#contact" href="portfolio.html#contact" style="--w:calc(var(--cw) * .9);--r:4deg;top:30px" draggable="false"><i class="tape"></i><b>this spot\'s free. your project?</b><span>let\'s work together →</span></a></div>'
+    + '<div class="spot"><a class="obj note" data-id="note" data-go="mailto:thanidabkv@gmail.com" href="mailto:thanidabkv@gmail.com" style="--w:calc(var(--cw) * .9);--r:-3deg;top:30px" draggable="false"><i class="magnet" style="--mc:#3D6A58"></i><b>working on something? leave me a note</b><span>thanidabkv@<wbr>gmail.com</span></a></div>'
     + '</div></section>', 1);
   h += '<div class="groups">' + cols.map(function(c){ return '<div class="col">' + c.join('') + '</div>'; }).join('') + '</div>';
   board.innerHTML = h;
