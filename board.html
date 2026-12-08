@@ -222,15 +222,6 @@ body{background:#e8e2d8 radial-gradient(ellipse 80% 60% at 18% 0%,rgba(255,236,2
 .page-head{padding:clamp(32px,5vw,64px) 8px clamp(20px,3vw,36px)}
 .page-head h2{font:400 clamp(2rem,4vw,3rem)/1 var(--display);margin:0;color:var(--ink)}
 .page-head h2 i{font-style:normal;padding-bottom:.1em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M3 12C42 5 84 15 122 9S180 6 197 10' fill='none' stroke='%233D6A58' stroke-width='3.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M14 16C66 11 132 16 188 12' fill='none' stroke='%233D6A58' stroke-width='1.8' stroke-linecap='round' opacity='.55' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") left 100%/100% .3em no-repeat}
-.stats{position:relative;margin:26px 4px 0;padding:22px 16px 10px;background:#fbfbf7;border-radius:2px;box-shadow:0 1px 0 rgba(0,0,0,.08),0 10px 22px -12px rgba(20,27,24,.45);transform:rotate(1.2deg);color:var(--ink);text-align:left;user-select:text;-webkit-user-select:text}
-.stats .tape{position:absolute;top:-10px;left:50%;width:70px;height:20px;margin-left:-35px;background:rgba(233,226,196,.85);transform:rotate(-3deg)}
-.stats > b{display:block;font:400 1.45rem/1 var(--hand);color:var(--celadon);margin-bottom:4px}
-.stats dl{margin:0}
-.stats dl div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-block:9px;border-bottom:1px solid rgba(20,27,24,.12)}
-.stats dl div:last-child{border-bottom:0}
-.stats dt{font:400 .8rem/1.3 var(--body);color:var(--muted)}
-.stats dd{margin:0;font:400 1.35rem/1 var(--display);font-variant-numeric:tabular-nums;white-space:nowrap}
-@media (max-width:980px){.intro > .stats{grid-area:stats;justify-self:center;width:min(380px,92%);margin:30px 0 8px}}
 .board-quote{margin:clamp(40px,5vw,72px) 0 clamp(8px,1vw,16px);padding:0 clamp(8px,2vw,24px);max-width:23ch;font:400 clamp(2.1rem,5.2vw,4.2rem)/1.05 var(--display);letter-spacing:-.015em;color:var(--ink);text-wrap:balance}
 .board-quote i{font-style:normal;padding-bottom:.1em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M3 12C42 5 84 15 122 9S180 6 197 10' fill='none' stroke='%233D6A58' stroke-width='3.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M14 16C66 11 132 16 188 12' fill='none' stroke='%233D6A58' stroke-width='1.8' stroke-linecap='round' opacity='.55' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") left 100%/100% .3em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .rebus .k{font-weight:600}
@@ -312,7 +303,7 @@ body{background:#e8e2d8 radial-gradient(ellipse 80% 60% at 18% 0%,rgba(255,236,2
 @media (max-width:560px){.spots.loves,.spots.me{grid-template-columns:1fr;gap:34px}.love .print,.fun .print{width:90%}.spots.me .note{width:62%}.love .card{margin-left:0!important;max-width:88%;flex-wrap:wrap;gap:2px 10px}.love .card small{margin-left:auto}.spots.loves,.spots.me{padding-left:0;padding-right:0}}
 /* phones and tablets: the name on top, then the badge with the notes around it, then the card */
 @media (max-width:980px){
-.intro{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-areas:"name name name" "card card card" "l1 badge r1" "stats stats stats" "u1 u1 u1" "u2 u2 u2" "b3 b3 b3";column-gap:8px;row-gap:0;align-items:center;padding-left:14px;padding-right:14px}
+.intro{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-areas:"name name name" "card card card" "l1 badge r1" "u1 u1 u1" "u2 u2 u2" "b3 b3 b3";column-gap:8px;row-gap:0;align-items:center;padding-left:14px;padding-right:14px}
 .intro .notes,.intro .bio,.intro .bio .trio,.intro .side{display:contents}
 .badge-wrap{grid-area:badge;width:auto;margin:0;zoom:.6;justify-self:center}
 .intro .bio .trio p[data-move="bio-pr"],.intro .bio .trio p[data-move="bio-arch"]{font-size:.9em}.intro .bio .trio p[data-move="bio-pr"]{white-space:nowrap}
@@ -329,7 +320,7 @@ body{background:#e8e2d8 radial-gradient(ellipse 80% 60% at 18% 0%,rgba(255,236,2
 }
 /* tablets have room for all four notes beside the badge */
 @media (min-width:561px) and (max-width:980px){
-.intro{grid-template-areas:"name name name" "l1 badge r1" "u1 badge u2" "stats stats stats" "card card card" "b3 b3 b3";column-gap:clamp(14px,3vw,36px)}
+.intro{grid-template-areas:"name name name" "l1 badge r1" "u1 badge u2" "card card card" "b3 b3 b3";column-gap:clamp(14px,3vw,36px)}
 .badge-wrap{zoom:.9}
 .intro .notes .txt{margin:22px 0 0}
 .intro .bio{font-size:clamp(1.35rem,2.6vw,1.7rem)}
@@ -408,12 +399,6 @@ body{background:#e8e2d8 radial-gradient(ellipse 80% 60% at 18% 0%,rgba(255,236,2
           </div>
         </div>
         <figcaption><span class="hint">drag the badge</span></figcaption>
-        <div class="stats" id="stats"><i class="tape" aria-hidden="true"></i><b>by the numbers</b><dl>
-          <div><dt>Libraries carrying my book</dt><dd>300+</dd></div>
-          <div><dt>Fragrance Club first-week views vs. baseline</dt><dd>65×</dd></div>
-          <div><dt>Mi Clair sales, first 4 months</dt><dd>20,000&nbsp;฿</dd></div>
-          <div><dt>Views for a 50-year-old family restaurant</dt><dd>+50%</dd></div>
-        </dl></div>
       </figure>
   <div class="board" id="board" aria-label="Magnet board of every project">
     <noscript><p style="padding:24px">The things I love: photography, language and culture, entrepreneurship, drawing, ikebana and self-discovery. My work is in the <a href="portfolio.html#archive">archive</a>.</p></noscript>
@@ -469,10 +454,6 @@ window.LOVES = [
     + '</div></section></div>';
   board.innerHTML = h;
   var bf = document.getElementById('badge'); if (bf) board.querySelector('.intro').appendChild(bf);
-  // the numbers card hangs under the badge on desktop; on phones and tablets it gets its own row
-  var st = document.getElementById('stats'), mq = matchMedia('(max-width:980px)');
-  function placeStats(){ if (!st || !bf) return; if (mq.matches) { if (st.parentNode === bf) bf.parentNode.insertBefore(st, bf.nextSibling); } else if (st.parentNode !== bf) bf.appendChild(st); }
-  placeStats();
 
   function edges(){}
   // screws on the corners and along the edges of the sheet
@@ -520,11 +501,23 @@ window.LOVES = [
   }
   // on desktop, What I love starts just under the lowest intro piece, wherever those pieces have been dragged
   function fitIntro(){
-    placeStats();
     var intro = board.querySelector('.intro'); intro.style.marginBottom = '';
     var loves = document.getElementById('loves'), me = document.getElementById('me'), bw = document.getElementById('badge');
     if (loves) loves.style.marginBottom = '';
+    var notes = [].slice.call(intro.querySelectorAll('.bio [data-move]'));
+    notes.forEach(function(n){ n.style.translate = ''; });
     if (innerWidth <= 980) return;
+    // keep the handwritten notes off the letters of "Boonkangvan" at any width
+    var em = intro.querySelector('h1 em');
+    if (em && em.firstChild) {
+      var rg = document.createRange(); rg.selectNodeContents(em); var tr = rg.getBoundingClientRect();
+      var cs = getComputedStyle(em), cx = document.createElement('canvas').getContext('2d'); cx.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+      var fm = cx.measureText('Boonkangvan'), xm = cx.measureText('oanv');
+      var base = tr.top + (tr.height - (fm.fontBoundingBoxAscent + fm.fontBoundingBoxDescent)) / 2 + fm.fontBoundingBoxAscent;
+      var xTop = base - xm.actualBoundingBoxAscent - 6, lift = 0;
+      notes.forEach(function(n){ var r = n.getBoundingClientRect(); if (r.right > tr.left && r.left < tr.right && r.bottom > xTop && r.top < base) lift = Math.max(lift, r.bottom - xTop); });
+      if (lift) notes.forEach(function(n){ n.style.translate = '0 ' + (-Math.ceil(lift)) + 'px'; });
+    }
     var ib = intro.getBoundingClientRect().bottom, low = 0;
     intro.querySelectorAll('h1,[data-move]').forEach(function(el){ if (el.closest('.badge-wrap')) return; var r = el.getBoundingClientRect(); if (r.height) low = Math.max(low, r.bottom); });
     if (low) intro.style.marginBottom = Math.round(low + 10 - ib) + 'px';

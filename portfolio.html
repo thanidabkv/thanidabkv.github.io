@@ -350,6 +350,10 @@ html.arriving .name span,html.arriving .name em,html.arriving .hero-fig{animatio
 .pull.rebus a,.arch-rebus a{white-space:nowrap}
 .rebus a:hover .k{color:var(--celadon)}
 .rebus sup{font:500 .32em/1 var(--body);letter-spacing:.04em;color:var(--celadon);vertical-align:.95em;margin-left:.15em;border:1px solid currentColor;border-radius:99px;padding:.25em .55em}
+.arch-intro{margin:0 0 clamp(28px,4vw,48px)}
+.arch-intro .arch-rebus{margin:0}
+.arch-facts{margin-top:clamp(24px,4vw,40px)}
+@media (min-width:901px){.arch-intro{display:flex;align-items:center;justify-content:space-between;gap:clamp(40px,6vw,120px)}.arch-facts{flex:0 1 380px;margin-top:0}}
 .arch-rebus{font:400 clamp(1.6rem,3.4vw,2.9rem)/1.32 var(--display);letter-spacing:-.012em;margin:0 0 clamp(28px,4vw,48px);max-width:30ch;text-wrap:pretty}
 .purpose p.rebus{line-height:1.5}
 @media (prefers-reduced-motion:reduce){.rebus .pic{transition:none}}
@@ -768,7 +772,15 @@ html.work-dark .work-next{margin-top:0;padding-top:clamp(28px,3vw,40px)}
     <div class="sec-head">
       <h2><i>The Archive</i></h2>
     </div>
-    <p class="rebus arch-rebus">Here you'll find my work in <a href="#level-1" data-lv="1"><span class="k">Brand</span> <span class="pic" style="--r:-3deg"><img src="images/thumbs/mi-clair.jpg" alt="" loading="lazy"></span><sup>L1</sup></a>, <a href="#level-2" data-lv="2"><span class="k">Spaces</span> <span class="pic" style="--r:2deg"><img src="images/thumbs/creel-house.jpg" alt="" loading="lazy"></span><sup>L2</sup></a>, <a href="#level-3" data-lv="3"><span class="k">Film</span> <span class="pic" style="--r:-2deg"><img src="images/thumbs/film-camera.jpg" alt="" loading="lazy"></span><sup>L3</sup></a>, <a href="#level-4" data-lv="4"><span class="k">Mindfulness</span> <span class="pic tall" style="--r:3deg"><img src="images/thumbs/steps-of-mindfulness.jpg" alt="" loading="lazy"></span><sup>L4</sup></a> and <a href="#level-5" data-lv="5"><span class="k">Coursework</span> <span class="pic" style="--r:-1deg"><img src="images/thumbs/vis-207.jpg" alt="" loading="lazy"></span><sup>L5</sup></a>. Take the stairs.</p>
+    <div class="arch-intro">
+      <p class="rebus arch-rebus">Here you'll find my work in <a href="#level-1" data-lv="1"><span class="k">Brand</span> <span class="pic" style="--r:-3deg"><img src="images/thumbs/mi-clair.jpg" alt="" loading="lazy"></span><sup>L1</sup></a>, <a href="#level-2" data-lv="2"><span class="k">Spaces</span> <span class="pic" style="--r:2deg"><img src="images/thumbs/creel-house.jpg" alt="" loading="lazy"></span><sup>L2</sup></a>, <a href="#level-3" data-lv="3"><span class="k">Film</span> <span class="pic" style="--r:-2deg"><img src="images/thumbs/film-camera.jpg" alt="" loading="lazy"></span><sup>L3</sup></a>, <a href="#level-4" data-lv="4"><span class="k">Mindfulness</span> <span class="pic tall" style="--r:3deg"><img src="images/thumbs/steps-of-mindfulness.jpg" alt="" loading="lazy"></span><sup>L4</sup></a> and <a href="#level-5" data-lv="5"><span class="k">Coursework</span> <span class="pic" style="--r:-1deg"><img src="images/thumbs/vis-207.jpg" alt="" loading="lazy"></span><sup>L5</sup></a>. Take the stairs.</p>
+      <dl class="facts arch-facts">
+        <div><dt>Libraries carrying my book</dt><dd>300+</dd></div>
+        <div><dt>Fragrance Club first-week views vs. baseline</dt><dd>65×</dd></div>
+        <div><dt>Mi Clair sales, first 4 months</dt><dd>20,000&nbsp;฿</dd></div>
+        <div><dt>Views for a 50-year-old family restaurant</dt><dd>+50%</dd></div>
+      </dl>
+    </div>
     <div class="plan-host" id="plan-host"></div>
     <div class="filters" role="group" aria-label="Filter the archive"><button class="chip" type="button" data-f="all" aria-pressed="true">All<span class="n">31</span></button><button class="chip" type="button" data-f="Brand Work" aria-pressed="false">Brand Work<span class="n">12</span></button><button class="chip" type="button" data-f="Spatial Design" aria-pressed="false">Spatial Design<span class="n">8</span></button><button class="chip" type="button" data-f="Photography" aria-pressed="false">Photography<span class="n">4</span></button><button class="chip" type="button" data-f="Mindfulness" aria-pressed="false">Mindfulness<span class="n">5</span></button><button class="chip" type="button" data-f="Coursework" aria-pressed="false">Coursework<span class="n">2</span></button></div>
       <ol class="sheet" id="index">
