@@ -512,6 +512,9 @@ window.LOVES = [
       var pa = notes[ni - 1].getBoundingClientRect(), pb = notes[ni].getBoundingClientRect();
       if (pb.left < pa.right + 24 && pb.right > pa.left && pb.top < pa.bottom && pb.bottom > pa.top) { notes[ni].style.position = 'relative'; notes[ni].style.left = Math.ceil(pa.right + 28 - pb.left) + 'px'; }
     }
+    // and never slide under the badge on the right
+    var card = bw && bw.querySelector('.card');
+    if (card) { var cr = card.getBoundingClientRect(); notes.forEach(function(n){ var r = n.getBoundingClientRect(); if (r.right > cr.left - 18 && r.left < cr.right && r.bottom > cr.top - 40) { n.style.position = 'relative'; n.style.left = ((parseFloat(n.style.left) || 0) - Math.ceil(r.right - cr.left + 24)) + 'px'; } }); }
     // keep the handwritten notes off the letters of "Boonkangvan" at any width
     var em = intro.querySelector('h1 em');
     if (em && em.firstChild) {
