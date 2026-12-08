@@ -468,7 +468,7 @@ window.LOVES = [
   function sizeVars(){ var c = board.querySelector('.spot'); if (!c) return; board.style.setProperty('--cw', c.getBoundingClientRect().width * 1.08 + 'px'); }
 
   // the intro layout Thanida arranged lives in the CSS (min-width:981px); DEF holds any default nudges
-  var DEF = { 'i:name': [0.0152, -0.0102], 'i:bio-1': [0.4766, -0.1471], 'i:bio-pr': [0.0583, 0.1886], 'i:bio-arch': [-0.0180, 0.1865] };   // desktop: where Thanida placed the name and notes
+  var DEF = { 'i:name': [0.0152, -0.0102] };   // the three notes are laid out by fitIntro unless you drag them   // desktop: where Thanida placed the name and notes
   var KEY = 'tb-board-v8', saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
   saved = Object.assign({}, DEF, saved);
@@ -509,6 +509,23 @@ window.LOVES = [
     var notes = [].slice.call(intro.querySelectorAll('.bio [data-move]'));
     notes.forEach(function(n){ n.style.top = ''; n.style.left = ''; });
     if (innerWidth <= 980) return;
+    // default layout: the notes stack in one column to the right of "Thanida", clear of the badge
+    var own = {}; try { own = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
+    var auto = notes.filter(function(n){ return !own['i:' + n.dataset.move]; });
+    var th = intro.querySelector('h1 span'), cardEl = bw && bw.querySelector('.card');
+    if (auto.length && th && th.firstChild) {
+      auto.forEach(function(n){ n.style.translate = ''; n.style.position = 'relative'; });
+      var tg = document.createRange(); tg.selectNodeContents(th); var tt = tg.getBoundingClientRect();
+      var bwid = board.getBoundingClientRect().width, x0 = tt.right + bwid * 0.035, y = tt.top + (tt.bottom - tt.top) * 0.3;
+      var widest = 0, tall = 0; auto.forEach(function(n){ var r = n.getBoundingClientRect(); widest = Math.max(widest, r.width); tall += r.height + 8; });
+      if (cardEl) { var cr0 = cardEl.getBoundingClientRect(), cl = cr0.left - 28; if (x0 + widest > cl && y + tall > cr0.top - 10) x0 = Math.max(tt.right + 8, cl - widest); }
+      notes.forEach(function(n){
+        if (auto.indexOf(n) < 0) return;
+        var r = n.getBoundingClientRect();
+        n.style.translate = Math.round(x0 - r.left) + 'px ' + Math.round(y - r.top) + 'px';
+        y += r.height + (n.dataset.move === 'bio-1' ? 10 : 4);
+      });
+    }
     // notes that share a row never sit on top of each other: push the later one right
     for (var ni = 1; ni < notes.length; ni++) {
       var pa = notes[ni - 1].getBoundingClientRect(), pb = notes[ni].getBoundingClientRect();
@@ -538,7 +555,7 @@ window.LOVES = [
   apply = applyAll; addEventListener('resize', applyAll); applyAll(); addEventListener('load', fitIntro); if (document.fonts) document.fonts.ready.then(fitIntro);
   // re-measure whenever the badge column changes size (photo loading, fonts, the card moving in)
   if (window.ResizeObserver && bf) { var roT; new ResizeObserver(function(){ clearTimeout(roT); roT = setTimeout(fitIntro, 60); }).observe(bf); }
-  function begin(el, x, y){ var s = saved[keyOf(el)] || [0, 0], bw = board.getBoundingClientRect().width; return { el: el, x: x, y: y, dx: s[0] * bw, dy: s[1] * bw, bw: bw, on: false }; }
+  function begin(el, x, y){ var bw = board.getBoundingClientRect().width, s = saved[keyOf(el)]; if (!s) { var t = (el.style.translate || '').split(' '); s = [(parseFloat(t[0]) || 0) / bw, (parseFloat(t[1]) || 0) / bw]; if (el.style.top) s[1] += parseFloat(el.style.top) / bw; if (el.style.left) s[0] += parseFloat(el.style.left) / bw; el.style.top = ''; el.style.left = ''; } return { el: el, x: x, y: y, dx: s[0] * bw, dy: s[1] * bw, bw: bw, on: false }; }
   function lift(c){ c.on = true; c.el.classList.add(c.el.dataset.move ? 'moving' : 'grab'); c.el.style.zIndex = (c.el.dataset.move ? 40 : 0) + (++z); var sp = c.el.closest('.love'); if (sp && !c.el.classList.contains('card')) sp.querySelectorAll('.card').forEach(function(k){ k.style.zIndex = ++z; }); }
   function follow(c, x, y){ place(c.el, c.dx + x - c.x, c.dy + y - c.y); }
   function drop(c, x, y){
