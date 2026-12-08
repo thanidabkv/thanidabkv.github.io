@@ -12,8 +12,9 @@ don't have to be explained again in every chat.
 - Each section uses a real object as its metaphor. Keep these and build on them:
   - Work is a 35mm film strip (reel.js).
   - Archive is a building, one floor per category, with floor plans (plan.js).
-  - Board is a magnet board.
-  - About is a lanyard name badge (badge.js).
+  - About is a magnet board (board.html): the things Thanida loves, taped up.
+  - The lanyard name badge (badge.js) hangs on that board.
+  - Resume is the old About panel in portfolio.html (#resume): facts, experience, education, skills.
 - Colours: paper #EDEFEA, ink #141B18, celadon #3D6A58, glaze #A9C6B6, and film yellow for hand notes on the dark Work page. Don't use beige, purple gradients or glowing "AI" dark mode.
 - Fonts:
   - EB Garamond for display.
@@ -33,4 +34,4 @@ don't have to be explained again in every chat.
 - Don't commit `drafts/`.
 - Use `mv`, not `rm`.
 - No loading screens or long intro animations. Transitions stay under about 0.6s and respect prefers-reduced-motion.
-- `board.html` is generated from a template and data file, so change both.
+- `board.html` holds its own data (window.LOVES), so edit it directly.

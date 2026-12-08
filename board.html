@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>The Board · Thanida Boonkangvan</title>
+<title>About · Thanida Boonkangvan</title>
 <meta name="description" content="Every project by Thanida Boonkangvan pinned to one magnet board: brand work, PR, spatial design, film photography, mindfulness work and coursework.">
 <meta property="og:title" content="The Board · Thanida Boonkangvan">
 <meta property="og:description" content="Every project, pinned up with magnets.">
@@ -230,7 +230,7 @@ body{background:#e8e2d8 radial-gradient(ellipse 80% 60% at 18% 0%,rgba(255,236,2
 }
 @media (prefers-reduced-motion: reduce){.obj{transition:none}}
 @media (max-width:980px){.intro .legend{display:flex;flex-wrap:wrap;gap:12px 10px}.intro .legend li:nth-child(even){transform:rotate(1deg)}.intro .side{margin-top:4px}}
-@media (max-width:560px){.intro h1{font-size:clamp(2.4rem,13vw,3.4rem)}.intro .bio{font-size:1.3rem;gap:8px}.intro .bio p{white-space:normal}.intro .legend a{font-size:1.1rem}.intro h1 em{padding-left:12px}.intro .notes .txt{margin-left:0;padding:20px 18px 14px}.intro .notes .links{gap:14px;flex-wrap:nowrap}.groups .spot .card{left:50%!important;width:calc(100% + 6px)!important;flex-wrap:wrap;gap:2px 6px}.groups .spot .card b{flex-basis:100%}.note{padding:12px;gap:8px}.note b{font-size:1.25rem}.note span{overflow-wrap:normal}}
+@media (max-width:560px){.intro h1{font-size:clamp(2.4rem,13vw,3.4rem)}.intro .bio{font-size:1.3rem;gap:8px}.intro .bio p{white-space:normal}.intro .legend a{font-size:1.1rem}.intro h1 em{padding-left:12px}.intro .notes .txt{margin-left:0;padding:20px 18px 14px}.intro .notes .links{gap:14px;flex-wrap:nowrap}.groups .spot:not(.love) .card{left:50%!important;width:calc(100% + 6px)!important;flex-wrap:wrap;gap:2px 6px}.groups .spot .card b{flex-basis:100%}.note{padding:12px;gap:8px}.note b{font-size:1.25rem}.note span{overflow-wrap:normal}}
 @media (min-width:981px){[data-move]{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}[data-move] a{-webkit-user-drag:none}[data-move].moving{cursor:grabbing;z-index:999!important;position:relative}.intro .scrawl[data-move].moving{position:absolute}}
 /* ---- Intro as Thanida arranged it: name, side note, tags + card, two notes ---- */
 @media (min-width:981px){
@@ -245,11 +245,37 @@ body{background:#e8e2d8 radial-gradient(ellipse 80% 60% at 18% 0%,rgba(255,236,2
 .badge-wrap{grid-column:4;grid-row:1/4}
 }
 @media (min-width:981px) and (max-width:1200px){.intro .bio .trio{font-size:.8em;margin-top:clamp(48px,6vw,72px)}}
+/* About board: the loves, typed slips, story cards. These sit in the flow, not absolutely */
+.groups.solo{display:block}
+.spots.loves{grid-auto-rows:auto;gap:46px clamp(20px,2.6vw,44px);padding:22px 6px 40px}
+.spots.me{grid-auto-rows:auto;gap:36px clamp(20px,2.6vw,44px);padding:26px 6px 40px;align-items:start}
+.love,.spots.me .spot{display:flex;flex-direction:column;align-items:center}
+.love .obj,.spots.me .obj{position:relative;left:auto;top:auto;transform:translate(var(--dx,0px),var(--dy,0px)) rotate(var(--r,0deg))}
+.love .print{width:86%;box-sizing:border-box}.love .print img{width:100%;aspect-ratio:4/3}
+.love .print.whole img{object-fit:contain;background:#fbfbf8}
+.love .card{width:auto;min-width:56%;max-width:92%;box-sizing:border-box;margin-top:-14px;z-index:3;padding-right:12px;gap:14px}.love .card b{white-space:nowrap}
+.love .card small{font-size:.56rem;text-align:right}
+.love .card b{font-size:1.25rem}
+.memo{width:92%;box-sizing:border-box;margin-top:12px;padding:14px 16px 12px;background:#fdfcf7;z-index:2;
+  background-image:repeating-linear-gradient(180deg,transparent 0 21px,rgba(61,106,88,.12) 21px 22px)}
+.memo p{margin:0;font:400 .88rem/22px var(--body);color:#2a312e}
+.index.story{width:94%;aspect-ratio:auto;box-sizing:border-box;padding:16px 18px 18px;gap:8px}
+.index.story small{font:500 .62rem/28px var(--body);letter-spacing:.1em;text-transform:uppercase;color:#8a5a55;margin-top:-16px}
+.index.story b{font-size:2rem}
+.index.story span{font:400 1.25rem/22px var(--hand)}
+.index.story span b{font:inherit;color:#2a4e86;text-decoration:underline;text-decoration-color:rgba(61,106,88,.5);text-underline-offset:3px}
+.spots.me .note{width:78%}
+.note.butter{background:#fff3a6}
+.fun .print{width:84%;box-sizing:border-box}.fun .print img{width:100%;aspect-ratio:4/3}
+.fun .note{margin-top:-30px;margin-left:30%;width:62%;aspect-ratio:auto;z-index:3}
+.legend li:nth-child(6){--f:#d6cbb8}
+@media (max-width:980px){.spots.loves,.spots.me{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.spots.loves,.spots.me{grid-template-columns:1fr;gap:34px}.love .print,.fun .print{width:90%}.spots.me .note{width:62%}.love .card{margin-left:0!important;max-width:88%;flex-wrap:wrap;gap:2px 10px}.love .card small{margin-left:auto}.spots.loves,.spots.me{padding-left:0;padding-right:0}}
 </style>
 </head>
 <body>
 <header class="bar">
-  <a href="portfolio.html#work">← Back to portfolio</a>
+  <a href="portfolio.html#work">← Work</a>
   <div class="r"><button type="button" id="tidy">Tidy the board</button><a href="portfolio.html#contact">Contact</a></div>
 </header>
 <main class="stage">
@@ -282,295 +308,22 @@ body{background:#e8e2d8 radial-gradient(ellipse 80% 60% at 18% 0%,rgba(255,236,2
         <figcaption><span class="hint">drag the badge</span></figcaption>
       </figure>
   <div class="board" id="board" aria-label="Magnet board of every project">
-    <noscript><p style="padding:24px">Every project is listed in the <a href="portfolio.html#archive">archive</a>.</p></noscript>
+    <noscript><p style="padding:24px">The things I love: photography, language and culture, entrepreneurship, drawing, ikebana and self-discovery. My work is in the <a href="portfolio.html#archive">archive</a>.</p></noscript>
   </div>
 </main>
-<p class="hint">Drag the prints and labels around, it remembers. Click one to open it.</p>
+<p class="hint">Drag anything around, it remembers where you left it.</p>
 
 <script>
-window.BOARD = [
-{
-"id": "student-council",
-"c": "Brand Work",
-"t": "President, Student Council '24",
-"y": "2022–2024",
-"img": "images/thumbs/student-council.jpg",
-"pos": "50% 50%",
-"code": ""
-},
-{
-"id": "asb-extracurriculars",
-"c": "Brand Work",
-"t": "Leadership & Extracurriculars, ASB",
-"y": "2022–2024",
-"img": "images/thumbs/asb-extracurriculars.jpg",
-"pos": "50.8% 49.3%",
-"code": ""
-},
-{
-"id": "atsa",
-"c": "Brand Work",
-"t": "Association of Thai Students in America",
-"y": "2025–2026",
-"img": "images/thumbs/atsa.jpg",
-"pos": "48.8% 49.0%",
-"code": ""
-},
-{
-"id": "khanom-jeen-meung-khon",
-"c": "Brand Work",
-"t": "Khanom Jeen Meung Khon",
-"y": "2021–Now",
-"img": "images/thumbs/khanom-jeen-meung-khon.jpg",
-"pos": "50% 50%",
-"code": ""
-},
-{
-"id": "fragrance-club",
-"c": "Brand Work",
-"t": "The Fragrance Club",
-"y": "2025–2026",
-"img": "images/thumbs/fragrance-club.jpg",
-"pos": "50.0% 46.0%",
-"code": ""
-},
-{
-"id": "mi-clair",
-"c": "Brand Work",
-"t": "Mi Clair Nails",
-"y": "2024",
-"img": "images/thumbs/mi-clair.jpg",
-"pos": "99.4% 22.3%",
-"code": ""
-},
-{
-"id": "asb-cultural-events",
-"c": "Brand Work",
-"t": "Cultural Event Direction, ASB",
-"y": "2022–2024",
-"img": "images/thumbs/asb-cultural-events.jpg",
-"pos": "9.9% 15.7%",
-"code": ""
-},
-{
-"id": "vivaldi-pr",
-"c": "Brand Work",
-"t": "Vivaldi Public Relations",
-"y": "2025",
-"img": "images/thumbs/vivaldi-pr.jpg",
-"pos": "50.8% 49.2%",
-"code": ""
-},
-{
-"id": "first-global-robotics",
-"c": "Brand Work",
-"t": "FIRST Global Robotics, Geneva",
-"y": "2022",
-"img": "images/thumbs/first-global-robotics.jpg",
-"pos": "0.0% 31.4%",
-"code": ""
-},
-{
-"id": "mine-soap",
-"c": "Brand Work",
-"t": "MINE Soap",
-"y": "2024–2025",
-"img": "images/thumbs/mine-soap.jpg",
-"pos": "25.4% 41.6%",
-"code": ""
-},
-{
-"id": "engerra",
-"c": "Brand Work",
-"t": "Engerra Handmade Bags",
-"y": "2020–2021",
-"img": "images/thumbs/engerra.jpg",
-"pos": "32.0% 41.4%",
-"code": ""
-},
-{
-"id": "syracuse-extracurricular",
-"c": "Brand Work",
-"t": "Lunar New Year 2026, Syracuse University",
-"y": "2026",
-"img": "images/thumbs/syracuse-extracurricular.jpg",
-"pos": "0.0% 31.9%",
-"code": ""
-},
-{
-"id": "creel-house",
-"c": "Spatial Design",
-"t": "Creel House",
-"y": "2023",
-"img": "images/thumbs/creel-house.jpg",
-"pos": "0.0% 48.8%",
-"code": ""
-},
-{
-"id": "buddha-stand",
-"c": "Spatial Design",
-"t": "Buddha Stand",
-"y": "2022",
-"img": "images/thumbs/buddha-stand.jpg",
-"pos": "27.4% 40.5%",
-"code": ""
-},
-{
-"id": "urban-flow",
-"c": "Spatial Design",
-"t": "Urban Flow",
-"y": "2025",
-"img": "images/thumbs/urban-flow.jpg",
-"pos": "92.4% 8.3%",
-"code": ""
-},
-{
-"id": "flw",
-"c": "Spatial Design",
-"t": "FLW: Herbert Jacobs House",
-"y": "2024",
-"img": "images/thumbs/flw.jpg",
-"pos": "25.3% 50.3%",
-"code": ""
-},
-{
-"id": "syracuse-architecture",
-"c": "Spatial Design",
-"t": "Syracuse School of Architecture",
-"y": "2024–2025",
-"img": "images/thumbs/syracuse-architecture.jpg",
-"pos": "50.6% 53.2%",
-"code": ""
-},
-{
-"id": "notre-dame-buttress",
-"c": "Spatial Design",
-"t": "Notre Dame Flying Buttress Study",
-"y": "2022",
-"img": "images/thumbs/notre-dame-buttress.jpg",
-"pos": "0.0% 26.3%",
-"code": ""
-},
-{
-"id": "kings-college-parking",
-"c": "Spatial Design",
-"t": "King's College Bangkok Parking Expansion",
-"y": "2022",
-"img": "images/thumbs/kings-college-parking.jpg",
-"pos": "88.4% 30.0%",
-"code": ""
-},
-{
-"id": "veranda-resort",
-"c": "Spatial Design",
-"t": "Veranda Resort Phuket",
-"y": "2022",
-"img": "images/thumbs/veranda-resort.jpg",
-"pos": "0.0% 54.1%",
-"code": ""
-},
-{
-"id": "digital-camera",
-"c": "Photography",
-"t": "Digital Camera",
-"y": "",
-"img": "images/thumbs/digital-camera.jpg",
-"pos": "53.1% 0.0%",
-"code": ""
-},
-{
-"id": "film-camera",
-"c": "Photography",
-"t": "Film Camera",
-"y": "2022–Now",
-"img": "images/thumbs/film-camera.jpg",
-"pos": "0.0% 34.7%",
-"code": ""
-},
-{
-"id": "analog-research",
-"c": "Photography",
-"t": "The Resurgence of Analog",
-"y": "",
-"img": "images/thumbs/analog-research.jpg",
-"pos": "100.0% 34.5%",
-"code": ""
-},
-{
-"id": "linda-mccartney",
-"c": "Photography",
-"t": "Linda McCartney Case Study",
-"y": "",
-"img": "images/thumbs/linda-mccartney.jpg",
-"pos": "53.2% 19.7%",
-"code": ""
-},
-{
-"id": "mindfulness-camp",
-"c": "Mindfulness",
-"t": "Teacher Assistant, Children's Mindfulness Camp",
-"y": "2023",
-"img": "images/thumbs/mindfulness-camp.jpg",
-"pos": "69.2% 35.4%",
-"code": ""
-},
-{
-"id": "ministry-of-education-visit",
-"c": "Mindfulness",
-"t": "Ministry of Education Mindfulness Program Visit",
-"y": "2023",
-"img": "images/thumbs/ministry-of-education-visit.jpg",
-"pos": "78.2% 82.9%",
-"code": ""
-},
-{
-"id": "mindfulness-leadership-showcase",
-"c": "Mindfulness",
-"t": "Mindfulness Leadership Showcase",
-"y": "2023",
-"img": "images/thumbs/mindfulness-leadership-showcase.jpg",
-"pos": "33.5% 44.7%",
-"code": ""
-},
-{
-"id": "raja-prachanukroh-workshop",
-"c": "Mindfulness",
-"t": "Raja Prachanukroh Mindfulness Workshop",
-"y": "2023",
-"img": "images/thumbs/raja-prachanukroh-workshop.jpg",
-"pos": "43.4% 75.5%",
-"code": ""
-},
-{
-"id": "steps-of-mindfulness",
-"c": "Mindfulness",
-"t": "The Steps of Mindfulness",
-"y": "2023–2024",
-"img": "images/thumbs/steps-of-mindfulness.jpg",
-"pos": "100.0% 48.3%",
-"code": ""
-},
-{
-"id": "prl-214",
-"c": "Coursework",
-"t": "PRL 214: Writing for PR: Media and Message",
-"y": "Fall 2026",
-"img": "",
-"pos": "",
-"code": "PRL 214"
-},
-{
-"id": "vis-207",
-"c": "Coursework",
-"t": "VIS 207: Introduction to Graphic Design",
-"y": "Fall 2026",
-"img": "",
-"pos": "",
-"code": "VIS 207"
-}
+window.LOVES = [
+{"id":"photography","t":"Photography","note":"my grandfather's Nikon FM2","img":"images/about/photography.jpg","alt":"A collage of Thanida's film photographs from her travels","p":"I got into film photography because of my grandfather's Nikon FM2. Analog taught me to appreciate everyday moments, not just special occasions. From Bangkok to Syracuse, every city has stories waiting to be discovered."},
+{"id":"language","t":"Language & culture","note":"Thai, English, Korean, Chinese","img":"images/about/language.jpg","whole":1,"alt":"Collage of a traditional East Asian interior","p":"I'm learning Korean and Chinese because I'm fascinated by how language shapes culture, and I bring those cross-cultural insights, along with Thai heritage, into my creative work."},
+{"id":"entrepreneurship","t":"Entrepreneurship","note":"Mi Clair + Engerra","img":"images/about/entrepreneurship.jpg","alt":"Mi Clair press-on nails, MINE soap and an Engerra handmade bag","p":"Founding Mi Clair Nails and Engerra taught me to balance creativity with commercial viability, manage budgets, and take ideas from concept to sales."},
+{"id":"drawing","t":"Drawing & illustration","note":"in 300+ libraries","img":"images/about/drawing.jpg","alt":"The Steps of Mindfulness book and the Tetra Award-winning illustration","p":"I wrote and illustrated <i>The Steps of Mindfulness</i>, now in 300+ public libraries in Thailand, and won a Tetra Award at the MPED International Art &amp; Design Competition for a piece on mental health in the K-pop industry."},
+{"id":"ikebana","t":"Ikebana","note":"生花, making flowers alive","img":"images/about/ikebana.jpg","whole":1,"alt":"An ikebana flower arrangement","p":"The Japanese art of flower arrangement taught me to create space for beauty rather than impose it, and to care about the making as much as the result."},
+{"id":"self-discovery","t":"Self-discovery","note":"mindfulness camp, Bangkok","img":"images/w/teacher-assistant-childrens-mindfulness-camp/01.jpg","alt":"Thanida assisting at a children's mindfulness camp","p":"I value mindfulness, personal growth and understanding myself deeply, and I enjoy helping people understand themselves and others through stories and creative work."}
 ];
 (function(){
-  var P = window.BOARD, board = document.getElementById('board');
+  var P = window.LOVES, board = document.getElementById('board');
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   // a small seeded random, so every visitor sees the same messy-but-tidy board
   function rnd(i, k){ var x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); }
@@ -578,42 +331,35 @@ window.BOARD = [
   var KIND = ['print','print','print tall','print','print','print tall'];
 
   function slug(c){ return c.replace(/[^a-z]+/gi, '-').toLowerCase(); }
-  var groups = [], order = [];
-  P.forEach(function(p, i){ if (!groups[p.c]) { groups[p.c] = []; order.push(p.c); } groups[p.c].push(i); });
-
   var h = '<header class="intro"><div><h1 data-move="name"><span>Thanida</span><em>Boonkangvan</em></h1></div>'
-    + '<div class="notes"><div class="bio"><p class="b1" data-move="bio-1">brand strategist + designer</p><div class="trio"><p data-move="bio-pr">PR major</p><p data-move="bio-nh">Newhouse, Syracuse University</p><p data-move="bio-arch">architecture minor</p></div><p class="b3" data-move="bio-3">' + P.length + ' projects, pinned up by category</p></div><div class="txt" data-move="card">'
-    + '<div class="links"><a href="portfolio.html#contact">contact</a><a href="resume.pdf">resume</a><a href="portfolio.html#archive">the archive</a></div></div></div>'
-    + '<div class="side"><ul class="legend">' + order.map(function(c){ return '<li data-move="tag-' + slug(c) + '"><a href="#' + slug(c) + '"><b>' + groups[c].length + '</b>' + esc(c) + '</a></li>'; }).join('') + '</ul></div></header>';
+    + '<div class="notes"><div class="bio"><p class="b1" data-move="bio-1">brand strategist + designer</p><div class="trio"><p data-move="bio-pr">PR major</p><p data-move="bio-nh">Newhouse, Syracuse University</p><p data-move="bio-arch">architecture minor</p></div><p class="b3" data-move="bio-3">the things I love, taped up below</p></div><div class="txt" data-move="card">'
+    + '<div class="links"><a href="portfolio.html#contact">contact</a><a href="portfolio.html#resume">resume</a><a href="portfolio.html#archive">the archive</a></div></div></div>'
+    + '<div class="side"><ul class="legend">' + P.map(function(p){ return '<li data-move="tag-' + p.id + '"><a href="#love-' + p.id + '">' + esc(p.t) + '</a></li>'; }).join('') + '</ul></div></header>';
 
-  function spot(p, i, n, fc){
-    var kind = p.img ? KIND[i % KIND.length] : 'index', pol = kind === 'polaroid';
-    var w = kind === 'index' ? .7 : pol ? .48 + rnd(i, 1) * .05 : kind === 'print tall' ? .34 : .54 + rnd(i, 1) * .06;
-    var px = Math.round((rnd(i, 2) - .5) * 16) + [5, 0, -5][n % 3], py = 22 + Math.round(rnd(i, 3) * 14), pr = Math.round((rnd(i, 4) - .5) * 8);
-    var right = n % 3 === 0 ? true : n % 3 === 2 ? false : rnd(i, 5) > .5, lx = px + (right ? 4 + Math.round(rnd(i, 6) * 4) : -4 - Math.round(rnd(i, 6) * 4)), lr = Math.round((rnd(i, 8) - .5) * 8);
-    var fr = rnd(i, 9), fst = 'style="--mc:' + MAG[i % MAG.length] + ';--mx:' + (40 + Math.round(rnd(i, 10) * 20)) + '%"';
-    var fix = '<i class="tape"></i>';
-    var href = 'project.html#' + p.id;
-    var body = kind === 'index'
-      ? '<b>' + esc(p.code) + '</b><span>' + esc(p.t.replace(/^[A-Z]+ \d+:\s*/, '')) + '</span>'
-      : '<img src="' + p.img + '" alt="' + esc(p.t) + '" style="object-position:' + p.pos + '" loading="lazy">' + (pol ? '<span class="cap">' + esc(p.t) + '</span>' : '');
-    var photo = '<div class="obj ' + kind + '" data-id="p-' + p.id + '" data-go="' + href + '" style="--w:calc(var(--cw) * ' + w.toFixed(3) + ');--r:' + pr + 'deg;left:calc(50% + ' + px + '%);top:' + py + 'px" tabindex="0" role="link" aria-label="Open ' + esc(p.t) + '">' + fix + body + '</div>';
-    var label = pol || kind === 'index' ? '' : '<div class="obj card ' + CARD[i % CARD.length] + '" data-id="l-' + p.id + '" data-go="' + href + '" style="' + (fc ? '--f:' + fc + ';' : '') + '--w:calc(var(--cw) * .98);--r:' + lr + 'deg;left:calc(50% + ' + lx + '%)" aria-hidden="true"><small>' + (p.y ? esc(p.y) : esc(p.c)) + '</small><b>' + esc(p.t) + '</b></div>';
-    return '<div class="spot">' + photo + label + '</div>';
+  // each love: a taped print, its label strip, and a typed slip with the story
+  var TAGC = ['#bfd3c7', '#cfc6dd', '#e3d6a8', '#e3c3ba', '#bfd0e0', '#d6cbb8'];
+  function love(p, i){
+    var pr = Math.round((rnd(i, 4) - .5) * 6), lr = Math.round((rnd(i, 8) - .5) * 6), mr = Math.round((rnd(i, 3) - .5) * 4);
+    var lx = Math.round((rnd(i, 6) - .5) * 30), fc = TAGC[i % TAGC.length];
+    return '<div class="spot love" id="love-' + p.id + '">'
+      + '<div class="obj print' + (p.whole ? ' whole' : '') + '" data-id="p-' + p.id + '" style="--r:' + pr + 'deg;--mx:' + (40 + Math.round(rnd(i, 10) * 20)) + '%"><i class="tape"></i><img src="' + p.img + '" alt="' + esc(p.alt) + '" loading="lazy"></div>'
+      + '<div class="obj card" data-id="l-' + p.id + '" style="--f:' + fc + ';--r:' + lr + 'deg;margin-left:' + lx + 'px"><small>' + esc(p.note) + '</small><b>' + esc(p.t) + '</b></div>'
+      + '<div class="obj memo" data-id="m-' + p.id + '" style="--r:' + mr + 'deg"><p>' + p.p + '</p></div></div>';
   }
-  // groups go into two columns, each to whichever column is shorter so far
-  var TAGC = ['#bfd3c7', '#cfc6dd', '#e3d6a8', '#e3c3ba', '#bfd0e0'];
-  var cols = [[], []], height = [0, 0];
-  function put(html, rows){ var k = height[0] <= height[1] ? 0 : 1; cols[k].push(html); height[k] += rows + 1; }
-  order.forEach(function(c, g){
-    put('<section class="group" id="' + slug(c) + '" aria-label="' + esc(c) + '"><h2 class="tag" style="--f:' + TAGC[g % TAGC.length] + ';transform:rotate(' + (g % 2 ? 1.2 : -1.5) + 'deg)">' + esc(c) + '<small>' + groups[c].length + '</small></h2><div class="spots">'
-      + groups[c].map(function(i, n){ return spot(P[i], i, n, TAGC[g % TAGC.length]); }).join('') + '</div></section>', Math.ceil(groups[c].length / 3));
-  });
-  put('<section class="group" id="notes" aria-label="Notes"><h2 class="tag" style="transform:rotate(1deg)">Notes</h2><div class="spots">'
-    + '<div class="spot"><a class="obj note pink" data-id="free" data-go="portfolio.html#contact" href="portfolio.html#contact" style="--w:calc(var(--cw) * .9);--r:4deg;top:30px" draggable="false"><i class="tape"></i><b>this spot\'s free. your project?</b><span>let\'s work together →</span></a></div>'
-    + '<div class="spot"><a class="obj note" data-id="note" data-go="mailto:thanidabkv@gmail.com" href="mailto:thanidabkv@gmail.com" style="--w:calc(var(--cw) * .9);--r:-3deg;top:30px" draggable="false"><i class="tape"></i><b>working on something? leave me a note</b><span>thanidabkv@<wbr>gmail.com</span></a></div>'
-    + '</div></section>', 1);
-  h += '<div class="groups">' + cols.map(function(c){ return '<div class="col">' + c.join('') + '</div>'; }).join('') + '</div>';
+  var ME = [
+    ['Get to know me', 'Stories and heritage', 'A creative from Thailand at Syracuse University. Growing up across <b>Bangkok, Nakhon Si Thammarat and Chonburi</b> taught me that the best experiences come with a story.'],
+    ['From architecture to PR', 'Why people are drawn in', 'Architecture taught me to design spaces. What fascinates me is <b>why people are drawn to them</b>. That curiosity led me to public relations and brand strategy.'],
+    ['What drives me', 'The invisible threads', 'Culture, human behavior and <b>luxury, beauty and visual storytelling</b>: the threads that connect people to places, brands and each other.']
+  ];
+  h += '<div class="groups solo">'
+    + '<section class="group" id="loves" aria-label="What I love"><h2 class="tag" style="--f:#bfd3c7;transform:rotate(-1.5deg)">What I love<small>' + P.length + '</small></h2><div class="spots loves">' + P.map(love).join('') + '</div></section>'
+    + '<section class="group" id="me" aria-label="Get to know me"><h2 class="tag" style="--f:#cfc6dd;transform:rotate(1.2deg)">Get to know me</h2><div class="spots me">'
+    + ME.map(function(m, i){ return '<div class="spot"><div class="obj index story" data-id="me-' + i + '" style="--r:' + [-2, 1.5, -1][i] + 'deg"><i class="tape"></i><small>' + m[0] + '</small><b>' + m[1] + '</b><span>' + m[2] + '</span></div></div>'; }).join('') + '</div></section>'
+    + '<section class="group" id="notes" aria-label="Notes"><h2 class="tag" style="transform:rotate(1deg)">Notes</h2><div class="spots me">'
+    + '<div class="spot fun"><div class="obj print" data-id="fun-pic" style="--r:-3deg"><i class="tape"></i><img src="images/about/magazine.jpg" alt="Spreads from the gothic literature magazine Thanida designed in 10th grade" loading="lazy"></div><div class="obj note butter" data-id="fun" style="--r:4deg"><i class="tape"></i><b>fun fact</b><span>I fell in love with graphic design in 10th grade, designing a magazine for World Literature class.</span></div></div>'
+    + '<div class="spot"><a class="obj note pink" data-id="free" data-go="portfolio.html#contact" href="portfolio.html#contact" style="--r:4deg" draggable="false"><i class="tape"></i><b>this spot\'s free. your project?</b><span>let\'s work together →</span></a></div>'
+    + '<div class="spot"><a class="obj note" data-id="note" data-go="mailto:thanidabkv@gmail.com" href="mailto:thanidabkv@gmail.com" style="--r:-3deg" draggable="false"><i class="tape"></i><b>working on something? leave me a note</b><span>thanidabkv@<wbr>gmail.com</span></a></div>'
+    + '</div></section></div>';
   board.innerHTML = h;
   var bf = document.getElementById('badge'); if (bf) board.querySelector('.intro').appendChild(bf);
 
@@ -625,11 +371,11 @@ window.BOARD = [
     for (var i = 0; i <= n; i++) { pts.push([14 + i * (b.width - 28) / n, 14]); pts.push([14 + i * (b.width - 28) / n, b.height - 14]); }
     pts.forEach(function(p){ var s = document.createElement('i'); s.className = 'screw'; s.style.left = p[0] + 'px'; s.style.top = p[1] + 'px'; board.appendChild(s); });
   }
-  function sizeVars(){ var c = board.querySelector('.spot'); board.style.setProperty('--cw', c.getBoundingClientRect().width * 1.08 + 'px'); }
+  function sizeVars(){ var c = board.querySelector('.spot'); if (!c) return; board.style.setProperty('--cw', c.getBoundingClientRect().width * 1.08 + 'px'); }
 
   // the intro layout Thanida arranged lives in the CSS (min-width:981px); DEF holds any default nudges
   var DEF = {};
-  var KEY = 'tb-board-v7', saved = {};
+  var KEY = 'tb-board-v8', saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
   saved = Object.assign({}, DEF, saved);
   function apply(){
@@ -637,7 +383,7 @@ window.BOARD = [
     board.querySelectorAll('.obj').forEach(function(o){ var s = saved[o.dataset.id]; o.style.setProperty('--dx', s ? s[0] * bw + 'px' : '0px'); o.style.setProperty('--dy', s ? s[1] * bw + 'px' : '0px'); });
   }
   function save(){ try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} }
-  function tuck(){ board.querySelectorAll('.spot').forEach(function(c){ var p = c.querySelector('.obj:not(.card)'), k = c.querySelector('.card'); if (p && k) k.style.top = (p.offsetTop + p.offsetHeight - 10) + 'px'; }); }
+  function tuck(){ board.querySelectorAll('.spot:not(.love):not(.fun)').forEach(function(c){ var p = c.querySelector('.obj:not(.card)'), k = c.querySelector('.card'); if (p && k) k.style.top = (p.offsetTop + p.offsetHeight - 10) + 'px'; }); }
   function layout(){ sizeVars(); edges(); tuck(); apply(); screws(); }
   addEventListener('resize', layout); addEventListener('load', layout); layout();
   board.addEventListener('load', function(e){ if (e.target.tagName === 'IMG') tuck(); }, true);
@@ -663,7 +409,7 @@ window.BOARD = [
   board.addEventListener('pointercancel', function(){ if (drag) { drag.o.classList.remove('grab'); drag = null; apply(); } });
   // links on the board are opened by go(), so a drag never follows them by accident
   board.addEventListener('click', function(e){ var a = e.target.closest('a.obj'); if (a && canDrag()) e.preventDefault(); if (!canDrag()) { var o = e.target.closest('.obj'); if (o && !a) go(o); } });
-  function go(o){ location.href = o.dataset.go; }
+  function go(o){ if (o.dataset.go) location.href = o.dataset.go; }
   board.addEventListener('keydown', function(e){ var o = e.target.closest('.obj'); if (o && e.key === 'Enter') go(o); });
   // the intro pieces (name, note, card, tags) can be moved too, and saved with the rest
   var mv = null, justMoved = false, wide = function(){ return innerWidth > 980; };
