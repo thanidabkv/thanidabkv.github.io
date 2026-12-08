@@ -62,6 +62,7 @@ body{background:#e8e2d8 radial-gradient(ellipse 80% 60% at 18% 0%,rgba(255,236,2
 .group{position:relative;margin-top:clamp(20px,2.4vw,36px);scroll-margin-top:20px}
 .tag{position:relative;z-index:3;display:inline-block;margin:0 0 0 8px;padding:7px 18px 5px;background:rgba(240,232,205,.92);font:400 1.8rem/1 var(--hand);color:var(--ink);
   transform:rotate(-1.5deg);box-shadow:0 1px 2px rgba(0,0,0,.14);clip-path:polygon(0 4%,3% 0,97% 2%,100% 0,99% 96%,96% 100%,4% 98%,1% 100%)}
+.tag[style*="--f"]{background:color-mix(in srgb,var(--f) 92%,transparent)}
 .tag small{font-size:1.15rem;color:#6b716d;margin-left:8px}
 .groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,3vw,56px);align-items:start}
 .groups .col{min-width:0}
@@ -138,7 +139,7 @@ body{background:#e8e2d8 radial-gradient(ellipse 80% 60% at 18% 0%,rgba(255,236,2
 .intro .links a{color:var(--celadon);font:400 1.25rem/1 var(--hand);text-decoration:none;border-bottom:1.5px solid rgba(61,106,88,.4)}
 .intro .links a:hover{color:var(--ink);border-color:var(--ink)}
 .legend{gap:7px;font-size:inherit;color:var(--ink)}
-.legend li:nth-child(1){--f:#bfd3c7}.legend li:nth-child(2){--f:#cfc6dd}.legend li:nth-child(3){--f:#e3d6a8}.legend li:nth-child(4){--f:#e3c3ba}.legend li:nth-child(5){--f:#c9d6cd}
+.legend li:nth-child(1){--f:#bfd3c7}.legend li:nth-child(2){--f:#cfc6dd}.legend li:nth-child(3){--f:#e3d6a8}.legend li:nth-child(4){--f:#e3c3ba}.legend li:nth-child(5){--f:#bfd0e0}
 .legend li:nth-child(odd){transform:rotate(-1.5deg)}.legend li:nth-child(even){transform:rotate(1deg) translateX(6px)}
 .legend a{display:inline-flex;align-items:baseline;gap:8px;padding:5px 14px 5px 0;background:var(--f);font:400 1.25rem/1 var(--hand);color:#1d2622;box-shadow:0 2px 4px rgba(20,27,24,.2);
   background-image:linear-gradient(90deg,color-mix(in srgb,var(--f) 70%,#000) 0 7px,transparent 7px)}
@@ -210,7 +211,9 @@ body{background:#e8e2d8 radial-gradient(ellipse 80% 60% at 18% 0%,rgba(255,236,2
 .intro h1 em{padding-left:clamp(0px,4vw,70px)}
 .intro > div:first-child{position:relative}.intro .scrawl{position:absolute;right:clamp(0px,2vw,40px);top:clamp(24px,4vw,70px);margin:0;font-size:clamp(1.7rem,2.5vw,2.5rem);max-width:17ch}
 .intro .notes{grid-column:1;grid-row:2;justify-self:end;display:flex;flex-direction:column;align-items:flex-start;gap:26px;margin-top:6px}
-.intro .bio{margin:0;max-width:26ch;font:400 clamp(1.45rem,1.9vw,1.85rem)/1.12 var(--hand);color:#2c3a34;transform:rotate(-2deg);transform-origin:left}
+.intro .bio{display:flex;flex-direction:column;align-items:flex-start;gap:12px;font:400 clamp(1.5rem,2vw,1.95rem)/1.1 var(--hand);color:#2c3a34}
+.intro .bio p{margin:0;max-width:none;white-space:nowrap;font:inherit;color:inherit}
+.intro .bio p:nth-child(1){transform:rotate(-3deg)}.intro .bio p:nth-child(2){transform:rotate(1.5deg);margin-left:clamp(14px,2.5vw,40px)}.intro .bio p:nth-child(3){transform:rotate(-1.5deg);margin-left:clamp(4px,1vw,14px)}
 .intro .notes .txt{max-width:none;padding:22px 26px 16px;margin-left:clamp(0px,4vw,60px)}
 .intro .side{grid-column:2;grid-row:2;align-self:center}
 .badge-wrap{grid-column:3;grid-row:1/3}
@@ -225,7 +228,7 @@ body{background:#e8e2d8 radial-gradient(ellipse 80% 60% at 18% 0%,rgba(255,236,2
 }
 @media (prefers-reduced-motion: reduce){.obj{transition:none}}
 @media (max-width:980px){.intro .legend{display:flex;flex-wrap:wrap;gap:12px 10px}.intro .legend li:nth-child(even){transform:rotate(1deg)}.intro .side{margin-top:4px}}
-@media (max-width:560px){.intro h1{font-size:clamp(2.4rem,13vw,3.4rem)}.intro .bio{font-size:1.4rem;max-width:none;transform:rotate(-1deg)}.intro .legend a{font-size:1.1rem}.intro h1 em{padding-left:12px}.intro .notes .txt{margin-left:0;padding:20px 18px 14px}.intro .notes .links{gap:14px;flex-wrap:nowrap}}
+@media (max-width:560px){.intro h1{font-size:clamp(2.4rem,13vw,3.4rem)}.intro .bio{font-size:1.3rem;gap:8px}.intro .bio p{white-space:normal}.intro .legend a{font-size:1.1rem}.intro h1 em{padding-left:12px}.intro .notes .txt{margin-left:0;padding:20px 18px 14px}.intro .notes .links{gap:14px;flex-wrap:nowrap}}
 @media (min-width:981px){[data-move]{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}[data-move] a{-webkit-user-drag:none}[data-move].moving{cursor:grabbing;z-index:50;position:relative}.intro .scrawl[data-move].moving{position:absolute}}
 </style>
 </head>
@@ -582,7 +585,7 @@ window.BOARD = [
   P.forEach(function(p, i){ if (!groups[p.c]) { groups[p.c] = []; order.push(p.c); } groups[p.c].push(i); });
 
   var h = '<header class="intro"><div><h1 data-move="name"><span>Thanida</span><em>Boonkangvan</em></h1></div>'
-    + '<div class="notes"><p class="bio" data-move="bio">Brand strategist and designer studying public relations at Syracuse University, with a minor in architecture. ' + P.length + ' projects, pinned up by category.</p><div class="txt" data-move="card">'
+    + '<div class="notes"><div class="bio"><p data-move="bio-1">brand strategist + designer</p><p data-move="bio-2">PR at Syracuse, architecture minor</p><p data-move="bio-3">' + P.length + ' projects, pinned up by category</p></div><div class="txt" data-move="card">'
     + '<div class="links"><a href="portfolio.html#contact">Contact</a><a href="resume.pdf">Resume</a><a href="portfolio.html#archive">The archive</a></div></div></div>'
     + '<div class="side"><ul class="legend">' + order.map(function(c){ return '<li data-move="tag-' + slug(c) + '"><a href="#' + slug(c) + '"><b>' + groups[c].length + '</b>' + esc(c) + '</a></li>'; }).join('') + '</ul></div></header>';
 
@@ -602,10 +605,11 @@ window.BOARD = [
     return '<div class="spot">' + photo + label + '</div>';
   }
   // groups go into two columns, each to whichever column is shorter so far
+  var TAGC = ['#bfd3c7', '#cfc6dd', '#e3d6a8', '#e3c3ba', '#bfd0e0'];
   var cols = [[], []], height = [0, 0];
   function put(html, rows){ var k = height[0] <= height[1] ? 0 : 1; cols[k].push(html); height[k] += rows + 1; }
   order.forEach(function(c, g){
-    put('<section class="group" id="' + slug(c) + '" aria-label="' + esc(c) + '"><h2 class="tag" style="transform:rotate(' + (g % 2 ? 1.2 : -1.5) + 'deg)">' + esc(c) + '<small>' + groups[c].length + '</small></h2><div class="spots">'
+    put('<section class="group" id="' + slug(c) + '" aria-label="' + esc(c) + '"><h2 class="tag" style="--f:' + TAGC[g % TAGC.length] + ';transform:rotate(' + (g % 2 ? 1.2 : -1.5) + 'deg)">' + esc(c) + '<small>' + groups[c].length + '</small></h2><div class="spots">'
       + groups[c].map(function(i, n){ return spot(P[i], i, n); }).join('') + '</div></section>', Math.ceil(groups[c].length / 3));
   });
   put('<section class="group" id="notes" aria-label="Notes"><h2 class="tag" style="transform:rotate(1deg)">Notes</h2><div class="spots">'
