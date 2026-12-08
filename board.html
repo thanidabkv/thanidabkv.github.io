@@ -385,7 +385,7 @@ window.LOVES = [
     var lx = Math.round((rnd(i, 6) - .5) * 30), fc = TAGC[i % TAGC.length];
     return '<div class="spot love" id="love-' + p.id + '" tabindex="0">'
       + '<div class="obj print' + (p.whole ? ' whole' : '') + '" data-id="p-' + p.id + '" style="--r:' + pr + 'deg;--mx:' + (40 + Math.round(rnd(i, 10) * 20)) + '%"><i class="tape"></i><img src="' + p.img + '" alt="' + esc(p.alt) + '" loading="lazy"></div>'
-      + '<div class="obj card" data-id="l-' + p.id + '" style="--f:' + fc + ';--r:' + lr + 'deg;margin-left:' + lx + 'px"><small>' + esc(p.note) + '</small><b>' + esc(p.t) + '</b></div>'
+      + '<div class="obj card" data-id="l-' + p.id + '" style="--f:' + fc + ';--r:' + lr + 'deg;margin-left:' + lx + 'px"><b>' + esc(p.t) + '</b></div>'
       + '<div class="obj memo" data-id="m-' + p.id + '" style="--r:' + mr + 'deg"><p>' + p.p + '</p></div></div>';
   }
   var ME = [
