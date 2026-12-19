@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500;1,700&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500;1,700&family=Hanken+Grotesk:wght@400;500;600&family=Nanum+Pen+Script&display=swap">
 <style>
 /* no single words left hanging on the last line */
 body{text-wrap:pretty;text-wrap-style:pretty}
@@ -82,6 +82,7 @@ h1{grid-column:1/span 9;margin:12px 0 0;font-family:var(--display);font-weight:4
    3+ photos: the text stays pinned while the photos scroll past in two columns. */
 .story{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:28px 40px;padding-block:clamp(72px,9vw,144px);border-top:1px solid var(--line);align-items:start}
 .story:first-of-type{border-top:0}
+.story[id]{scroll-margin-top:calc(40px + env(safe-area-inset-top,0px))}
 .copy{grid-column:1/span 5;display:grid;gap:14px;min-width:0}
 .pics{grid-column:7/-1;min-width:0}
 .story.flip .copy{grid-column:8/-1;grid-row:1}
@@ -147,6 +148,26 @@ h1{grid-column:1/span 9;margin:12px 0 0;font-family:var(--display);font-weight:4
 .page .lbl{font:500 .86rem var(--body);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--celadon)}
 .page:hover .lbl{color:var(--celadon)}
 .story.solo .copy > .pages{grid-column:5/-1}
+/* Specimen card: a perfume formula label for the work, read top notes → heart → base.
+   A printed object, so it keeps its own paper and ink in dark mode. Each note jumps to its sections. */
+.spec{grid-column:7/-1;justify-self:start;width:min(100%,520px);margin:0;position:relative}
+.spec .lab{display:block;background:#FBFAF6;color:#141B18;border:1px solid #141B18;outline:1px solid #141B18;outline-offset:-7px;padding:26px 28px 20px;transform:rotate(-.8deg);box-shadow:0 1px 2px rgba(20,27,24,.1),0 14px 26px -14px rgba(20,27,24,.45)}
+.spec .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font:600 .68rem var(--body);letter-spacing:.16em;text-transform:uppercase;padding-bottom:12px;border-bottom:1px solid #141B18}
+.spec .name{display:block;margin:16px 0 4px;font-family:var(--display);font-size:clamp(1.9rem,3vw,2.5rem);line-height:1;letter-spacing:-.01em}
+.spec .name i{font-style:italic}
+.spec .sub{display:block;font:500 .8rem var(--body);color:#58655F;margin-bottom:14px}
+.spec ol{list-style:none;margin:0;padding:0;border-top:1px solid rgba(20,27,24,.18)}
+.spec li a{display:grid;grid-template-columns:7.2em minmax(0,1fr) auto;gap:6px 14px;align-items:baseline;padding:12px 0;border-bottom:1px solid rgba(20,27,24,.18);text-decoration:none;color:inherit}
+.spec .n{font:600 .7rem var(--body);letter-spacing:.14em;text-transform:uppercase}
+.spec .w{font-family:var(--display);font-size:1.12rem;line-height:1.3}
+.spec .c{font:500 .8rem var(--body);color:#58655F;font-variant-numeric:tabular-nums;white-space:nowrap}
+.spec li a:hover .w,.spec li a:focus-visible .w{text-decoration:underline;text-decoration-color:#B0502A;text-underline-offset:4px}
+.spec li a:hover .c::after{content:" ↓"}
+.spec .bot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:12px;font:500 .74rem var(--body);color:#58655F}
+.spec .spark{position:absolute;width:30px;height:30px;top:-12px;right:22px;color:#B0502A;transform:rotate(8deg)}
+.spec .hand{display:block;margin:14px 0 0 18px;font-family:"Nanum Pen Script",cursive;font-size:1.6rem;line-height:1;color:var(--celadon);transform:rotate(-1.5deg)}
+@media (max-width:900px){.spec{grid-column:1/-1}}
+@media (max-width:420px){.spec .lab{padding:22px 18px 16px}.spec li a{grid-template-columns:minmax(0,1fr) auto}.spec .n{grid-column:1/-1}}
 .tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
 .tags li{font-size:.8rem;padding:4px 11px;border:1px solid var(--line);border-radius:999px}
 .count{font-size:.8rem;color:var(--muted)}
@@ -251,7 +272,7 @@ h1{grid-column:1/span 9;margin:12px 0 0;font-family:var(--display);font-weight:4
   <div class="c" id="lb-c"></div>
 </div>
 
-<script src="projects.js?v=20261208e"></script>
+<script src="projects.js?v=20261219a"></script>
 <script>
 (function(){
   var P = window.PROJECTS || [];
@@ -311,7 +332,7 @@ h1{grid-column:1/span 9;margin:12px 0 0;font-family:var(--display);font-weight:4
     }
     var flip = false;
     function story(o){
-      var list = o.imgs || [], vids = o.videos || [], media = list.length + vids.length + (o.embeds || []).length;
+      var list = o.imgs || [], vids = o.videos || [], media = list.length + vids.length + (o.embeds || []).length + (o.spec ? 1 : 0);
       var wide = !vids.length && list.length === 1 && imgs[list[0]][1] > imgs[list[0]][2]*1.9;
       var em0 = (o.embeds || []).length && !list.length;
       var cls = 'story' + (media ? '' : ' solo') + (list.length >= 3 || em0 ? ' many' : '') + (wide ? ' wide' : (media && flip && !em0 ? ' flip' : ''));
@@ -328,6 +349,7 @@ h1{grid-column:1/span 9;margin:12px 0 0;font-family:var(--display);font-weight:4
       if(list.length > 2) c += '<span class="count">'+list.length+' photos</span>';
       if(o.paper) c += '<details class="paper"><summary>Read the full paper</summary><h3>'+esc(o.paper.title)+'</h3><span class="small">'+esc(o.paper.byline)+'</span>'+o.paper.paras.map(function(x){return '<p>'+esc(x)+'</p>'}).join('')+'</details>';
       var LIMIT = 8, body;
+      if(o.spec) return '<section class="'+cls+'"><div class="copy">'+c+'</div>'+specimen(o.spec)+'</section>';
       // long-scroll layout: every photo in one column, the text pinned beside it
       if(o.scroll) return '<section class="story scroll"><div class="copy">'+c+'</div><div class="scroll-col">'+list.map(function(i){return pic(i)}).join('')+'</div></section>';
       if(list.length > LIMIT + 2){
@@ -343,7 +365,22 @@ h1{grid-column:1/span 9;margin:12px 0 0;font-family:var(--display);font-weight:4
       var em = o.embeds || [];
       if(em.length) vh = '<figure class="proto">'+(em.length > 1 ? '<div class="tabs" role="tablist">'+em.map(function(e,k){return '<button type="button" role="tab" aria-selected="'+(k?'false':'true')+'" data-src="'+esc(e.src)+'" data-url="'+esc(e.url)+'" data-open="'+esc(e.open)+'" data-title="'+esc(e.title)+'"'+(e.desk?' data-desk="1"':'')+'>'+esc(e.tab)+'</button>'}).join('')+'</div>' : '')+'<span class="sheet"><span class="stage"><iframe loading="lazy"'+(em[0].desk?' class="desk"':'')+' src="'+esc(em[0].src)+'" title="'+esc(em[0].title)+'" allowfullscreen></iframe></span></span><figcaption><span>Scroll inside the frame.</span><a href="'+esc(em[0].url)+'" target="_blank" rel="noopener">'+esc(em[0].open)+' ↗</a></figcaption></figure>' + vh;
       if(vh) body = body.indexOf('<div class="pics-wrap">') === 0 ? body.replace('<div class="pics-wrap">', '<div class="pics-wrap">'+vh) : '<div class="pics-wrap">'+vh+body+'</div>';
-      return '<section class="'+cls+'"><div class="copy">'+c+'</div>'+body+'</section>';
+      return '<section class="'+cls+'"'+(o.sid?' id="'+o.sid+'"':'')+'><div class="copy">'+c+'</div>'+body+'</section>';
+    }
+    // the specimen label: each note names what it covers and counts the pieces in its sections
+    function specimen(sp){
+      var secs = p.sections || [], total = 0;
+      var rows = sp.notes.map(function(nt){
+        var n = nt.s.reduce(function(a,k){ var x = secs[k] || {}; return a + (x.imgs||[]).length + (x.videos||[]).length; }, 0);
+        total += n;
+        return '<li><a href="#s-'+nt.s[0]+'" data-jump="s-'+nt.s[0]+'"><span class="n">'+esc(nt.note)+'</span><span class="w">'+esc(nt.what)+'</span><span class="c">'+n+' pieces</span></a></li>';
+      }).join('');
+      return '<figure class="spec"><span class="lab"><svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.6 6.4 1.9 10.6 12 12-10.1 1.4-11.4 5.6-12 12-.6-6.4-1.9-10.6-12-12C10.1 10.6 11.4 6.4 12 0z"/></svg>'+
+        '<span class="top"><span>'+esc(sp.label)+'</span><span>'+esc(sp.where)+'</span></span>'+
+        '<span class="name">'+sp.name+'</span><span class="sub">'+esc(sp.sub)+'</span>'+
+        '<ol>'+rows+'</ol>'+
+        '<span class="bot"><span>'+total+' pieces in all</span><span>'+esc(p.year||'')+'</span></span></span>'+
+        (sp.hand ? '<span class="hand">'+esc(sp.hand)+'</span>' : '')+'</figure>';
     }
     var intro = (p.intro_imgs || []).slice();
     var hasSections = p.sections && p.sections.length;
@@ -356,9 +393,9 @@ h1{grid-column:1/span 9;margin:12px 0 0;font-family:var(--display);font-weight:4
       h += '<figure class="lead" data-i="'+li+'"><img src="'+imgs[li][0]+'" width="'+imgs[li][1]+'" height="'+imgs[li][2]+'" alt="'+esc(p.title)+', image '+(li+1)+'"></figure>';
     }
     if(p.summary || intro.length){
-      h += story({kicker:'Overview', text:p.summary, big:true, tags:p.tags, imgs:intro, link:p.link});
+      h += story({kicker:'Overview', text:p.summary, big:true, tags:p.tags, imgs:intro, link:p.link, spec:p.specimen});
     }
-    (p.sections || []).forEach(function(sec){ h += story(sec); });
+    (p.sections || []).forEach(function(sec, k){ h += story(Object.assign({sid:'s-'+k}, sec)); });
     h += '<nav class="pager" aria-label="More projects"><a class="prev" href="project.html#'+prev.id+'"><span class="small">← Previous</span><strong>'+esc(prev.title)+'</strong></a><a class="next" href="project.html#'+next.id+'"><span class="small">Next →</span><strong>'+esc(next.title)+'</strong></a></nav>';
     h += '<div class="foot small"><a href="portfolio.html#archive">← Back to the archive</a></div>';
     page.innerHTML = h;
@@ -375,7 +412,7 @@ h1{grid-column:1/span 9;margin:12px 0 0;font-family:var(--display);font-weight:4
   var ro = 'ResizeObserver' in window ? new ResizeObserver(fitDesk) : null;
   function watchDesk(){ if(ro){ ro.disconnect(); page.querySelectorAll('.proto .stage').forEach(function(st){ ro.observe(st); }); } fitDesk(); }
   addEventListener('resize', fitDesk);
-  page.addEventListener('click',function(e){var tb=e.target.closest('.proto .tabs button'); if(tb){var f=tb.closest('.proto'), fr=f.querySelector('iframe'), a=f.querySelector('figcaption a'); f.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-selected', x===tb?'true':'false')}); if(fr.getAttribute('src')!==tb.dataset.src){fr.src=tb.dataset.src; fr.title=tb.dataset.title;} fr.classList.toggle('desk', !!tb.dataset.desk); fitDesk(); a.href=tb.dataset.url; a.textContent=tb.dataset.open+' ↗'; return;} if(e.target.closest('.to-top')){window.scrollTo({top:0,behavior:'smooth'});return;} var b=e.target.closest('.show-all'); if(b){var m=b.previousElementSibling; m.hidden=!m.hidden; b.textContent=m.hidden?b.dataset.more:'Show fewer ↑'; if(m.hidden) b.closest('section').scrollIntoView({block:'start'}); return;} var t=e.target.closest('[data-i]'); if(t) show(+t.dataset.i)});
+  page.addEventListener('click',function(e){var tb=e.target.closest('.proto .tabs button'); if(tb){var f=tb.closest('.proto'), fr=f.querySelector('iframe'), a=f.querySelector('figcaption a'); f.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-selected', x===tb?'true':'false')}); if(fr.getAttribute('src')!==tb.dataset.src){fr.src=tb.dataset.src; fr.title=tb.dataset.title;} fr.classList.toggle('desk', !!tb.dataset.desk); fitDesk(); a.href=tb.dataset.url; a.textContent=tb.dataset.open+' ↗'; return;} var jp=e.target.closest('[data-jump]'); if(jp){e.preventDefault(); var to=document.getElementById(jp.dataset.jump); if(to) to.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth', block:'start'}); return;} if(e.target.closest('.to-top')){window.scrollTo({top:0,behavior:'smooth'});return;} var b=e.target.closest('.show-all'); if(b){var m=b.previousElementSibling; m.hidden=!m.hidden; b.textContent=m.hidden?b.dataset.more:'Show fewer ↑'; if(m.hidden) b.closest('section').scrollIntoView({block:'start'}); return;} var t=e.target.closest('[data-i]'); if(t) show(+t.dataset.i)});
   document.getElementById('lb-x').onclick=hide;
   document.getElementById('lb-p').onclick=function(){show(cur-1)};
   document.getElementById('lb-n').onclick=function(){show(cur+1)};

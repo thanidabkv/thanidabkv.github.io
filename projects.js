@@ -1765,6 +1765,18 @@ window.PROJECTS = [
   ],
   "meta": "Syracuse, NY · Nov 2025–Dec 2026",
   "year": "2025–2026",
+  "specimen": {
+   "label": "Formula card",
+   "where": "Syracuse, NY",
+   "name": "The <i>Fragrance</i> Club",
+   "sub": "My work for the club, by note",
+   "notes": [
+    {"note": "Top notes", "what": "Logo, wordmark and monogram", "s": [0]},
+    {"note": "Heart", "what": "E-Board series, event posters and board photos", "s": [1, 2, 3]},
+    {"note": "Base", "what": "Involvement fair trifold and hoodie merch", "s": [4, 5]}
+   ],
+   "hand": "what you see first, down to what lasts"
+  },
   "sections": [
    {
     "title": "Brand Identity",
