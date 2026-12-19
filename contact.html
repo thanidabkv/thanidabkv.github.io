@@ -76,6 +76,14 @@ main{flex:1;display:grid;place-items:center;padding:clamp(36px,6vw,80px) clamp(1
 /* postmark: a ring with the town and wavy cancel lines running off it */
 .postmark{position:absolute;top:clamp(26px,4.4vw,52px);right:clamp(70px,10vw,112px);width:clamp(92px,12vw,124px);opacity:.62;transform:rotate(-14deg);color:#3b4a44;pointer-events:none}
 
+/* wax seal pressed beside the signature: celadon wax, a wobbly edge, the tb mark pressed in */
+.msg{position:relative}
+.seal{position:absolute;right:clamp(22px,3.4vw,48px);bottom:clamp(84px,10vw,130px);width:clamp(64px,8.4vw,92px);aspect-ratio:1;transform:rotate(-12deg);filter:drop-shadow(0 3px 3px rgba(20,27,24,.28));transition:transform .3s}
+.seal svg{display:block;width:100%;height:100%}
+.seal .tb{position:absolute;left:50%;top:50%;height:42%;transform:translate(-50%,-50%);color:rgba(14,32,25,.55);filter:drop-shadow(0 1px 0 rgba(255,255,255,.28))}
+.card:hover .seal{transform:rotate(-8deg) scale(1.03)}
+@media (max-width:720px){.seal{z-index:2;bottom:-30px;left:22px;right:auto;width:58px}}
+@media (prefers-reduced-motion:reduce){.seal{transition:none}}
 .addr{list-style:none;margin:0;padding:0;display:grid}
 .addr li{border-bottom:1.5px solid rgba(20,27,24,.22);padding:clamp(10px,1.4vw,14px) 2px 6px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
 .addr .k{font:500 .66rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);min-width:5.6em}
@@ -131,6 +139,9 @@ main{flex:1;display:grid;place-items:center;padding:clamp(36px,6vw,80px) clamp(1
       <p>I'm Thanida. I write press releases, design brand identities and shoot on film.</p>
       <p>If your team needs someone for brand, PR or design work, I'd love to hear about it.</p>
       <p class="sign">— Thanida Boonkangvan</p>
+      <span class="seal" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><radialGradient id="wax" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#6E9A86"/><stop offset=".55" stop-color="#3D6A58"/><stop offset="1" stop-color="#244537"/></radialGradient></defs>
+        <path fill="url(#wax)" d="M50 3c7 0 9 5 15 6s11-2 15 3 2 10 6 14 9 5 9 12-5 9-5 15 4 10 1 15-9 4-12 9-3 11-9 13-10-2-16 0-10 6-16 4-6-7-11-9-12 0-14-6 2-10 0-15-8-8-7-14 6-8 6-14-5-10-1-15 10-2 14-6 4-10 10-12 9 1 15 0 4-5 10-5z"/>
+        <circle cx="50" cy="51" r="29" fill="none" stroke="rgba(14,32,25,.38)" stroke-width="2.5"/><circle cx="50" cy="51" r="29" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1" transform="translate(-.8 -.8)"/></svg><span class="tb"></span></span>
     </div>
     <div class="side">
       <div class="stamp" aria-hidden="true"><div><span class="tb"></span><small>TH · 2026</small></div></div>

@@ -36,7 +36,8 @@ window.PROJECTS = [
      21,
      22,
      23
-    ]
+    ],
+    "tab": "Student Council Instagram & Social Media"
    },
    {
     "title": "Halloween Festival - Event Direction",
@@ -57,7 +58,8 @@ window.PROJECTS = [
       854,
       480
      ]
-    ]
+    ],
+    "tab": "Halloween Festival"
    },
    {
     "title": "School Fair - Booth Management & Poster Design",
@@ -70,7 +72,8 @@ window.PROJECTS = [
     "meta": "Bangkok, Thailand · 2023",
     "imgs": [
      2
-    ]
+    ],
+    "tab": "School Fair"
    },
    {
     "title": "Valentine's Day - Rose Sale & Card Design",
@@ -83,7 +86,8 @@ window.PROJECTS = [
     "meta": "Bangkok, Thailand · 2024",
     "imgs": [
      3
-    ]
+    ],
+    "tab": "Valentine's Day"
    },
    {
     "title": "Class of 2024 Prom - Enchanted Night",
@@ -101,7 +105,8 @@ window.PROJECTS = [
      26,
      27,
      28
-    ]
+    ],
+    "tab": "Class of 2024 Prom"
    },
    {
     "title": "Prom 2023 - Theme & Ticket Design",
@@ -114,7 +119,8 @@ window.PROJECTS = [
     "meta": "Bangkok, Thailand · 2023",
     "imgs": [
      5
-    ]
+    ],
+    "tab": "Prom 2023"
    },
    {
     "title": "Sports Day - Event Director & Host",
@@ -127,7 +133,8 @@ window.PROJECTS = [
     "meta": "Bangkok, Thailand · 2023",
     "imgs": [
      6
-    ]
+    ],
+    "tab": "Sports Day"
    },
    {
     "title": "Father’s Day performance",
@@ -148,7 +155,8 @@ window.PROJECTS = [
       854,
       480
      ]
-    ]
+    ],
+    "tab": "Father’s Day performance"
    },
    {
     "title": "Theater Opening performance",
@@ -166,7 +174,8 @@ window.PROJECTS = [
       854,
       480
      ]
-    ]
+    ],
+    "tab": "Theater Opening performance"
    },
    {
     "title": "Senior Field Trip - Trip Organizer",
@@ -179,7 +188,8 @@ window.PROJECTS = [
     "meta": "Bangkok, Thailand · 2024",
     "imgs": [
      8
-    ]
+    ],
+    "tab": "Senior Field Trip"
    },
    {
     "title": "High School Field Trip - Trip Organizer, Supervisor, and Activities Director",
@@ -193,7 +203,8 @@ window.PROJECTS = [
     "imgs": [
      9,
      10
-    ]
+    ],
+    "tab": "High School Field Trip"
    },
    {
     "title": "Senior Jacket - Design & Production",
@@ -206,7 +217,8 @@ window.PROJECTS = [
     "meta": "Bangkok, Thailand · 2024",
     "imgs": [
      11
-    ]
+    ],
+    "tab": "Senior Jacket"
    },
    {
     "title": "Class of 2024 Graduation Trip",
@@ -219,7 +231,8 @@ window.PROJECTS = [
     "meta": "Bangkok, Thailand · 2024",
     "imgs": [
      12
-    ]
+    ],
+    "tab": "Class of 2024 Graduation Trip"
    },
    {
     "title": "ASB Basketball T-Shirt Design",
@@ -235,7 +248,8 @@ window.PROJECTS = [
      30,
      31,
      32
-    ]
+    ],
+    "tab": "ASB Basketball T-Shirt Design"
    }
   ],
   "images": [
@@ -405,7 +419,14 @@ window.PROJECTS = [
     1543
    ]
   ],
-  "intro_imgs": []
+  "intro_imgs": [],
+  "tally": [
+   [
+    "15+",
+    "school-wide events a year"
+   ]
+  ],
+  "tabs": "flip to an event"
  },
  {
   "id": "asb-extracurriculars",
@@ -507,7 +528,8 @@ window.PROJECTS = [
     1250
    ]
   ],
-  "intro_imgs": []
+  "intro_imgs": [],
+  "tabs": true
  },
  {
   "id": "atsa",
@@ -550,7 +572,8 @@ window.PROJECTS = [
       "label": "Explore the prototype",
       "url": "https://d345gxglf2wmtf.cloudfront.net/vcf/town"
      }
-    ]
+    ],
+    "tab": "Virtual Career Fair Website"
    },
    {
     "title": "Virtual Career Fair Campaign",
@@ -568,7 +591,8 @@ window.PROJECTS = [
      97,
      98,
      99
-    ]
+    ],
+    "tab": "Virtual Career Fair Campaign"
    },
    {
     "title": "2026–2027 Term Launch",
@@ -585,7 +609,8 @@ window.PROJECTS = [
      107,
      101,
      102
-    ]
+    ],
+    "tab": "2026–2027 Term Launch"
    },
    {
     "title": "Meet the 2026–2027 Board",
@@ -604,7 +629,8 @@ window.PROJECTS = [
      111,
      112,
      113
-    ]
+    ],
+    "tab": "Meet the 2026–2027 Board"
    },
    {
     "title": "LINE OA Rich Menu",
@@ -618,7 +644,8 @@ window.PROJECTS = [
     ],
     "imgs": [
      104
-    ]
+    ],
+    "tab": "LINE OA Rich Menu"
    },
    {
     "title": "Community Events & Updates",
@@ -634,7 +661,8 @@ window.PROJECTS = [
      105,
      106,
      103
-    ]
+    ],
+    "tab": "Community Events & Updates"
    },
    {
     "title": "ATSA EXPO 2026",
@@ -657,7 +685,8 @@ window.PROJECTS = [
      10,
      11,
      12
-    ]
+    ],
+    "tab": "ATSA EXPO 2026"
    },
    {
     "title": "University Booth Backdrops",
@@ -673,7 +702,8 @@ window.PROJECTS = [
      13,
      14,
      67
-    ]
+    ],
+    "tab": "University Booth Backdrops"
    },
    {
     "title": "Expo Brochure",
@@ -688,7 +718,8 @@ window.PROJECTS = [
      68,
      69
     ],
-    "canva": "brochure"
+    "canva": "brochure",
+    "tab": "Expo Brochure"
    },
    {
     "title": "Kiosk Screens",
@@ -709,7 +740,8 @@ window.PROJECTS = [
      76,
      77
     ],
-    "canva": "kiosk"
+    "canva": "kiosk",
+    "tab": "Kiosk Screens"
    },
    {
     "title": "LED Hall Screens",
@@ -732,7 +764,8 @@ window.PROJECTS = [
      86,
      87
     ],
-    "canva": "ledA"
+    "canva": "ledA",
+    "tab": "LED Hall Screens"
    },
    {
     "title": "What's New at ATSA EXPO",
@@ -750,7 +783,8 @@ window.PROJECTS = [
      18,
      19,
      20
-    ]
+    ],
+    "tab": "What's New at ATSA EXPO"
    },
    {
     "title": "Company Line Up",
@@ -765,7 +799,8 @@ window.PROJECTS = [
      88,
      89
     ],
-    "canva": "lineup"
+    "canva": "lineup",
+    "tab": "Company Line Up"
    },
    {
     "title": "Thank You, Team",
@@ -786,7 +821,8 @@ window.PROJECTS = [
      27,
      28,
      29
-    ]
+    ],
+    "tab": "Thank You, Team"
    },
    {
     "title": "Charity Run for Sarisa Scholarship",
@@ -804,7 +840,8 @@ window.PROJECTS = [
      "Social Media",
      "Graphic Design"
     ],
-    "meta": "July 2026"
+    "meta": "July 2026",
+    "tab": "Charity Run for Sarisa Scholarship"
    },
    {
     "title": "ATSA Prep",
@@ -831,7 +868,8 @@ window.PROJECTS = [
      "College Guidance",
      "Social Media"
     ],
-    "meta": "2025–2026"
+    "meta": "2025–2026",
+    "tab": "ATSA Prep"
    },
    {
     "title": "ATSA Career",
@@ -859,7 +897,8 @@ window.PROJECTS = [
      "Career Development",
      "Social Media"
     ],
-    "meta": "2025–2026"
+    "meta": "2025–2026",
+    "tab": "ATSA Career"
    }
   ],
   "images": [
@@ -1439,7 +1478,19 @@ window.PROJECTS = [
    1,
    2
   ],
-  "role": "Director of Marketing & Communications"
+  "role": "Director of Marketing & Communications",
+  "tally": [
+   [
+    "10+",
+    "booth backdrops for ATSA Expo"
+   ],
+   [
+    "3",
+    "platforms of content"
+   ]
+  ],
+  "highlight": "10+ large-format booth backdrops",
+  "tabs": "flip to a project"
  },
  {
   "id": "khanom-jeen-meung-khon",
@@ -1559,7 +1610,8 @@ window.PROJECTS = [
     "meta": "Bangkok, Thailand · 2023",
     "imgs": [
      16
-    ]
+    ],
+    "look": "stamp"
    }
   ],
   "images": [
@@ -1749,7 +1801,23 @@ window.PROJECTS = [
     1000
    ]
   ],
-  "intro_imgs": []
+  "intro_imgs": [],
+  "tally": [
+   [
+    "50",
+    "years the restaurant has run"
+   ],
+   [
+    "+50%",
+    "views from the new content"
+   ],
+   [
+    "12,700+",
+    "views in 60 days"
+   ]
+  ],
+  "highlight": "grew views by 50%",
+  "tabs": true
  },
  {
   "id": "fragrance-club",
@@ -1771,9 +1839,30 @@ window.PROJECTS = [
    "name": "The <i>Fragrance</i> Club",
    "sub": "My work for the club, by note",
    "notes": [
-    {"note": "Top notes", "what": "Logo, wordmark and monogram", "s": [0]},
-    {"note": "Heart", "what": "E-Board series, event posters and board photos", "s": [1, 2, 3]},
-    {"note": "Base", "what": "Involvement fair trifold and hoodie merch", "s": [4, 5]}
+    {
+     "note": "Top notes",
+     "what": "Logo, wordmark and monogram",
+     "s": [
+      0
+     ]
+    },
+    {
+     "note": "Heart",
+     "what": "E-Board series, event posters and board photos",
+     "s": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "note": "Base",
+     "what": "Involvement fair trifold and hoodie merch",
+     "s": [
+      4,
+      5
+     ]
+    }
    ],
    "hand": "what you see first, down to what lasts"
   },
@@ -2222,7 +2311,18 @@ window.PROJECTS = [
   "intro_imgs": [
    0
   ],
-  "role": "Founder & Brand Designer"
+  "role": "Founder & Brand Designer",
+  "tally": [
+   [
+    "20,000",
+    "THB in sales"
+   ],
+   [
+    "4",
+    "months from concept"
+   ]
+  ],
+  "highlight": "20,000 THB in sales within four months"
  },
  {
   "id": "asb-cultural-events",
@@ -2422,7 +2522,18 @@ window.PROJECTS = [
    0,
    1
   ],
-  "role": "PR Coordinator"
+  "role": "PR Coordinator",
+  "tally": [
+   [
+    "5+",
+    "bilingual press releases"
+   ],
+   [
+    "14",
+    "KOL partners vetted"
+   ]
+  ],
+  "highlight": "a live Coway crisis response"
  },
  {
   "id": "first-global-robotics",
@@ -2452,7 +2563,14 @@ window.PROJECTS = [
   "intro_imgs": [
    0,
    1
-  ]
+  ],
+  "tally": [
+   [
+    "36th",
+    "place in the world"
+   ]
+  ],
+  "highlight": "36th place globally"
  },
  {
   "id": "mine-soap",
@@ -2489,7 +2607,8 @@ window.PROJECTS = [
    0,
    1,
    2
-  ]
+  ],
+  "highlight": "used engagement data to refine the content strategy"
  },
  {
   "id": "engerra",
@@ -2513,7 +2632,14 @@ window.PROJECTS = [
   ],
   "intro_imgs": [
    0
-  ]
+  ],
+  "tally": [
+   [
+    "15+",
+    "handmade bags sold"
+   ]
+  ],
+  "highlight": "sold 15+ bags"
  },
  {
   "id": "syracuse-extracurricular",
@@ -2552,7 +2678,8 @@ window.PROJECTS = [
   "link": {
    "label": "See the post on LinkedIn",
    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7430214567873568770/"
-  }
+  },
+  "highlight": "Syracuse University staff shared the artwork with alumni, parents and students on LinkedIn"
  },
  {
   "id": "creel-house",
@@ -2583,7 +2710,32 @@ window.PROJECTS = [
   "intro_imgs": [
    0,
    1
-  ]
+  ],
+  "titleblock": {
+   "head": "Creel House",
+   "rows": [
+    [
+     "Subject",
+     "The Creel House from Stranger Things"
+    ],
+    [
+     "Style",
+     "Gothic Revival"
+    ],
+    [
+     "Sheets",
+     [
+      "Digital 3D model",
+      "Laser-cut replica, 1mm precision",
+      "Normal world and the Upside Down"
+     ]
+    ],
+    [
+     "Sources",
+     "Google Earth, production stills"
+    ]
+   ]
+  }
  },
  {
   "id": "buddha-stand",
@@ -2613,7 +2765,35 @@ window.PROJECTS = [
   "intro_imgs": [
    0,
    1
-  ]
+  ],
+  "titleblock": {
+   "head": "Buddha Stand",
+   "rows": [
+    [
+     "Client",
+     "OBA internship, solo project"
+    ],
+    [
+     "Roof",
+     "Thai high-pitched gable"
+    ],
+    [
+     "Material",
+     "Teak wood and glass"
+    ],
+    [
+     "Sheets",
+     [
+      "Technical drawings",
+      "Photoreal renderings"
+     ]
+    ],
+    [
+     "Time",
+     "One week"
+    ]
+   ]
+  }
  },
  {
   "id": "urban-flow",
@@ -2662,7 +2842,31 @@ window.PROJECTS = [
    2,
    3,
    4
-  ]
+  ],
+  "titleblock": {
+   "head": "Urban Flow",
+   "rows": [
+    [
+     "Site",
+     "201 W Fayette St, Syracuse"
+    ],
+    [
+     "Program",
+     "Gym, café, community space"
+    ],
+    [
+     "Sheets",
+     [
+      "Floor plans",
+      "Sections",
+      "Elevations",
+      "Axonometric",
+      "Climate analysis",
+      "3D renderings"
+     ]
+    ]
+   ]
+  }
  },
  {
   "id": "flw",
@@ -2736,7 +2940,36 @@ window.PROJECTS = [
    6,
    7,
    8
-  ]
+  ],
+  "titleblock": {
+   "head": "Herbert Jacobs House",
+   "rows": [
+    [
+     "Architect",
+     "Frank Lloyd Wright"
+    ],
+    [
+     "Style",
+     "Prairie Style"
+    ],
+    [
+     "Sheets",
+     [
+      "Measured floor plans",
+      "Elevations and sections",
+      "Axonometric and massing",
+      "3D renderings"
+     ]
+    ],
+    [
+     "Models",
+     [
+      "Cardboard study, original",
+      "Timber, redesign"
+     ]
+    ]
+   ]
+  }
  },
  {
   "id": "syracuse-architecture",
@@ -2762,7 +2995,8 @@ window.PROJECTS = [
      1,
      2,
      3
-    ]
+    ],
+    "tab": "ARC 107"
    },
    {
     "title": "The Evolving of Architectural Philosophies",
@@ -2789,7 +3023,8 @@ window.PROJECTS = [
       "The architectural parallels between the Carnegie Library and the Parthenon, as well as Crouse College and the Great Ziggurat of Ur, demonstrate how ancient design principles continue to shape modern institutions. The classical features of the Carnegie Library reinforce ideals of knowledge and civic virtue, while the monumental form of Crouse College mirrors the ziggurat’s assertion of power and permanence. By drawing from ancient precedents, the institutional buildings communicate authority, stability, and cultural significance allowing Syracuse University’s campus to bridge the past and present through architecture.",
       "Bibliography: Ingersoll, Richard. World Architecture: A Cross-Cultural History. 2nd ed. Oxford University Press, 2019. Mascorella, Anna. ARC 133: Introduction to the History of Architecture I, class lectures, Syracuse University, Syracuse, NY, January–February 2025."
      ]
-    }
+    },
+    "tab": "The Evolving of Architectural Philosophies"
    },
    {
     "text": "Comparative analysis of Louis Kahn's Phillips Exeter Academy Library (1972) and Rem Koolhaas's Seattle Central Library (2004), examining how library architecture evolved from monumental, hierarchical spaces to flexible, community-centered hubs. Explored how material philosophy, spatial organization, and social values shape architectural identity across two distinct eras.",
@@ -2817,7 +3052,8 @@ window.PROJECTS = [
       "For different reasons, both libraries have become internationally recognized symbols. The Seattle Public Library is recognized for its creative, technological design, whereas the Exeter Library is praised for its classic, monumental architecture. Koolhaas designed the Seattle Public Library intending to make the library an image of Seattle's goal to lead the nation in trade and technology. In contrast, Kahn's Exeter Library places an extreme value on tangibleness, natural light, and solidity of construction. The layout encourages serene reflection, with quiet areas ideal for focused research and reflection. The library's expansive circular apertures and discrete sections emphasize the importance of showcasing and safeguarding books.",
       "This essay illustrates how library design has evolved throughout the period by analyzing the architectural philosophy and sociological aspects of the Exeter Library and the Seattle Public Library. The static spaces have transformed into dynamic and vibrant community-centered hubs. This change underscores the value of adaptability, inclusivity, and engagement among users in modern public architecture and illustrates more significant social and technological shifts. Kahn's Exeter Library illustrates modernist principles, emphasizing monumental and peaceful spaces in juxtaposition with OMA's Seattle Public Library, characterized by deconstructivism, adaptability, and urban engagement. Despite these distinctions, both libraries serve as significant landmarks in the fields of culture and learning that will ultimately strengthen the users' experiences and add distinctive qualities to their local communities. Architecture is not just about creating spaces; it is about shaping experiences that reflect society's values and evolution; therefore, both libraries are more than buildings. They show importance by symbolizing how architecture can engage with the past and the future."
      ]
-    }
+    },
+    "tab": "Exeter vs. Seattle Public Library"
    },
    {
     "title": "Rwanda Institute for Conservation Agriculture",
@@ -2831,7 +3067,8 @@ window.PROJECTS = [
     "kicker": "Climate Analysis",
     "imgs": [
      4
-    ]
+    ],
+    "tab": "Rwanda Institute for Conservation Agriculture"
    },
    {
     "text": "Climate analysis study of David Adjaye's National Museum of African American History and Culture (2016), examining how the copper corona facade, solar panels, and water fountain entrance create a climate-responsive building in Washington D.C.'s temperate zone.",
@@ -2845,7 +3082,8 @@ window.PROJECTS = [
     "kicker": "Climate Analysis",
     "imgs": [
      5
-    ]
+    ],
+    "tab": "National Museum of African American History and Culture"
    }
   ],
   "images": [
@@ -2880,7 +3118,8 @@ window.PROJECTS = [
     1150
    ]
   ],
-  "intro_imgs": []
+  "intro_imgs": [],
+  "tabs": true
  },
  {
   "id": "notre-dame-buttress",
@@ -2904,7 +3143,24 @@ window.PROJECTS = [
   ],
   "intro_imgs": [
    0
-  ]
+  ],
+  "titleblock": {
+   "head": "Flying Buttress Study",
+   "rows": [
+    [
+     "Subject",
+     "Notre Dame flying buttresses"
+    ],
+    [
+     "Type",
+     "Self-initiated 3D study"
+    ],
+    [
+     "Question",
+     "How wall weight reaches the piers"
+    ]
+   ]
+  }
  },
  {
   "id": "kings-college-parking",
@@ -2928,7 +3184,28 @@ window.PROJECTS = [
   ],
   "intro_imgs": [
    0
-  ]
+  ],
+  "titleblock": {
+   "head": "Parking Expansion",
+   "rows": [
+    [
+     "Client",
+     "King's College Bangkok"
+    ],
+    [
+     "Area",
+     "3,000 sq.m"
+    ],
+    [
+     "Adds",
+     "100 cars"
+    ],
+    [
+     "Tool",
+     "AutoCAD, first live brief"
+    ]
+   ]
+  }
  },
  {
   "id": "veranda-resort",
@@ -2953,7 +3230,28 @@ window.PROJECTS = [
   ],
   "intro_imgs": [
    0
-  ]
+  ],
+  "titleblock": {
+   "head": "Veranda Resort",
+   "rows": [
+    [
+     "Site",
+     "Phuket, 20 rai"
+    ],
+    [
+     "Sheets",
+     [
+      "Decorative screen",
+      "Spiral staircase model",
+      "Condo unit visuals"
+     ]
+    ],
+    [
+     "Tool",
+     "AutoCAD linework to 3D"
+    ]
+   ]
+  }
  },
  {
   "id": "digital-camera",
@@ -3105,7 +3403,8 @@ window.PROJECTS = [
      91,
      92
     ],
-    "scroll": true
+    "scroll": true,
+    "look": "contact"
    }
   ],
   "images": [
@@ -3618,7 +3917,8 @@ window.PROJECTS = [
    39,
    40
   ],
-  "layout": "scroll"
+  "layout": "scroll",
+  "look": "contact"
  },
  {
   "id": "analog-research",
@@ -3710,7 +4010,8 @@ window.PROJECTS = [
    10,
    11,
    12
-  ]
+  ],
+  "look": "contact"
  },
  {
   "id": "linda-mccartney",
@@ -3784,7 +4085,8 @@ window.PROJECTS = [
    7,
    8,
    9
-  ]
+  ],
+  "look": "polaroid"
  },
  {
   "id": "mindfulness-camp",
@@ -3933,6 +4235,12 @@ window.PROJECTS = [
   ],
   "intro_imgs": [
    0
+  ],
+  "tally": [
+   [
+    "18",
+    "school directors guided"
+   ]
   ]
  },
  {
@@ -4136,7 +4444,18 @@ window.PROJECTS = [
   ],
   "intro_imgs": [
    0
-  ]
+  ],
+  "tally": [
+   [
+    "300+",
+    "libraries in Thailand"
+   ],
+   [
+    "5",
+    "senses the book teaches"
+   ]
+  ],
+  "highlight": "distributed across 300+ libraries in Thailand"
  },
  {
   "id": "prl-214",
@@ -4163,7 +4482,8 @@ window.PROJECTS = [
     ],
     "imgs": [
      0
-    ]
+    ],
+    "look": "sheet"
    },
    {
     "kicker": "02",
@@ -4177,7 +4497,8 @@ window.PROJECTS = [
     "imgs": [
      1,
      2
-    ]
+    ],
+    "look": "sheet"
    },
    {
     "kicker": "03",
@@ -4190,7 +4511,8 @@ window.PROJECTS = [
     ],
     "imgs": [
      3
-    ]
+    ],
+    "look": "sheet"
    },
    {
     "kicker": "04",
@@ -4203,7 +4525,8 @@ window.PROJECTS = [
     ],
     "imgs": [
      4
-    ]
+    ],
+    "look": "sheet"
    },
    {
     "kicker": "05",
@@ -4217,7 +4540,8 @@ window.PROJECTS = [
     ],
     "imgs": [
      5
-    ]
+    ],
+    "look": "sheet"
    },
    {
     "kicker": "06",
@@ -4238,7 +4562,8 @@ window.PROJECTS = [
      10,
      11,
      12
-    ]
+    ],
+    "look": "sheet"
    },
    {
     "kicker": "07",
@@ -4254,7 +4579,8 @@ window.PROJECTS = [
      14,
      15,
      16
-    ]
+    ],
+    "look": "sheet"
    },
    {
     "kicker": "08",
@@ -4268,7 +4594,8 @@ window.PROJECTS = [
     ],
     "imgs": [
      13
-    ]
+    ],
+    "look": "sheet"
    }
   ],
   "images": [
@@ -4357,7 +4684,8 @@ window.PROJECTS = [
     1082,
     1400
    ]
-  ]
+  ],
+  "tabs": "flip to a piece"
  },
  {
   "id": "vis-207",
@@ -4386,7 +4714,8 @@ window.PROJECTS = [
     "imgs": [
      1,
      0
-    ]
+    ],
+    "tab": "Résumé + Logotype"
    },
    {
     "kicker": "Project 02",
@@ -4413,7 +4742,8 @@ window.PROJECTS = [
       864,
       1080
      ]
-    ]
+    ],
+    "tab": "Social Design"
    },
    {
     "kicker": "Project 03",
@@ -4463,7 +4793,8 @@ window.PROJECTS = [
       "img": "images/w/vis-207/03-link-site.jpg",
       "alt": "The live Khanom Jeen Meung Khon scroll story home screen"
      }
-    ]
+    ],
+    "tab": "Scroll Story"
    },
    {
     "kicker": "Project 04",
@@ -4479,7 +4810,8 @@ window.PROJECTS = [
      13,
      14,
      15
-    ]
+    ],
+    "tab": "Portfolio UI"
    }
   ],
   "images": [
@@ -4564,6 +4896,7 @@ window.PROJECTS = [
     900
    ]
   ],
-  "intro_imgs": []
+  "intro_imgs": [],
+  "tabs": "flip to a project"
  }
 ];

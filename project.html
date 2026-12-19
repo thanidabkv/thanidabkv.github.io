@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500;1,700&family=Hanken+Grotesk:wght@400;500;600&family=Nanum+Pen+Script&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500;1,700&family=Hanken+Grotesk:wght@400;500;600&family=Architects+Daughter&family=Nanum+Pen+Script&display=swap">
 <style>
 /* no single words left hanging on the last line */
 body{text-wrap:pretty;text-wrap-style:pretty}
@@ -168,6 +168,71 @@ h1{grid-column:1/span 9;margin:12px 0 0;font-family:var(--display);font-weight:4
 .spec .hand{display:block;margin:14px 0 0 18px;font-family:"Nanum Pen Script",cursive;font-size:1.6rem;line-height:1;color:var(--celadon);transform:rotate(-1.5deg)}
 @media (max-width:900px){.spec{grid-column:1/-1}}
 @media (max-width:420px){.spec .lab{padding:22px 18px 16px}.spec li a{grid-template-columns:minmax(0,1fr) auto}.spec .n{grid-column:1/-1}}
+/* ---------- Hand-made add-ons. A project switches each one on from its entry in projects.js. ---------- */
+:root{--scrib:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M3 12C42 5 84 15 122 9S180 6 197 10' fill='none' stroke='%233D6A58' stroke-width='3.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M14 16C66 11 132 16 188 12' fill='none' stroke='%233D6A58' stroke-width='1.8' stroke-linecap='round' opacity='.55' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")}
+:root{--hand:"Nanum Pen Script","Bradley Hand",cursive;--arch:"Architects Daughter","Bradley Hand",cursive;--film-y:#D9A441;--grease:#E8513B}
+
+/* Title block: the corner box of an architecture drawing sheet. Graph paper, ink rules, draftsman lettering. */
+.tblock{position:relative;margin-top:10px;max-width:460px;color:#141B18;background:#F7F8F4;
+  background-image:linear-gradient(rgba(61,106,88,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(61,106,88,.13) 1px,transparent 1px);background-size:14px 14px;
+  border:1.5px solid #141B18;font-family:var(--arch)}
+.tblock .tb-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-bottom:1.5px solid #141B18;font:600 .66rem var(--body);letter-spacing:.16em;text-transform:uppercase}
+.tblock dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr)}
+.tblock dt,.tblock dd{margin:0;padding:7px 12px;border-bottom:1px solid rgba(20,27,24,.35)}
+.tblock dt{font:600 .62rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:#3D6A58;border-right:1px solid rgba(20,27,24,.35);padding-top:10px}
+.tblock dd{font-size:.98rem;line-height:1.35}
+.tblock dd ol{margin:0;padding:0;list-style:none;counter-reset:sh}
+.tblock dd li{counter-increment:sh}
+.tblock dd li::before{content:counter(sh,decimal-leading-zero) "  ";color:#3D6A58;font-size:.82em}
+.tblock .tb-f{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 12px;font:500 .72rem var(--body);color:#58655F}
+.tblock .north{width:30px;height:30px;flex:none}
+
+/* Number tally: real figures from the write-up count up once, when they come into view. */
+.tally{display:flex;flex-wrap:wrap;gap:18px 30px;margin:8px 0 2px;padding:0;list-style:none}
+.tally li{display:grid;gap:2px;min-width:0}
+.tally b{font:400 clamp(2rem,3.4vw,2.8rem)/1 var(--display);color:var(--ink);font-variant-numeric:lining-nums tabular-nums;
+  background:var(--scrib) left 100%/100% .28em no-repeat;padding-bottom:.14em;justify-self:start}
+.tally span{font-size:.8rem;color:var(--muted);max-width:16ch;line-height:1.35}
+
+/* Folder tabs: an index of the sections; each tab jumps to its section. */
+.tabsx{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 4px;align-items:flex-end}
+.tabsx a{position:relative;font:500 .78rem var(--body);text-decoration:none;color:var(--ink);padding:7px 14px 6px;
+  background:var(--paper-2);border:1px solid var(--line);border-bottom-color:transparent;border-radius:9px 9px 0 0;transition:background .2s,transform .2s}
+.tabsx a::after{content:"";position:absolute;left:-1px;right:-1px;bottom:-1px;height:1px;background:var(--line)}
+.tabsx a:nth-child(3n+1){background:color-mix(in srgb,var(--glaze) 45%,var(--paper))}
+.tabsx a:nth-child(3n+2){background:color-mix(in srgb,var(--paper-2) 70%,#fff)}
+.tabsx a:hover,.tabsx a:focus-visible{transform:translateY(-3px);background:var(--ink);color:var(--paper)}
+.tabsx-l{display:block;margin-top:12px;font-family:var(--hand);font-size:1.45rem;line-height:1;color:var(--celadon)}
+
+/* Highlighter: one key line in the write-up gets a marker swipe when it comes into view. */
+mark.hl{color:inherit;background:linear-gradient(100deg,transparent 0 .2em,color-mix(in srgb,var(--glaze) 75%,transparent) .4em calc(100% - .3em),transparent) 0 70%/0% 62% no-repeat;transition:background-size .6s cubic-bezier(.3,.7,.2,1);padding:0 .08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+mark.hl.on{background-size:100% 62%}
+
+/* Photo looks, set per section with "look". */
+.look-stamp .pic{--r:5px;background:#fff;padding:12px;
+  -webkit-mask:radial-gradient(var(--r) at var(--r) var(--r),#0000 97%,#000) calc(-1*var(--r)) calc(-1*var(--r))/calc(2.6*var(--r)) calc(2.6*var(--r)) round,linear-gradient(#000 0 0) center/calc(100% - 2*var(--r)) calc(100% - 2*var(--r)) no-repeat;
+  mask:radial-gradient(var(--r) at var(--r) var(--r),#0000 97%,#000) calc(-1*var(--r)) calc(-1*var(--r))/calc(2.6*var(--r)) calc(2.6*var(--r)) round,linear-gradient(#000 0 0) center/calc(100% - 2*var(--r)) calc(100% - 2*var(--r)) no-repeat;
+  filter:drop-shadow(0 2px 3px rgba(20,27,24,.18));transform:rotate(-.6deg)}
+.look-stamp .pic:hover img{transform:none}
+.look-polaroid .pic{background:#fff;padding:10px 10px 40px;box-shadow:0 1px 2px rgba(20,27,24,.12),0 10px 20px -12px rgba(20,27,24,.45);transition:transform .3s}
+.look-polaroid .pics .pic{transform:rotate(var(--r,0deg))}
+.look-polaroid .col:nth-child(odd) .pic:nth-child(odd),.look-polaroid .pics.two .pic:first-child{--r:-1.6deg}
+.look-polaroid .col:nth-child(even) .pic:nth-child(even),.look-polaroid .pics.two .pic:last-child{--r:1.3deg}
+.look-polaroid .pic:hover{transform:rotate(0) translateY(-4px)}
+.look-polaroid .pic:hover img{transform:none}
+.look-sheet .pic{background:#fff;padding:12px;border:1px solid var(--line);box-shadow:0 1px 1px rgba(20,27,24,.06),3px 4px 0 -1px #fff,3px 4px 0 0 var(--line),0 14px 22px -16px rgba(20,27,24,.5)}
+.look-contact .pics-wrap,.look-contact>.pics,.look-contact .scroll-col{background-color:#17110D;padding:16px 24px 26px;border-radius:2px;counter-reset:fr;
+  background-image:repeating-linear-gradient(180deg,transparent 0 9px,rgba(237,239,234,.22) 9px 17px,transparent 17px 26px),repeating-linear-gradient(180deg,transparent 0 9px,rgba(237,239,234,.22) 9px 17px,transparent 17px 26px);
+  background-size:7px 100%,7px 100%;background-position:8px 0,calc(100% - 8px) 0;background-repeat:no-repeat}
+.look-contact .pic{position:relative;background:#000;counter-increment:fr;overflow:visible}
+.look-contact .pic::after{content:counter(fr) "A";position:absolute;left:4px;bottom:-15px;font:600 .62rem var(--body);letter-spacing:.08em;color:var(--film-y)}
+.look-contact .pics .pic,.look-contact .scroll-col .pic{margin-bottom:12px}
+.look-contact .pic:hover img{transform:none}
+.look-contact .pic:focus-visible,.look-contact .pic:hover{outline:2px solid var(--grease);outline-offset:3px;border-radius:40%/30%}
+.look-contact .show-all{background:var(--film-y);border-color:var(--film-y);color:#17110D}
+
+@media (max-width:900px){.tblock{max-width:none}}
+@media (prefers-reduced-motion:reduce){mark.hl{background-size:100% 62%}}
 .tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
 .tags li{font-size:.8rem;padding:4px 11px;border:1px solid var(--line);border-radius:999px}
 .count{font-size:.8rem;color:var(--muted)}
@@ -272,7 +337,7 @@ h1{grid-column:1/span 9;margin:12px 0 0;font-family:var(--display);font-weight:4
   <div class="c" id="lb-c"></div>
 </div>
 
-<script src="projects.js?v=20261219a"></script>
+<script src="projects.js?v=20261219b"></script>
 <script>
 (function(){
   var P = window.PROJECTS || [];
@@ -331,18 +396,34 @@ h1{grid-column:1/span 9;margin:12px 0 0;font-family:var(--display);font-weight:4
       return '<div class="pics many">'+top+'<div class="cols" style="--n:'+n+'">'+cols.map(function(c){return '<div class="col">'+c.join('')+'</div>'}).join('')+'</div></div>';
     }
     var flip = false;
+    // wraps the first match of a phrase in a highlighter mark
+    function hl(t, ph){ if(!ph) return t; var k = t.indexOf(esc(ph)); return k < 0 ? t : t.slice(0,k)+'<mark class="hl">'+esc(ph)+'</mark>'+t.slice(k+esc(ph).length); }
+    // add-ons drawn under the Overview text
+    function extras(p){
+      var x = '';
+      if(p.tally) x += '<ul class="tally">'+p.tally.map(function(t){ return '<li><b data-n="'+esc(t[0])+'">'+esc(t[0])+'</b><span>'+esc(t[1])+'</span></li>'; }).join('')+'</ul>';
+      if(p.titleblock){ var tb = p.titleblock;
+        x += '<div class="tblock"><div class="tb-h"><span>'+esc(tb.head || 'Title block')+'</span><span>Scale: NTS</span></div><dl>'+
+          tb.rows.map(function(r){ return '<dt>'+esc(r[0])+'</dt><dd>'+(Array.isArray(r[1]) ? '<ol>'+r[1].map(function(v){return '<li>'+esc(v)+'</li>'}).join('')+'</ol>' : esc(r[1]))+'</dd>'; }).join('')+
+          '<dt>Drawn by</dt><dd>Thanida Boonkangvan</dd></dl><div class="tb-f"><span>'+esc(p.year || '')+(place(p.meta) ? ' · '+esc(place(p.meta)) : '')+'</span>'+
+          '<svg class="north" viewBox="0 0 40 40" aria-label="North arrow"><circle cx="20" cy="22" r="13" fill="none" stroke="#141B18" stroke-width="1.2"/><path d="M20 6 L26 30 L20 25 L14 30 Z" fill="#141B18"/><path d="M20 6 L20 25 L14 30 Z" fill="#F7F8F4" stroke="#141B18" stroke-width="1"/><text x="20" y="5" font-size="6" text-anchor="middle" font-family="Hanken Grotesk,Arial" font-weight="600" fill="#141B18">N</text></svg></div></div>';
+      }
+      if(p.tabs && (p.sections || []).length > 2) x += '<span class="tabsx-l">'+esc(p.tabs === true ? 'flip to a section' : p.tabs)+'</span><nav class="tabsx" aria-label="Sections">'+p.sections.map(function(sc,k){ return '<a href="#s-'+k+'" data-jump="s-'+k+'">'+esc(sc.tab || sc.title)+'</a>'; }).join('')+'</nav>';
+      return x;
+    }
     function story(o){
       var list = o.imgs || [], vids = o.videos || [], media = list.length + vids.length + (o.embeds || []).length + (o.spec ? 1 : 0);
       var wide = !vids.length && list.length === 1 && imgs[list[0]][1] > imgs[list[0]][2]*1.9;
       var em0 = (o.embeds || []).length && !list.length;
-      var cls = 'story' + (media ? '' : ' solo') + (list.length >= 3 || em0 ? ' many' : '') + (wide ? ' wide' : (media && flip && !em0 ? ' flip' : ''));
+      var cls = 'story' + (o.look ? ' look-'+o.look : '') + (media ? '' : ' solo') + (list.length >= 3 || em0 ? ' many' : '') + (wide ? ' wide' : (media && flip && !em0 ? ' flip' : ''));
       if(media && !wide && !em0) flip = !flip;
       var c = '';
       if(o.kicker) c += '<span class="kicker">'+esc(o.kicker)+'</span>';
       if(o.title) c += '<h2>'+esc(o.title)+'</h2>';
       if(o.meta) c += '<span class="small">'+esc(o.meta)+'</span>';
-      if(o.text) c += '<p'+(o.big?' class="big"':'')+'>'+esc(o.text)+'</p>';
+      if(o.text) c += '<p'+(o.big?' class="big"':'')+'>'+hl(esc(o.text), o.hl)+'</p>';
       c += tags(o.tags);
+      if(o.extra) c += o.extra;
       var ls = o.links || (o.link ? [o.link] : []), pg = ls.filter(function(l){return l.img});
       ls.forEach(function(l){ if(!l.img) c += '<a class="ext" href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.label)+' ↗</a>'; });
       if(pg.length) c += '<div class="pages">'+pg.map(function(l){ return '<a class="page" href="'+esc(l.url)+'" target="_blank" rel="noopener"><span class="sheet"><img loading="lazy" src="'+esc(l.img)+'" alt="'+esc(l.alt||l.label)+'" width="1200" height="750"></span><span class="lbl">'+esc(l.label)+' ↗</span></a>'; }).join('')+'</div>';
@@ -351,7 +432,7 @@ h1{grid-column:1/span 9;margin:12px 0 0;font-family:var(--display);font-weight:4
       var LIMIT = 8, body;
       if(o.spec) return '<section class="'+cls+'"><div class="copy">'+c+'</div>'+specimen(o.spec)+'</section>';
       // long-scroll layout: every photo in one column, the text pinned beside it
-      if(o.scroll) return '<section class="story scroll"><div class="copy">'+c+'</div><div class="scroll-col">'+list.map(function(i){return pic(i)}).join('')+'</div></section>';
+      if(o.scroll) return '<section class="story scroll'+(o.look ? ' look-'+o.look : '')+'"><div class="copy">'+c+'</div><div class="scroll-col">'+list.map(function(i){return pic(i)}).join('')+'</div></section>';
       if(list.length > LIMIT + 2){
         body = '<div class="pics-wrap">'+pics(list.slice(0, LIMIT))+'<div class="pics-more" hidden>'+pics(list.slice(LIMIT))+'</div><button type="button" class="show-all" data-more="Show all '+list.length+' photos">Show all '+list.length+' photos</button></div>';
       } else if(o.side && list.length > 1){
@@ -385,21 +466,22 @@ h1{grid-column:1/span 9;margin:12px 0 0;font-family:var(--display);font-weight:4
     var intro = (p.intro_imgs || []).slice();
     var hasSections = p.sections && p.sections.length;
     if(p.layout === 'scroll'){
-      h += story({kicker:'Overview', text:p.summary, big:true, tags:p.tags, imgs:intro, link:p.link, scroll:true});
+      h += story({kicker:'Overview', text:p.summary, big:true, tags:p.tags, imgs:intro, link:p.link, scroll:true, extra:extras(p), hl:p.highlight, look:p.look});
       intro = []; p = Object.assign({}, p, {summary:''});
     }
     if(!hasSections && intro.length){
       var li = intro.shift();
       h += '<figure class="lead" data-i="'+li+'"><img src="'+imgs[li][0]+'" width="'+imgs[li][1]+'" height="'+imgs[li][2]+'" alt="'+esc(p.title)+', image '+(li+1)+'"></figure>';
     }
-    if(p.summary || intro.length){
-      h += story({kicker:'Overview', text:p.summary, big:true, tags:p.tags, imgs:intro, link:p.link, spec:p.specimen});
+    if(p.summary || intro.length || p.tabs || p.tally || p.titleblock){
+      h += story({kicker:'Overview', text:p.summary, big:true, tags:p.tags, imgs:intro, link:p.link, spec:p.specimen, extra:extras(p), hl:p.highlight, look:p.look});
     }
     (p.sections || []).forEach(function(sec, k){ h += story(Object.assign({sid:'s-'+k}, sec)); });
     h += '<nav class="pager" aria-label="More projects"><a class="prev" href="project.html#'+prev.id+'"><span class="small">← Previous</span><strong>'+esc(prev.title)+'</strong></a><a class="next" href="project.html#'+next.id+'"><span class="small">Next →</span><strong>'+esc(next.title)+'</strong></a></nav>';
     h += '<div class="foot small"><a href="portfolio.html#archive">← Back to the archive</a></div>';
     page.innerHTML = h;
     if(typeof watchDesk === 'function') watchDesk();
+    if(typeof wake === 'function') wake();
     scrollTo(0,0);
   }
 
@@ -412,6 +494,18 @@ h1{grid-column:1/span 9;margin:12px 0 0;font-family:var(--display);font-weight:4
   var ro = 'ResizeObserver' in window ? new ResizeObserver(fitDesk) : null;
   function watchDesk(){ if(ro){ ro.disconnect(); page.querySelectorAll('.proto .stage').forEach(function(st){ ro.observe(st); }); } fitDesk(); }
   addEventListener('resize', fitDesk);
+  // tallies count up and highlighters swipe in, once, as they reach the screen (0.6s; instant with reduced motion)
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function count(b){
+    var raw = b.dataset.n, m = raw.match(/[\d,.]+/); if(!m || still) return;
+    var end = parseFloat(m[0].replace(/,/g,'')), dec = (m[0].split('.')[1]||'').length, t0 = null;
+    function fmt(v){ return raw.replace(m[0], v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec})); }
+    function step(t){ if(!t0) t0 = t; var k = Math.min(1,(t-t0)/600), e = 1-Math.pow(1-k,3); b.textContent = fmt(end*e); if(k<1) requestAnimationFrame(step); else b.textContent = raw; }
+    b.textContent = fmt(0); requestAnimationFrame(step);
+  }
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting) return; io.unobserve(e.target);
+    if(e.target.matches('mark.hl')) e.target.classList.add('on'); else count(e.target); }); },{threshold:.6}) : null;
+  function wake(){ page.querySelectorAll('.tally b[data-n], mark.hl').forEach(function(el){ if(io) io.observe(el); else el.classList.add('on'); }); }
   page.addEventListener('click',function(e){var tb=e.target.closest('.proto .tabs button'); if(tb){var f=tb.closest('.proto'), fr=f.querySelector('iframe'), a=f.querySelector('figcaption a'); f.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-selected', x===tb?'true':'false')}); if(fr.getAttribute('src')!==tb.dataset.src){fr.src=tb.dataset.src; fr.title=tb.dataset.title;} fr.classList.toggle('desk', !!tb.dataset.desk); fitDesk(); a.href=tb.dataset.url; a.textContent=tb.dataset.open+' ↗'; return;} var jp=e.target.closest('[data-jump]'); if(jp){e.preventDefault(); var to=document.getElementById(jp.dataset.jump); if(to) to.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth', block:'start'}); return;} if(e.target.closest('.to-top')){window.scrollTo({top:0,behavior:'smooth'});return;} var b=e.target.closest('.show-all'); if(b){var m=b.previousElementSibling; m.hidden=!m.hidden; b.textContent=m.hidden?b.dataset.more:'Show fewer ↑'; if(m.hidden) b.closest('section').scrollIntoView({block:'start'}); return;} var t=e.target.closest('[data-i]'); if(t) show(+t.dataset.i)});
   document.getElementById('lb-x').onclick=hide;
   document.getElementById('lb-p').onclick=function(){show(cur-1)};
