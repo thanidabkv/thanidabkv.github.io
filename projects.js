@@ -2,534 +2,965 @@
 // images: [path, width, height]. sections[].imgs and intro_imgs are indexes into images.
 window.PROJECTS = [
  {
-  "id": "student-council",
-  "title": "President, Student Council '24",
+  "id": "vivaldi-pr",
+  "title": "Vivaldi Public Relations",
   "category": "Brand Work",
-  "summary": "Served as Student Council President and Class of 2024 representative, directing 15+ school-wide events annually, managing social media, and designing all promotional materials.",
+  "summary": "Drafted 5+ bilingual Thai/English press releases for Hyundai Santa Fe, RAVA Beach Club and a live Coway crisis response. Represented the agency on-site at the Hyundai Santa Fe launch managing VIP relations, and vetted 14 KOL partners for Vimut Hospital's HPV vaccine campaign on audience and brand fit. My Vimut coverage report tracked 54 clips, 130M potential reach and THB 15.8M in PR value.",
   "tags": [
-   "Leadership",
-   "Event Direction",
-   "Brand Management",
-   "Social Media"
+   "PR Strategy",
+   "Bilingual Campaigns",
+   "KOL Management"
   ],
-  "meta": "Bangkok, Thailand · 2022–2024",
-  "year": "2022–2024",
+  "meta": "Bangkok, Thailand · June–July 2025",
+  "year": "2025",
   "sections": [
    {
-    "title": "Student Council Instagram & Social Media",
-    "text": "Managed Student Council's social media presence for two years, creating content that documented events, promoted activities, and built community connections across the school.",
-    "tags": [
-     "Social Media",
-     "Content Creation",
-     "Brand Voice"
+    "title": "realme × Budweiser: After Hours",
+    "kicker": "From Canva · 9 slides",
+    "text": "The full campaign concept deck for the realme 15 Series × Budweiser launch, from the Pre-PR mystery boxes sent to KOLs, to the After Dark night-market event, to the Post-PR regional bar pop-ups.",
+    "tags": [],
+    "meta": "",
+    "imgs": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
     ],
-    "meta": "Bangkok, Thailand · 2022–2024",
+    "canva": "realme"
+   }
+  ],
+  "images": [
+   [
+    "images/w/pr/01.jpg",
+    1600,
+    911
+   ],
+   [
+    "images/w/pr/02.jpg",
+    1600,
+    1200
+   ],
+   [
+    "images/canva/realme/01.jpg",
+    1920,
+    1080
+   ],
+   [
+    "images/canva/realme/02.jpg",
+    1920,
+    1080
+   ],
+   [
+    "images/canva/realme/03.jpg",
+    1920,
+    1080
+   ],
+   [
+    "images/canva/realme/04.jpg",
+    1920,
+    1080
+   ],
+   [
+    "images/canva/realme/05.jpg",
+    1920,
+    1080
+   ],
+   [
+    "images/canva/realme/06.jpg",
+    1920,
+    1080
+   ],
+   [
+    "images/canva/realme/07.jpg",
+    1920,
+    1080
+   ],
+   [
+    "images/canva/realme/08.jpg",
+    1920,
+    1080
+   ],
+   [
+    "images/canva/realme/09.jpg",
+    1920,
+    1080
+   ]
+  ],
+  "intro_imgs": [
+   0,
+   1
+  ],
+  "role": "PR Coordinator",
+  "tally": [
+   [
+    "54",
+    "media clips tracked"
+   ],
+   [
+    "130M",
+    "potential reach"
+   ],
+   [
+    "THB 15.8M",
+    "PR value"
+   ]
+  ],
+  "highlight": "a live Coway crisis response"
+ },
+ {
+  "id": "fragrance-club",
+  "title": "The Fragrance Club",
+  "category": "Brand Work",
+  "role": "Graphic Designer & Photographer",
+  "summary": "Sole graphic designer and photographer from November 2025 to December 2026 for Syracuse University's Fragrance Club. I redesigned the logo and built a warm, editorial identity, then made every poster, post, team graphic, hoodie and the involvement fair trifold. The content reached 3.5K accounts and 20K+ views in 90 days, and first-week posts hit 20K+ views against a 300-view baseline, a 65× lift. I also reached out to niche houses for PR kits: Noyz, Zoologist, Maison Millais, Pearfat and Sucreabeille sent them.",
+  "tags": [
+   "Brand Identity",
+   "Graphic Design",
+   "Photography",
+   "Merchandise Design"
+  ],
+  "meta": "Syracuse, NY · Nov 2025–Dec 2026",
+  "year": "2025–2026",
+  "specimen": {
+   "label": "Formula card",
+   "where": "Syracuse, NY",
+   "name": "The <i>Fragrance</i> Club",
+   "sub": "My work for the club, by note",
+   "notes": [
+    {
+     "note": "Top notes",
+     "what": "Logo, wordmark and monogram",
+     "s": [
+      0
+     ]
+    },
+    {
+     "note": "Heart",
+     "what": "E-Board series, event posters and board photos",
+     "s": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "note": "Base",
+     "what": "Involvement fair trifold and hoodie merch",
+     "s": [
+      4,
+      5
+     ]
+    }
+   ],
+   "hand": "what you see first, down to what lasts"
+  },
+  "sections": [
+   {
+    "title": "Brand Identity",
+    "kicker": "Logo & Visual System",
+    "text": "Redesigned the club's logo and built a warm, editorial visual identity: wordmark, monogram and logo variations used across every post.",
+    "tags": [
+     "Brand Identity",
+     "Logo Design"
+    ],
+    "meta": "",
     "imgs": [
      0,
-     14,
-     15,
+     1,
+     2,
+     3,
+     11
+    ]
+   },
+   {
+    "title": "The Board",
+    "kicker": "Team Photography",
+    "text": "Board and team photos used to introduce the club's leadership.",
+    "tags": [
+     "Photography"
+    ],
+    "meta": "",
+    "imgs": [
+     4,
+     7,
+     8
+    ]
+   },
+   {
+    "title": "Meet the E-Board",
+    "kicker": "Social Media · Team Introductions",
+    "text": "A team introduction series presenting each board member and their role, styled as scrapbook pages with perfume bottles and pressed flowers.",
+    "tags": [
+     "Social Media",
+     "Content Design"
+    ],
+    "meta": "",
+    "imgs": [
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37
+    ]
+   },
+   {
+    "title": "Events & Workshops",
+    "kicker": "Social Media · Event Promotion",
+    "text": "Promotional posters for the club's general body meetings, perfume blending and making workshops, collaborations, giveaways and the involvement fair.",
+    "tags": [
+     "Event Promotion",
+     "Graphic Design"
+    ],
+    "meta": "",
+    "imgs": [
+     10,
+     12,
      16,
      17,
      18,
      19,
      20,
      21,
+     27
+    ]
+   },
+   {
+    "title": "Recruitment & Involvement Fair",
+    "kicker": "Print & Social",
+    "text": "Recruitment posts calling for new team members, and the trifold designed for the involvement fair.",
+    "tags": [
+     "Print Design",
+     "Recruitment"
+    ],
+    "meta": "",
+    "imgs": [
      22,
-     23
-    ],
-    "tab": "Student Council Instagram & Social Media"
+     23,
+     25
+    ]
    },
    {
-    "title": "Halloween Festival - Event Direction",
-    "text": "Directed the largest Student Council event of the year, transforming campus into a full-scale Halloween festival. Managed all logistics, booked performers, oversaw haunted house construction, and coordinated vendors throughout.",
+    "title": "Hoodie Merchandise",
+    "kicker": "Merch Design",
+    "text": "Hoodie designs for club merchandise, exploring front and back placements of the wordmark.",
     "tags": [
-     "Event Direction",
-     "Production",
-     "Vendor Management"
-    ],
-    "meta": "Bangkok, Thailand · 2023",
-    "imgs": [
-     1
-    ],
-    "videos": [
-     [
-      "images/video/halloween.mp4",
-      "images/video/halloween.jpg",
-      854,
-      480
-     ]
-    ],
-    "tab": "Halloween Festival"
-   },
-   {
-    "title": "School Fair - Booth Management & Poster Design",
-    "text": "Set up and managed a food booth selling shaved ice and ramen, handling menu planning, pricing, and day-of operations. Designed the promotional poster for the 2023 fair.",
-    "tags": [
-     "Event Operations",
-     "Graphic Design",
-     "Booth Management"
-    ],
-    "meta": "Bangkok, Thailand · 2023",
-    "imgs": [
-     2
-    ],
-    "tab": "School Fair"
-   },
-   {
-    "title": "Valentine's Day - Rose Sale & Card Design",
-    "text": "Organized a school-wide rose sale, sourcing flowers from multiple vendors, designing custom Valentine's cards, and coordinating chocolate distribution to all faculty and staff.",
-    "tags": [
-     "Event Planning",
-     "Graphic Design",
-     "Vendor Management"
-    ],
-    "meta": "Bangkok, Thailand · 2024",
-    "imgs": [
-     3
-    ],
-    "tab": "Valentine's Day"
-   },
-   {
-    "title": "Class of 2024 Prom - Enchanted Night",
-    "text": "Led end-to-end planning and execution, from venue scouting and budget negotiation to theme development, promotional design, live entertainment booking, and day-of hosting.",
-    "tags": [
-     "Event Direction",
-     "Creative Production",
-     "Brand Experience"
-    ],
-    "meta": "Bangkok, Thailand · 2024",
-    "imgs": [
-     4,
-     24,
-     25,
-     26,
-     27,
-     28
-    ],
-    "tab": "Class of 2024 Prom"
-   },
-   {
-    "title": "Prom 2023 - Theme & Ticket Design",
-    "text": "Developed the creative vision for Prom 2023, designing the event theme and entry tickets that established the visual identity carried through all aspects of the evening.",
-    "tags": [
-     "Graphic Design",
-     "Event Design",
-     "Visual Identity"
-    ],
-    "meta": "Bangkok, Thailand · 2023",
-    "imgs": [
-     5
-    ],
-    "tab": "Prom 2023"
-   },
-   {
-    "title": "Sports Day - Event Director & Host",
-    "text": "Directed school-wide Sports Day across elementary, middle, and high school divisions. Coordinated the PE department, assigned supervisors, managed student leaders, and served as host throughout.",
-    "tags": [
-     "Event Direction",
-     "Logistics",
-     "Hosting"
-    ],
-    "meta": "Bangkok, Thailand · 2023",
-    "imgs": [
-     6
-    ],
-    "tab": "Sports Day"
-   },
-   {
-    "title": "Father’s Day performance",
-    "text": "Choreographed and taught a dance performance of \"ยามเย็น\" (Love at Sundown) by His Majesty King Bhumibol Adulyadej, bringing Student Council from behind the scenes onto the stage.",
-    "tags": [
-     "Performance",
-     "Cultural Storytelling",
-     "Choreography"
-    ],
-    "meta": "Bangkok, Thailand · 2023",
-    "imgs": [
-     7
-    ],
-    "videos": [
-     [
-      "images/video/fathers-day.mp4",
-      "images/video/fathers-day.jpg",
-      854,
-      480
-     ]
-    ],
-    "tab": "Father’s Day performance"
-   },
-   {
-    "title": "Theater Opening performance",
-    "text": "Invited by the school director to reprise our Father's Day performance at the official opening of the school's new theater, marking a historic milestone for the school community.",
-    "tags": [
-     "Performance",
-     "Cultural Heritage"
-    ],
-    "meta": "Bangkok, Thailand · 2024",
-    "imgs": [],
-    "videos": [
-     [
-      "images/video/theater-opening.mp4",
-      "images/video/theater-opening.jpg",
-      854,
-      480
-     ]
-    ],
-    "tab": "Theater Opening performance"
-   },
-   {
-    "title": "Senior Field Trip - Trip Organizer",
-    "text": "Planned and coordinated the three-day, two-night senior field trip, handling hotel negotiations, full itinerary planning, budget management, and logistics for the entire senior class.",
-    "tags": [
-     "Event Planning",
-     "Budget Management",
-     "Logistics"
-    ],
-    "meta": "Bangkok, Thailand · 2024",
-    "imgs": [
-     8
-    ],
-    "tab": "Senior Field Trip"
-   },
-   {
-    "title": "High School Field Trip - Trip Organizer, Supervisor, and Activities Director",
-    "text": "Volunteered as a senior to plan and direct the Grade 9–11 field trip, organizing the full itinerary, group logistics, and a water park visit. Designed a custom Werewolf-inspired card game for the evening activities and served as trip photographer.",
-    "tags": [
-     "Event Planning",
-     "Game Design",
-     "Photography"
-    ],
-    "meta": "Bangkok, Thailand · 2024",
-    "imgs": [
-     9,
-     10
-    ],
-    "tab": "High School Field Trip"
-   },
-   {
-    "title": "Senior Jacket - Design & Production",
-    "text": "Designed and coordinated the Class of 2024 senior jacket from concept to delivery, an American bomber varsity design featuring the entire cohort's signatures on the back. Adopted by students, faculty, and school director.",
-    "tags": [
-     "Product Design",
-     "Vendor Management",
-     "Brand Identity"
-    ],
-    "meta": "Bangkok, Thailand · 2024",
-    "imgs": [
-     11
-    ],
-    "tab": "Senior Jacket"
-   },
-   {
-    "title": "Class of 2024 Graduation Trip",
-    "text": "Planned and coordinated the post-graduation senior trip, managing destination research, accommodation bookings, transportation, itinerary, and budget for the entire graduating class.",
-    "tags": [
-     "Trip Planning",
-     "Logistics",
-     "Budget Management"
-    ],
-    "meta": "Bangkok, Thailand · 2024",
-    "imgs": [
-     12
-    ],
-    "tab": "Class of 2024 Graduation Trip"
-   },
-   {
-    "title": "ASB Basketball T-Shirt Design",
-    "text": "Designed a basketball shirt for a charity fundraiser, creating the complete concept and graphics. The project didn't reach production but taught valuable lessons about merchandise design for social impact.",
-    "tags": [
-     "Graphic Design",
      "Merchandise Design"
     ],
-    "meta": "Bangkok, Thailand · 2023",
+    "meta": "",
     "imgs": [
-     13,
-     29,
-     30,
-     31,
-     32
-    ],
-    "tab": "ASB Basketball T-Shirt Design"
+     26,
+     38,
+     39,
+     40
+    ]
    }
   ],
   "images": [
    [
-    "images/w/president-of-student-council/01.jpg",
-    1600,
-    1333
+    "images/canva/fragrance/01.jpg",
+    1280,
+    1600
    ],
    [
-    "images/w/president-of-student-council/02.jpg",
-    1600,
-    399
+    "images/canva/fragrance/02.jpg",
+    1280,
+    1600
    ],
    [
-    "images/w/president-of-student-council/03.jpg",
-    1600,
-    322
+    "images/canva/fragrance/03.jpg",
+    1280,
+    1600
    ],
    [
-    "images/w/president-of-student-council/04.jpg",
-    1600,
-    671
+    "images/canva/fragrance/05.jpg",
+    1280,
+    1600
    ],
    [
-    "images/w/president-of-student-council/05.jpg",
+    "images/canva/fragrance/06.jpg",
+    1280,
+    1600
+   ],
+   [
+    "images/canva/fragrance/07.jpg",
+    1280,
+    1600
+   ],
+   [
+    "images/canva/fragrance/08.jpg",
+    1280,
+    1600
+   ],
+   [
+    "images/canva/fragrance/09.jpg",
+    1280,
+    1600
+   ],
+   [
+    "images/canva/fragrance/11.jpg",
+    1280,
+    1600
+   ],
+   [
+    "images/canva/fragrance/12.jpg",
+    1280,
+    1600
+   ],
+   [
+    "images/canva/fragrance/13.jpg",
+    1280,
+    1600
+   ],
+   [
+    "images/canva/fragrance/14.jpg",
+    1280,
+    1600
+   ],
+   [
+    "images/canva/fragrance/15.jpg",
+    1280,
+    1600
+   ],
+   [
+    "images/canva/fragrance/16.jpg",
+    1280,
+    1600
+   ],
+   [
+    "images/canva/fragrance/17.jpg",
+    1280,
+    1600
+   ],
+   [
+    "images/canva/fragrance/18.jpg",
+    1280,
+    1600
+   ],
+   [
+    "images/canva/fragrance/19.jpg",
+    1280,
+    1600
+   ],
+   [
+    "images/canva/fragrance/20.jpg",
+    1280,
+    1600
+   ],
+   [
+    "images/canva/fragrance/21.jpg",
+    1280,
+    1600
+   ],
+   [
+    "images/canva/fragrance/22.jpg",
+    1280,
+    1600
+   ],
+   [
+    "images/canva/fragrance/23.jpg",
+    1280,
+    1600
+   ],
+   [
+    "images/canva/fragrance/24.jpg",
+    1280,
+    1600
+   ],
+   [
+    "images/canva/fragrance/25.jpg",
+    1280,
+    1600
+   ],
+   [
+    "images/canva/fragrance/26.jpg",
+    1280,
+    1600
+   ],
+   [
+    "images/canva/fragrance/27.jpg",
+    1280,
+    1600
+   ],
+   [
+    "images/canva/fragrance/28.jpg",
+    1280,
+    1600
+   ],
+   [
+    "images/canva/fragrance/29.jpg",
+    1280,
+    1600
+   ],
+   [
+    "images/canva/fragrance/30.jpg",
+    1280,
+    1600
+   ],
+   [
+    "images/canva/fragrance/32.jpg",
+    1280,
+    1600
+   ],
+   [
+    "images/canva/fragrance/33.jpg",
+    1280,
+    1600
+   ],
+   [
+    "images/canva/fragrance/34.jpg",
+    1280,
+    1600
+   ],
+   [
+    "images/canva/fragrance/35.jpg",
+    1280,
+    1600
+   ],
+   [
+    "images/canva/fragrance/36.jpg",
+    1280,
+    1600
+   ],
+   [
+    "images/canva/fragrance/37.jpg",
+    1280,
+    1600
+   ],
+   [
+    "images/canva/fragrance/38.jpg",
+    1280,
+    1600
+   ],
+   [
+    "images/canva/fragrance/39.jpg",
+    1280,
+    1600
+   ],
+   [
+    "images/canva/fragrance/40.jpg",
+    1280,
+    1600
+   ],
+   [
+    "images/canva/fragrance/41.jpg",
+    1280,
+    1600
+   ],
+   [
+    "images/canva/fragrance/42.jpg",
+    1280,
+    1600
+   ],
+   [
+    "images/canva/fragrance/43.jpg",
+    1280,
+    1600
+   ],
+   [
+    "images/canva/fragrance/44.jpg",
+    1280,
+    1600
+   ],
+   [
+    "images/canva/fragrance/45.jpg",
+    1280,
+    1600
+   ]
+  ],
+  "intro_imgs": [],
+  "highlight": "a 65× lift"
+ },
+ {
+  "id": "khanom-jeen-meung-khon",
+  "title": "Khanom Jeen Meung Khon",
+  "category": "Brand Work",
+  "role": "Brand & Operations Director",
+  "summary": "Repositioning my family's 50-year-old restaurant by overhauling its visual identity and bilingual storytelling. A new digital content strategy grew views by 50% (12,700+ in 60 days), and the brand now extends into retail with chili paste packaging designed for department store distribution.",
+  "tags": [
+   "Rebrand",
+   "Packaging Design",
+   "Bilingual Storytelling",
+   "Content Strategy"
+  ],
+  "meta": "Remote · June 2021–Present",
+  "year": "2021–Now",
+  "sections": [
+   {
+    "title": "Rebrand",
+    "imgs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   },
+   {
+    "title": "Restaurant Website",
+    "kicker": "Live site · Thai and English",
+    "text": "The restaurant's own website, in Thai and English. I designed it in Figma first as my VIS 207 scroll story, then built it in HTML, CSS and JavaScript. It covers what a first-time guest asks: what to order, how to eat khanom jeen, opening hours and the 10-minute walk from Wat Phra Mahathat.",
+    "tags": [
+     "Web Design",
+     "Figma",
+     "Bilingual Copy"
+    ],
+    "embeds": [
+     {
+      "tab": "Live site",
+      "src": "https://thanidabkv.github.io/khanomjeenmeungkhon/",
+      "url": "https://thanidabkv.github.io/khanomjeenmeungkhon/",
+      "open": "Open the site",
+      "desk": true,
+      "title": "The live Khanom Jeen Meung Khon website"
+     },
+     {
+      "tab": "Figma prototype",
+      "src": "https://embed.figma.com/proto/AepWklvJpkzOY47Dzcaj9b/03_ScrollStory_Boonkangvan?node-id=59-430&page-id=1%3A4&starting-point-node-id=59%3A430&scaling=scale-down-width&content-scaling=fixed&hide-ui=1&embed-host=share",
+      "url": "https://www.figma.com/proto/AepWklvJpkzOY47Dzcaj9b/03_ScrollStory_Boonkangvan?node-id=59-430&page-id=1%3A4&starting-point-node-id=59%3A430",
+      "open": "Open in Figma",
+      "title": "Figma prototype of the Khanom Jeen Meung Khon website"
+     }
+    ]
+   },
+   {
+    "title": "Instagram Content",
+    "kicker": "From Canva · 20 posts",
+    "text": "A social series built around the restaurant's Southern Thai heritage, pairing close-up food photography with the new identity and bilingual copy: \"A legend that so many long to taste. The original, secret-recipe dishes of Mueang Khon.\"",
+    "tags": [
+     "Social Media",
+     "Food Photography",
+     "Bilingual Copy"
+    ],
+    "imgs": [
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35
+    ]
+   },
+   {
+    "title": "Our Special Guests Carousel",
+    "kicker": "From Canva · Seamless Instagram carousel",
+    "text": "A five-slide panorama carousel that reads as one continuous image when swiped: the restaurant's signature khanom jeen, a wall of celebrity and long-time guests photographed at the shop, its Google and Facebook review scores, and the storefront on Phanyom Road. The Thai copy tells the story of a Nakhon Si Thammarat favorite serving its Southern Thai curry recipe since 1977.",
+    "tags": [
+     "Social Media",
+     "Carousel Design",
+     "Bilingual Copy"
+    ],
+    "imgs": [
+     36
+    ]
+   },
+   {
+    "title": "Label Design",
+    "text": "Designed packaging and labels for my family's traditional Thai chili paste, adapting a 50+ year old restaurant recipe for retail distribution in major department stores. Balancing minimalist elegance with cultural heritage.",
+    "tags": [
+     "Packaging Design",
+     "Brand Identity",
+     "Cultural Storytelling"
+    ],
+    "meta": "Bangkok, Thailand · 2023",
+    "imgs": [
+     16
+    ],
+    "look": "stamp"
+   }
+  ],
+  "images": [
+   [
+    "images/w/khom-jeen-mueng-khon-restuarant/01.jpg",
     1600,
     900
    ],
    [
-    "images/w/president-of-student-council/06.jpg",
+    "images/w/khom-jeen-mueng-khon-restuarant/02.jpg",
     1600,
-    306
+    900
    ],
    [
-    "images/w/president-of-student-council/07.jpg",
+    "images/w/khom-jeen-mueng-khon-restuarant/03.jpg",
     1600,
-    517
+    900
    ],
    [
-    "images/w/president-of-student-council/08.jpg",
+    "images/w/khom-jeen-mueng-khon-restuarant/04.jpg",
     1600,
-    884
+    900
    ],
    [
-    "images/w/president-of-student-council/09.jpg",
+    "images/w/khom-jeen-mueng-khon-restuarant/05.jpg",
     1600,
-    341
+    900
    ],
    [
-    "images/w/president-of-student-council/10.jpg",
+    "images/w/khom-jeen-mueng-khon-restuarant/06.jpg",
     1600,
-    1391
+    900
    ],
    [
-    "images/w/president-of-student-council/11.jpg",
+    "images/w/khom-jeen-mueng-khon-restuarant/07.jpg",
     1600,
-    510
+    900
    ],
    [
-    "images/w/president-of-student-council/12.jpg",
+    "images/w/khom-jeen-mueng-khon-restuarant/08.jpg",
     1600,
-    376
+    900
    ],
    [
-    "images/w/president-of-student-council/13.jpg",
+    "images/w/khom-jeen-mueng-khon-restuarant/09.jpg",
     1600,
-    802
+    900
    ],
    [
-    "images/w/president-of-student-council/14.jpg",
+    "images/w/khom-jeen-mueng-khon-restuarant/10.jpg",
     1600,
-    780
+    900
    ],
    [
-    "images/canva/stuco/01.jpg",
-    1200,
-    1200
+    "images/w/khom-jeen-mueng-khon-restuarant/11.jpg",
+    1600,
+    900
    ],
    [
-    "images/canva/stuco/02.jpg",
-    1200,
-    1200
+    "images/w/khom-jeen-mueng-khon-restuarant/12.jpg",
+    1600,
+    900
    ],
    [
-    "images/canva/stuco/03.jpg",
-    1200,
-    1200
+    "images/w/khom-jeen-mueng-khon-restuarant/13.jpg",
+    1145,
+    1600
    ],
    [
-    "images/canva/stuco/04.jpg",
-    1200,
-    1200
+    "images/w/khom-jeen-mueng-khon-restuarant/14.jpg",
+    1131,
+    1600
    ],
    [
-    "images/canva/stuco/05.jpg",
-    1200,
-    1200
+    "images/w/khom-jeen-mueng-khon-restuarant/15.jpg",
+    1131,
+    1600
    ],
    [
-    "images/canva/stuco/06.jpg",
-    1200,
-    1200
+    "images/w/khom-jeen-mueng-khon-restuarant/16.jpg",
+    1141,
+    1600
    ],
    [
-    "images/canva/stuco/07.jpg",
-    1200,
-    1200
+    "images/w/khom-jeen-mueng-khon-restuarant/17.jpg",
+    1600,
+    299
    ],
    [
-    "images/canva/stuco/08.jpg",
+    "images/canva/khanom/01.jpg",
     1200,
-    1200
+    1600
    ],
    [
-    "images/canva/stuco/09.jpg",
+    "images/canva/khanom/02.jpg",
     1200,
-    1200
+    1600
    ],
    [
-    "images/canva/stuco/10.jpg",
+    "images/canva/khanom/03.jpg",
     1200,
-    1200
+    1600
    ],
    [
-    "images/canva/prom/01.jpg",
+    "images/canva/khanom/05.jpg",
     1200,
-    1200
+    1600
    ],
    [
-    "images/canva/prom/02.jpg",
+    "images/canva/khanom/06.jpg",
     1200,
-    1200
+    1600
    ],
    [
-    "images/canva/prom/04.jpg",
+    "images/canva/khanom/07.jpg",
     1200,
-    1200
+    1600
    ],
    [
-    "images/canva/prom/06.jpg",
+    "images/canva/khanom/08.jpg",
     1200,
-    1200
+    1600
    ],
    [
-    "images/canva/prom/07.jpg",
+    "images/canva/khanom/09.jpg",
     1200,
-    1200
+    1600
    ],
    [
-    "images/canva/bball/02.jpg",
+    "images/canva/khanom/10.jpg",
     1200,
-    1543
+    1600
    ],
    [
-    "images/canva/bball/03.jpg",
+    "images/canva/khanom/11.jpg",
     1200,
-    1543
+    1600
    ],
    [
-    "images/canva/bball/04.jpg",
+    "images/canva/khanom/12.jpg",
     1200,
-    1543
+    1600
    ],
    [
-    "images/canva/bball/05.jpg",
+    "images/canva/khanom/13.jpg",
     1200,
-    1543
+    1600
+   ],
+   [
+    "images/canva/khanom/14.jpg",
+    1200,
+    1600
+   ],
+   [
+    "images/canva/khanom/15.jpg",
+    1200,
+    1600
+   ],
+   [
+    "images/canva/khanom/16.jpg",
+    1200,
+    1600
+   ],
+   [
+    "images/canva/khanom/17.jpg",
+    1200,
+    1600
+   ],
+   [
+    "images/canva/khanom/18.jpg",
+    1200,
+    1600
+   ],
+   [
+    "images/canva/khanom/19.jpg",
+    1200,
+    1600
+   ],
+   [
+    "images/canva/khanom/20.jpg",
+    1200,
+    1600
+   ],
+   [
+    "images/canva/khanom/carousel-special-guests.jpg",
+    4000,
+    1000
    ]
   ],
   "intro_imgs": [],
   "tally": [
    [
-    "15+",
-    "school-wide events a year"
+    "50",
+    "years the restaurant has run"
+   ],
+   [
+    "+50%",
+    "views from the new content"
+   ],
+   [
+    "12,700+",
+    "views in 60 days"
    ]
   ],
-  "tabs": "flip to an event"
+  "highlight": "grew views by 50%",
+  "tabs": true
  },
  {
-  "id": "asb-extracurriculars",
-  "title": "Leadership & Extracurriculars, ASB",
+  "id": "mi-clair",
+  "title": "Mi Clair Nails",
   "category": "Brand Work",
-  "summary": "",
-  "tags": [],
-  "meta": "",
-  "year": "2022–2024",
+  "summary": "Founded and scaled a press-on nail brand from concept to 20,000 THB in sales within four months. Built the full brand identity, owned Instagram content strategy, and handled everything from product photography to influencer outreach.",
+  "tags": [
+   "Entrepreneurship",
+   "Branding",
+   "Social Media",
+   "Product Design"
+  ],
+  "meta": "Bangkok, Thailand · Jan–Aug 2024",
+  "year": "2024",
   "sections": [
    {
-    "title": "Cinderella the Musical - Lighting Design & Operation",
-    "text": "Designed and operated all theatrical lighting for the school's production of Cinderella, managing lighting cues, color schemes, and atmospheric effects to enhance the emotional impact of each scene, from the magical transformation to intimate character moments.",
-    "tags": [
-     "Theatrical Lighting",
-     "Stage Production",
-     "Visual Design"
-    ],
-    "meta": "Bangkok, Thailand · 2023",
+    "title": "Instagram Content",
+    "kicker": "From Canva · 15 posts",
+    "text": "Price lists, nail-care tips, giveaways and booking posts designed for Mi Clair's Instagram, in English and Thai.",
+    "tags": [],
+    "meta": "",
     "imgs": [
-     0
-    ]
-   },
-   {
-    "title": "TEDxYouth - Poster Design",
-    "text": "Designed the promotional poster for our school's first-ever TEDxYouth event, establishing the visual identity for this inaugural occasion.",
-    "tags": [
-     "Graphic Design",
-     "Visual Identity"
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
     ],
-    "meta": "Bangkok, Thailand · 2024",
-    "imgs": [
-     1
-    ]
-   },
-   {
-    "title": "AquaX F1 in Schools - Logo Design",
-    "text": "Designed a logo where the \"A\" in Aqua forms a shark fin and the \"X\" becomes a sea wave, connecting speed, precision, and aquatic identity in a single mark. Completed within a one-week deadline.",
-    "tags": [
-     "Logo Design",
-     "Brand Identity",
-     "Typography"
-    ],
-    "meta": "Bangkok, Thailand · 2023",
-    "imgs": [
-     2
-    ]
-   },
-   {
-    "title": "National Honor Society - Sticker Design",
-    "text": "Designed promotional stickers for the NHS Christmas event booth, serving as both marketing materials and keepsakes for the school community.",
-    "tags": [
-     "Graphic Design",
-     "Promotional Design"
-    ],
-    "meta": "Bangkok, Thailand · 2023",
-    "imgs": [
-     3
-    ]
-   },
-   {
-    "title": "MPED International Art & Design - Tetra Award",
-    "text": "Won the Tetra Award in the High School Division at the MPED International Art & Design Competition in Seoul, Korea, for a piece exploring mental health in the K-pop industry.",
-    "tags": [
-     "Illustration",
-     "Art & Design",
-     "Award"
-    ],
-    "meta": "Seoul, Korea · April 2022",
-    "imgs": [
-     4
-    ]
+    "canva": "miclair"
    }
   ],
   "images": [
    [
-    "images/w/high-school-extracurricular-activities/01.jpg",
+    "images/w/mi-clair-press-on-nails-business/01.jpg",
     1600,
-    555
+    916
    ],
    [
-    "images/w/high-school-extracurricular-activities/02.jpg",
-    1600,
-    463
+    "images/canva/miclair/01.jpg",
+    1200,
+    1200
    ],
    [
-    "images/w/high-school-extracurricular-activities/03.jpg",
-    1600,
-    431
+    "images/canva/miclair/02.jpg",
+    1200,
+    1200
    ],
    [
-    "images/w/high-school-extracurricular-activities/04.jpg",
-    1600,
-    497
+    "images/canva/miclair/03.jpg",
+    1200,
+    1200
    ],
    [
-    "images/w/high-school-extracurricular-activities/05.jpg",
-    1600,
-    1250
+    "images/canva/miclair/06.jpg",
+    1200,
+    1200
+   ],
+   [
+    "images/canva/miclair/07.jpg",
+    1200,
+    1200
+   ],
+   [
+    "images/canva/miclair/08.jpg",
+    1200,
+    1200
+   ],
+   [
+    "images/canva/miclair/09.jpg",
+    1200,
+    1200
+   ],
+   [
+    "images/canva/miclair/10.jpg",
+    1200,
+    1200
+   ],
+   [
+    "images/canva/miclair/11.jpg",
+    1200,
+    1200
+   ],
+   [
+    "images/canva/miclair/12.jpg",
+    1200,
+    1200
+   ],
+   [
+    "images/canva/miclair/13.jpg",
+    1200,
+    1200
+   ],
+   [
+    "images/canva/miclair/14.jpg",
+    1200,
+    1200
+   ],
+   [
+    "images/canva/miclair/15.jpg",
+    1200,
+    1200
+   ],
+   [
+    "images/canva/miclair/16.jpg",
+    1200,
+    1200
+   ],
+   [
+    "images/canva/miclair/17.jpg",
+    1200,
+    1200
    ]
   ],
-  "intro_imgs": [],
-  "tabs": true
+  "intro_imgs": [
+   0
+  ],
+  "role": "Founder & Brand Designer",
+  "tally": [
+   [
+    "20,000",
+    "THB in sales"
+   ],
+   [
+    "4",
+    "months from concept"
+   ]
+  ],
+  "trail": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  "trailSay": "move your cursor across (or tap)"
  },
  {
   "id": "atsa",
@@ -1493,853 +1924,103 @@ window.PROJECTS = [
   "tabs": "flip to a project"
  },
  {
-  "id": "khanom-jeen-meung-khon",
-  "title": "Khanom Jeen Meung Khon",
+  "id": "mine-soap",
+  "title": "MINE Soap",
   "category": "Brand Work",
-  "role": "Brand & Operations Director",
-  "summary": "Repositioning my family's 50-year-old restaurant by overhauling its visual identity and bilingual storytelling. A new digital content strategy grew views by 50% (12,700+ in 60 days), and the brand now extends into retail with chili paste packaging designed for department store distribution.",
+  "summary": "Built brand positioning and visual identity for a two-product natural beauty line, establishing a clear and cohesive market presence. Developed and managed a TikTok-led content calendar, and used engagement data to refine the content strategy around what resonated most with the audience.",
   "tags": [
-   "Rebrand",
-   "Packaging Design",
-   "Bilingual Storytelling",
-   "Content Strategy"
+   "Brand Positioning",
+   "Visual Identity",
+   "TikTok Strategy",
+   "Content Analytics"
   ],
-  "meta": "Remote · June 2021–Present",
-  "year": "2021–Now",
-  "sections": [
-   {
-    "title": "Rebrand",
-    "imgs": [
-     0,
-     1,
-     2,
-     3,
-     4,
-     5,
-     6,
-     7,
-     8,
-     9,
-     10,
-     11,
-     12,
-     13,
-     14,
-     15
-    ]
-   },
-   {
-    "title": "Restaurant Website",
-    "kicker": "Live site · Thai and English",
-    "text": "The restaurant's own website, in Thai and English. I designed it in Figma first as my VIS 207 scroll story, then built it in HTML, CSS and JavaScript. It covers what a first-time guest asks: what to order, how to eat khanom jeen, opening hours and the 10-minute walk from Wat Phra Mahathat.",
-    "tags": [
-     "Web Design",
-     "Figma",
-     "Bilingual Copy"
-    ],
-    "embeds": [
-     {
-      "tab": "Live site",
-      "src": "https://thanidabkv.github.io/khanomjeenmeungkhon/",
-      "url": "https://thanidabkv.github.io/khanomjeenmeungkhon/",
-      "open": "Open the site",
-      "desk": true,
-      "title": "The live Khanom Jeen Meung Khon website"
-     },
-     {
-      "tab": "Figma prototype",
-      "src": "https://embed.figma.com/proto/AepWklvJpkzOY47Dzcaj9b/03_ScrollStory_Boonkangvan?node-id=59-430&page-id=1%3A4&starting-point-node-id=59%3A430&scaling=scale-down-width&content-scaling=fixed&hide-ui=1&embed-host=share",
-      "url": "https://www.figma.com/proto/AepWklvJpkzOY47Dzcaj9b/03_ScrollStory_Boonkangvan?node-id=59-430&page-id=1%3A4&starting-point-node-id=59%3A430",
-      "open": "Open in Figma",
-      "title": "Figma prototype of the Khanom Jeen Meung Khon website"
-     }
-    ]
-   },
-   {
-    "title": "Instagram Content",
-    "kicker": "From Canva · 20 posts",
-    "text": "A social series built around the restaurant's Southern Thai heritage, pairing close-up food photography with the new identity and bilingual copy: \"A legend that so many long to taste. The original, secret-recipe dishes of Mueang Khon.\"",
-    "tags": [
-     "Social Media",
-     "Food Photography",
-     "Bilingual Copy"
-    ],
-    "imgs": [
-     17,
-     18,
-     19,
-     20,
-     21,
-     22,
-     23,
-     24,
-     25,
-     26,
-     27,
-     28,
-     29,
-     30,
-     31,
-     32,
-     33,
-     34,
-     35
-    ]
-   },
-   {
-    "title": "Our Special Guests Carousel",
-    "kicker": "From Canva · Seamless Instagram carousel",
-    "text": "A five-slide panorama carousel that reads as one continuous image when swiped: the restaurant's signature khanom jeen, a wall of celebrity and long-time guests photographed at the shop, its Google and Facebook review scores, and the storefront on Phanyom Road. The Thai copy tells the story of a Nakhon Si Thammarat favorite serving its Southern Thai curry recipe since 1977.",
-    "tags": [
-     "Social Media",
-     "Carousel Design",
-     "Bilingual Copy"
-    ],
-    "imgs": [
-     36
-    ]
-   },
-   {
-    "title": "Label Design",
-    "text": "Designed packaging and labels for my family's traditional Thai chili paste, adapting a 50+ year old restaurant recipe for retail distribution in major department stores. Balancing minimalist elegance with cultural heritage.",
-    "tags": [
-     "Packaging Design",
-     "Brand Identity",
-     "Cultural Storytelling"
-    ],
-    "meta": "Bangkok, Thailand · 2023",
-    "imgs": [
-     16
-    ],
-    "look": "stamp"
-   }
-  ],
+  "meta": "Bangkok, Thailand · 2024–2025",
+  "year": "2024–2025",
+  "sections": [],
   "images": [
    [
-    "images/w/khom-jeen-mueng-khon-restuarant/01.jpg",
+    "images/w/mine-soap-business/01.jpg",
     1600,
-    900
+    646
    ],
    [
-    "images/w/khom-jeen-mueng-khon-restuarant/02.jpg",
+    "images/w/mine-soap-business/02.jpg",
+    1113,
+    1600
+   ],
+   [
+    "images/w/mine-soap-business/03.jpg",
     1600,
-    900
-   ],
-   [
-    "images/w/khom-jeen-mueng-khon-restuarant/03.jpg",
-    1600,
-    900
-   ],
-   [
-    "images/w/khom-jeen-mueng-khon-restuarant/04.jpg",
-    1600,
-    900
-   ],
-   [
-    "images/w/khom-jeen-mueng-khon-restuarant/05.jpg",
-    1600,
-    900
-   ],
-   [
-    "images/w/khom-jeen-mueng-khon-restuarant/06.jpg",
-    1600,
-    900
-   ],
-   [
-    "images/w/khom-jeen-mueng-khon-restuarant/07.jpg",
-    1600,
-    900
-   ],
-   [
-    "images/w/khom-jeen-mueng-khon-restuarant/08.jpg",
-    1600,
-    900
-   ],
-   [
-    "images/w/khom-jeen-mueng-khon-restuarant/09.jpg",
-    1600,
-    900
-   ],
-   [
-    "images/w/khom-jeen-mueng-khon-restuarant/10.jpg",
-    1600,
-    900
-   ],
-   [
-    "images/w/khom-jeen-mueng-khon-restuarant/11.jpg",
-    1600,
-    900
-   ],
-   [
-    "images/w/khom-jeen-mueng-khon-restuarant/12.jpg",
-    1600,
-    900
-   ],
-   [
-    "images/w/khom-jeen-mueng-khon-restuarant/13.jpg",
-    1145,
-    1600
-   ],
-   [
-    "images/w/khom-jeen-mueng-khon-restuarant/14.jpg",
-    1131,
-    1600
-   ],
-   [
-    "images/w/khom-jeen-mueng-khon-restuarant/15.jpg",
-    1131,
-    1600
-   ],
-   [
-    "images/w/khom-jeen-mueng-khon-restuarant/16.jpg",
-    1141,
-    1600
-   ],
-   [
-    "images/w/khom-jeen-mueng-khon-restuarant/17.jpg",
-    1600,
-    299
-   ],
-   [
-    "images/canva/khanom/01.jpg",
-    1200,
-    1600
-   ],
-   [
-    "images/canva/khanom/02.jpg",
-    1200,
-    1600
-   ],
-   [
-    "images/canva/khanom/03.jpg",
-    1200,
-    1600
-   ],
-   [
-    "images/canva/khanom/05.jpg",
-    1200,
-    1600
-   ],
-   [
-    "images/canva/khanom/06.jpg",
-    1200,
-    1600
-   ],
-   [
-    "images/canva/khanom/07.jpg",
-    1200,
-    1600
-   ],
-   [
-    "images/canva/khanom/08.jpg",
-    1200,
-    1600
-   ],
-   [
-    "images/canva/khanom/09.jpg",
-    1200,
-    1600
-   ],
-   [
-    "images/canva/khanom/10.jpg",
-    1200,
-    1600
-   ],
-   [
-    "images/canva/khanom/11.jpg",
-    1200,
-    1600
-   ],
-   [
-    "images/canva/khanom/12.jpg",
-    1200,
-    1600
-   ],
-   [
-    "images/canva/khanom/13.jpg",
-    1200,
-    1600
-   ],
-   [
-    "images/canva/khanom/14.jpg",
-    1200,
-    1600
-   ],
-   [
-    "images/canva/khanom/15.jpg",
-    1200,
-    1600
-   ],
-   [
-    "images/canva/khanom/16.jpg",
-    1200,
-    1600
-   ],
-   [
-    "images/canva/khanom/17.jpg",
-    1200,
-    1600
-   ],
-   [
-    "images/canva/khanom/18.jpg",
-    1200,
-    1600
-   ],
-   [
-    "images/canva/khanom/19.jpg",
-    1200,
-    1600
-   ],
-   [
-    "images/canva/khanom/20.jpg",
-    1200,
-    1600
-   ],
-   [
-    "images/canva/khanom/carousel-special-guests.jpg",
-    4000,
-    1000
+    891
    ]
   ],
-  "intro_imgs": [],
-  "tally": [
-   [
-    "50",
-    "years the restaurant has run"
-   ],
-   [
-    "+50%",
-    "views from the new content"
-   ],
-   [
-    "12,700+",
-    "views in 60 days"
-   ]
+  "intro_imgs": [
+   0,
+   1,
+   2
   ],
-  "highlight": "grew views by 50%",
-  "tabs": true
+  "highlight": "used engagement data to refine the content strategy",
+  "hangtag": {
+   "name": "MINE",
+   "line": "Natural beauty · Bangkok",
+   "rows": [
+    [
+     "Line",
+     "Two products"
+    ],
+    [
+     "Channel",
+     "TikTok-led content"
+    ],
+    [
+     "Years",
+     "2024–2025"
+    ]
+   ]
+  }
  },
  {
-  "id": "fragrance-club",
-  "title": "The Fragrance Club",
+  "id": "engerra",
+  "title": "Engerra Handmade Bags",
   "category": "Brand Work",
-  "role": "Graphic Designer & Photographer",
-  "summary": "Sole graphic designer and photographer from November 2025 to December 2026 for Syracuse University's Fragrance Club. Redesigned the club's logo and established a new brand identity with a warm, editorial aesthetic. Created all workshop promotional posters, social media content, team introduction graphics, hoodie merchandise designs, and a trifold for the involvement fair.",
-  "tags": [
-   "Brand Identity",
-   "Graphic Design",
-   "Photography",
-   "Merchandise Design"
-  ],
-  "meta": "Syracuse, NY · Nov 2025–Dec 2026",
-  "year": "2025–2026",
-  "specimen": {
-   "label": "Formula card",
-   "where": "Syracuse, NY",
-   "name": "The <i>Fragrance</i> Club",
-   "sub": "My work for the club, by note",
-   "notes": [
-    {
-     "note": "Top notes",
-     "what": "Logo, wordmark and monogram",
-     "s": [
-      0
-     ]
-    },
-    {
-     "note": "Heart",
-     "what": "E-Board series, event posters and board photos",
-     "s": [
-      1,
-      2,
-      3
-     ]
-    },
-    {
-     "note": "Base",
-     "what": "Involvement fair trifold and hoodie merch",
-     "s": [
-      4,
-      5
-     ]
-    }
-   ],
-   "hand": "what you see first, down to what lasts"
-  },
-  "sections": [
-   {
-    "title": "Brand Identity",
-    "kicker": "Logo & Visual System",
-    "text": "Redesigned the club's logo and built a warm, editorial visual identity: wordmark, monogram and logo variations used across every post.",
-    "tags": [
-     "Brand Identity",
-     "Logo Design"
-    ],
-    "meta": "",
-    "imgs": [
-     0,
-     1,
-     2,
-     3,
-     11
-    ]
-   },
-   {
-    "title": "The Board",
-    "kicker": "Team Photography",
-    "text": "Board and team photos used to introduce the club's leadership.",
-    "tags": [
-     "Photography"
-    ],
-    "meta": "",
-    "imgs": [
-     4,
-     7,
-     8
-    ]
-   },
-   {
-    "title": "Meet the E-Board",
-    "kicker": "Social Media · Team Introductions",
-    "text": "A team introduction series presenting each board member and their role, styled as scrapbook pages with perfume bottles and pressed flowers.",
-    "tags": [
-     "Social Media",
-     "Content Design"
-    ],
-    "meta": "",
-    "imgs": [
-     28,
-     29,
-     30,
-     31,
-     32,
-     33,
-     34,
-     35,
-     36,
-     37
-    ]
-   },
-   {
-    "title": "Events & Workshops",
-    "kicker": "Social Media · Event Promotion",
-    "text": "Promotional posters for the club's general body meetings, perfume blending and making workshops, collaborations, giveaways and the involvement fair.",
-    "tags": [
-     "Event Promotion",
-     "Graphic Design"
-    ],
-    "meta": "",
-    "imgs": [
-     10,
-     12,
-     16,
-     17,
-     18,
-     19,
-     20,
-     21,
-     27
-    ]
-   },
-   {
-    "title": "Recruitment & Involvement Fair",
-    "kicker": "Print & Social",
-    "text": "Recruitment posts calling for new team members, and the trifold designed for the involvement fair.",
-    "tags": [
-     "Print Design",
-     "Recruitment"
-    ],
-    "meta": "",
-    "imgs": [
-     22,
-     23,
-     25
-    ]
-   },
-   {
-    "title": "Hoodie Merchandise",
-    "kicker": "Merch Design",
-    "text": "Hoodie designs for club merchandise, exploring front and back placements of the wordmark.",
-    "tags": [
-     "Merchandise Design"
-    ],
-    "meta": "",
-    "imgs": [
-     26,
-     38,
-     39,
-     40
-    ]
-   }
-  ],
-  "images": [
-   [
-    "images/canva/fragrance/01.jpg",
-    1280,
-    1600
-   ],
-   [
-    "images/canva/fragrance/02.jpg",
-    1280,
-    1600
-   ],
-   [
-    "images/canva/fragrance/03.jpg",
-    1280,
-    1600
-   ],
-   [
-    "images/canva/fragrance/05.jpg",
-    1280,
-    1600
-   ],
-   [
-    "images/canva/fragrance/06.jpg",
-    1280,
-    1600
-   ],
-   [
-    "images/canva/fragrance/07.jpg",
-    1280,
-    1600
-   ],
-   [
-    "images/canva/fragrance/08.jpg",
-    1280,
-    1600
-   ],
-   [
-    "images/canva/fragrance/09.jpg",
-    1280,
-    1600
-   ],
-   [
-    "images/canva/fragrance/11.jpg",
-    1280,
-    1600
-   ],
-   [
-    "images/canva/fragrance/12.jpg",
-    1280,
-    1600
-   ],
-   [
-    "images/canva/fragrance/13.jpg",
-    1280,
-    1600
-   ],
-   [
-    "images/canva/fragrance/14.jpg",
-    1280,
-    1600
-   ],
-   [
-    "images/canva/fragrance/15.jpg",
-    1280,
-    1600
-   ],
-   [
-    "images/canva/fragrance/16.jpg",
-    1280,
-    1600
-   ],
-   [
-    "images/canva/fragrance/17.jpg",
-    1280,
-    1600
-   ],
-   [
-    "images/canva/fragrance/18.jpg",
-    1280,
-    1600
-   ],
-   [
-    "images/canva/fragrance/19.jpg",
-    1280,
-    1600
-   ],
-   [
-    "images/canva/fragrance/20.jpg",
-    1280,
-    1600
-   ],
-   [
-    "images/canva/fragrance/21.jpg",
-    1280,
-    1600
-   ],
-   [
-    "images/canva/fragrance/22.jpg",
-    1280,
-    1600
-   ],
-   [
-    "images/canva/fragrance/23.jpg",
-    1280,
-    1600
-   ],
-   [
-    "images/canva/fragrance/24.jpg",
-    1280,
-    1600
-   ],
-   [
-    "images/canva/fragrance/25.jpg",
-    1280,
-    1600
-   ],
-   [
-    "images/canva/fragrance/26.jpg",
-    1280,
-    1600
-   ],
-   [
-    "images/canva/fragrance/27.jpg",
-    1280,
-    1600
-   ],
-   [
-    "images/canva/fragrance/28.jpg",
-    1280,
-    1600
-   ],
-   [
-    "images/canva/fragrance/29.jpg",
-    1280,
-    1600
-   ],
-   [
-    "images/canva/fragrance/30.jpg",
-    1280,
-    1600
-   ],
-   [
-    "images/canva/fragrance/32.jpg",
-    1280,
-    1600
-   ],
-   [
-    "images/canva/fragrance/33.jpg",
-    1280,
-    1600
-   ],
-   [
-    "images/canva/fragrance/34.jpg",
-    1280,
-    1600
-   ],
-   [
-    "images/canva/fragrance/35.jpg",
-    1280,
-    1600
-   ],
-   [
-    "images/canva/fragrance/36.jpg",
-    1280,
-    1600
-   ],
-   [
-    "images/canva/fragrance/37.jpg",
-    1280,
-    1600
-   ],
-   [
-    "images/canva/fragrance/38.jpg",
-    1280,
-    1600
-   ],
-   [
-    "images/canva/fragrance/39.jpg",
-    1280,
-    1600
-   ],
-   [
-    "images/canva/fragrance/40.jpg",
-    1280,
-    1600
-   ],
-   [
-    "images/canva/fragrance/41.jpg",
-    1280,
-    1600
-   ],
-   [
-    "images/canva/fragrance/42.jpg",
-    1280,
-    1600
-   ],
-   [
-    "images/canva/fragrance/43.jpg",
-    1280,
-    1600
-   ],
-   [
-    "images/canva/fragrance/44.jpg",
-    1280,
-    1600
-   ],
-   [
-    "images/canva/fragrance/45.jpg",
-    1280,
-    1600
-   ]
-  ],
-  "intro_imgs": []
- },
- {
-  "id": "mi-clair",
-  "title": "Mi Clair Nails",
-  "category": "Brand Work",
-  "summary": "Founded and scaled a press-on nail brand from concept to 20,000 THB in sales within four months. Built the full brand identity, owned Instagram content strategy, and handled everything from product photography to influencer outreach.",
+  "summary": "Co-founded a handmade bag business during the pandemic, identifying a market shift toward functional adaptable products for remote work. Attended leather workshops, designed the collection, and marketed a line that sold 15+ bags.",
   "tags": [
    "Entrepreneurship",
-   "Branding",
-   "Social Media",
-   "Product Design"
+   "Product Design",
+   "Market Research"
   ],
-  "meta": "Bangkok, Thailand · Jan–Aug 2024",
-  "year": "2024",
-  "sections": [
-   {
-    "title": "Instagram Content",
-    "kicker": "From Canva · 15 posts",
-    "text": "Price lists, nail-care tips, giveaways and booking posts designed for Mi Clair's Instagram, in English and Thai.",
-    "tags": [],
-    "meta": "",
-    "imgs": [
-     1,
-     2,
-     3,
-     4,
-     5,
-     6,
-     7,
-     8,
-     9,
-     10,
-     11,
-     12,
-     13,
-     14,
-     15
-    ],
-    "canva": "miclair"
-   }
-  ],
+  "meta": "Bangkok, Thailand · 2020–2021",
+  "year": "2020–2021",
+  "sections": [],
   "images": [
    [
-    "images/w/mi-clair-press-on-nails-business/01.jpg",
+    "images/w/engerra-handmade-bag-business/01.jpg",
     1600,
-    916
-   ],
-   [
-    "images/canva/miclair/01.jpg",
-    1200,
-    1200
-   ],
-   [
-    "images/canva/miclair/02.jpg",
-    1200,
-    1200
-   ],
-   [
-    "images/canva/miclair/03.jpg",
-    1200,
-    1200
-   ],
-   [
-    "images/canva/miclair/06.jpg",
-    1200,
-    1200
-   ],
-   [
-    "images/canva/miclair/07.jpg",
-    1200,
-    1200
-   ],
-   [
-    "images/canva/miclair/08.jpg",
-    1200,
-    1200
-   ],
-   [
-    "images/canva/miclair/09.jpg",
-    1200,
-    1200
-   ],
-   [
-    "images/canva/miclair/10.jpg",
-    1200,
-    1200
-   ],
-   [
-    "images/canva/miclair/11.jpg",
-    1200,
-    1200
-   ],
-   [
-    "images/canva/miclair/12.jpg",
-    1200,
-    1200
-   ],
-   [
-    "images/canva/miclair/13.jpg",
-    1200,
-    1200
-   ],
-   [
-    "images/canva/miclair/14.jpg",
-    1200,
-    1200
-   ],
-   [
-    "images/canva/miclair/15.jpg",
-    1200,
-    1200
-   ],
-   [
-    "images/canva/miclair/16.jpg",
-    1200,
-    1200
-   ],
-   [
-    "images/canva/miclair/17.jpg",
-    1200,
-    1200
+    406
    ]
   ],
   "intro_imgs": [
    0
   ],
-  "role": "Founder & Brand Designer",
-  "tally": [
-   [
-    "20,000",
-    "THB in sales"
-   ],
-   [
-    "4",
-    "months from concept"
+  "highlight": "sold 15+ bags",
+  "hangtag": {
+   "name": "Engerra",
+   "line": "Handmade bags · Bangkok",
+   "rows": [
+    [
+     "Sold",
+     "15+ bags"
+    ],
+    [
+     "Learned",
+     "Leather workshops"
+    ],
+    [
+     "Years",
+     "2020–2021"
+    ]
    ]
-  ],
-  "trail": [
-   1,
-   2,
-   3,
-   4,
-   5,
-   6,
-   7,
-   8,
-   9,
-   10,
-   11,
-   12,
-   13,
-   14,
-   15
-  ],
-  "trailSay": "move your cursor across (or tap)"
+  }
  },
  {
   "id": "asb-cultural-events",
@@ -2447,249 +2128,6 @@ window.PROJECTS = [
   "krathong": "Loy Krathong, every November"
  },
  {
-  "id": "vivaldi-pr",
-  "title": "Vivaldi Public Relations",
-  "category": "Brand Work",
-  "summary": "Drafted 5+ bilingual Thai/English press releases for Hyundai Santa Fe, RAVA Beach Club and a live Coway crisis response. Represented the agency on-site at the Hyundai Santa Fe launch managing VIP relations, vetted 14 KOL partners for Vimut Hospital's HPV vaccine campaign on audience and brand fit, and supported real-time sentiment monitoring at live product launches.",
-  "tags": [
-   "PR Strategy",
-   "Bilingual Campaigns",
-   "KOL Management"
-  ],
-  "meta": "Bangkok, Thailand · June–July 2025",
-  "year": "2025",
-  "sections": [
-   {
-    "title": "realme × Budweiser: After Hours",
-    "kicker": "From Canva · 9 slides",
-    "text": "The full campaign concept deck for the realme 15 Series × Budweiser launch, from the Pre-PR mystery boxes sent to KOLs, to the After Dark night-market event, to the Post-PR regional bar pop-ups.",
-    "tags": [],
-    "meta": "",
-    "imgs": [
-     2,
-     3,
-     4,
-     5,
-     6,
-     7,
-     8,
-     9,
-     10
-    ],
-    "canva": "realme"
-   }
-  ],
-  "images": [
-   [
-    "images/w/pr/01.jpg",
-    1600,
-    911
-   ],
-   [
-    "images/w/pr/02.jpg",
-    1600,
-    1200
-   ],
-   [
-    "images/canva/realme/01.jpg",
-    1920,
-    1080
-   ],
-   [
-    "images/canva/realme/02.jpg",
-    1920,
-    1080
-   ],
-   [
-    "images/canva/realme/03.jpg",
-    1920,
-    1080
-   ],
-   [
-    "images/canva/realme/04.jpg",
-    1920,
-    1080
-   ],
-   [
-    "images/canva/realme/05.jpg",
-    1920,
-    1080
-   ],
-   [
-    "images/canva/realme/06.jpg",
-    1920,
-    1080
-   ],
-   [
-    "images/canva/realme/07.jpg",
-    1920,
-    1080
-   ],
-   [
-    "images/canva/realme/08.jpg",
-    1920,
-    1080
-   ],
-   [
-    "images/canva/realme/09.jpg",
-    1920,
-    1080
-   ]
-  ],
-  "intro_imgs": [
-   0,
-   1
-  ],
-  "role": "PR Coordinator",
-  "tally": [
-   [
-    "5+",
-    "bilingual press releases"
-   ],
-   [
-    "14",
-    "KOL partners vetted"
-   ]
-  ],
-  "highlight": "a live Coway crisis response"
- },
- {
-  "id": "first-global-robotics",
-  "title": "FIRST Global Robotics, Geneva",
-  "category": "Brand Work",
-  "summary": "Led Thailand's team to 36th place globally, directing the complete brand identity including logo, team shirts, and social media, while securing sponsorships and managing cross-cultural team dynamics on an international stage.",
-  "tags": [
-   "Brand Strategy",
-   "Leadership",
-   "Visual Identity"
-  ],
-  "meta": "Geneva, Switzerland · 2022",
-  "year": "2022",
-  "sections": [],
-  "images": [
-   [
-    "images/w/first-global-competition/01.jpg",
-    1600,
-    465
-   ],
-   [
-    "images/w/first-global-competition/02.jpg",
-    1600,
-    1343
-   ]
-  ],
-  "intro_imgs": [
-   0,
-   1
-  ],
-  "tally": [
-   [
-    "36th",
-    "place in the world"
-   ]
-  ],
-  "highlight": "36th place globally"
- },
- {
-  "id": "mine-soap",
-  "title": "MINE Soap",
-  "category": "Brand Work",
-  "summary": "Built brand positioning and visual identity for a two-product natural beauty line, establishing a clear and cohesive market presence. Developed and managed a TikTok-led content calendar, and used engagement data to refine the content strategy around what resonated most with the audience.",
-  "tags": [
-   "Brand Positioning",
-   "Visual Identity",
-   "TikTok Strategy",
-   "Content Analytics"
-  ],
-  "meta": "Bangkok, Thailand · 2024–2025",
-  "year": "2024–2025",
-  "sections": [],
-  "images": [
-   [
-    "images/w/mine-soap-business/01.jpg",
-    1600,
-    646
-   ],
-   [
-    "images/w/mine-soap-business/02.jpg",
-    1113,
-    1600
-   ],
-   [
-    "images/w/mine-soap-business/03.jpg",
-    1600,
-    891
-   ]
-  ],
-  "intro_imgs": [
-   0,
-   1,
-   2
-  ],
-  "highlight": "used engagement data to refine the content strategy",
-  "hangtag": {
-   "name": "MINE",
-   "line": "Natural beauty · Bangkok",
-   "rows": [
-    [
-     "Line",
-     "Two products"
-    ],
-    [
-     "Channel",
-     "TikTok-led content"
-    ],
-    [
-     "Years",
-     "2024–2025"
-    ]
-   ]
-  }
- },
- {
-  "id": "engerra",
-  "title": "Engerra Handmade Bags",
-  "category": "Brand Work",
-  "summary": "Co-founded a handmade bag business during the pandemic, identifying a market shift toward functional adaptable products for remote work. Attended leather workshops, designed the collection, and marketed a line that sold 15+ bags.",
-  "tags": [
-   "Entrepreneurship",
-   "Product Design",
-   "Market Research"
-  ],
-  "meta": "Bangkok, Thailand · 2020–2021",
-  "year": "2020–2021",
-  "sections": [],
-  "images": [
-   [
-    "images/w/engerra-handmade-bag-business/01.jpg",
-    1600,
-    406
-   ]
-  ],
-  "intro_imgs": [
-   0
-  ],
-  "highlight": "sold 15+ bags",
-  "hangtag": {
-   "name": "Engerra",
-   "line": "Handmade bags · Bangkok",
-   "rows": [
-    [
-     "Sold",
-     "15+ bags"
-    ],
-    [
-     "Learned",
-     "Leather workshops"
-    ],
-    [
-     "Years",
-     "2020–2021"
-    ]
-   ]
-  }
- },
- {
   "id": "syracuse-extracurricular",
   "title": "Lunar New Year 2026, Syracuse University",
   "category": "Brand Work",
@@ -2729,6 +2167,573 @@ window.PROJECTS = [
   },
   "highlight": "Syracuse University staff shared the artwork with alumni, parents and students on LinkedIn",
   "look": "drop"
+ },
+ {
+  "id": "first-global-robotics",
+  "title": "FIRST Global Robotics, Geneva",
+  "category": "Brand Work",
+  "summary": "Led Thailand's team to 36th place globally, directing the complete brand identity including logo, team shirts, and social media, while securing sponsorships and managing cross-cultural team dynamics on an international stage.",
+  "tags": [
+   "Brand Strategy",
+   "Leadership",
+   "Visual Identity"
+  ],
+  "meta": "Geneva, Switzerland · 2022",
+  "year": "2022",
+  "sections": [],
+  "images": [
+   [
+    "images/w/first-global-competition/01.jpg",
+    1600,
+    465
+   ],
+   [
+    "images/w/first-global-competition/02.jpg",
+    1600,
+    1343
+   ]
+  ],
+  "intro_imgs": [
+   0,
+   1
+  ],
+  "tally": [
+   [
+    "36th",
+    "place in the world"
+   ]
+  ],
+  "highlight": "36th place globally"
+ },
+ {
+  "id": "asb-extracurriculars",
+  "title": "Leadership & Extracurriculars, ASB",
+  "category": "Brand Work",
+  "summary": "",
+  "tags": [],
+  "meta": "",
+  "year": "2022–2024",
+  "sections": [
+   {
+    "title": "Cinderella the Musical - Lighting Design & Operation",
+    "text": "Designed and operated all theatrical lighting for the school's production of Cinderella, managing lighting cues, color schemes, and atmospheric effects to enhance the emotional impact of each scene, from the magical transformation to intimate character moments.",
+    "tags": [
+     "Theatrical Lighting",
+     "Stage Production",
+     "Visual Design"
+    ],
+    "meta": "Bangkok, Thailand · 2023",
+    "imgs": [
+     0
+    ]
+   },
+   {
+    "title": "TEDxYouth - Poster Design",
+    "text": "Designed the promotional poster for our school's first-ever TEDxYouth event, establishing the visual identity for this inaugural occasion.",
+    "tags": [
+     "Graphic Design",
+     "Visual Identity"
+    ],
+    "meta": "Bangkok, Thailand · 2024",
+    "imgs": [
+     1
+    ]
+   },
+   {
+    "title": "AquaX F1 in Schools - Logo Design",
+    "text": "Designed a logo where the \"A\" in Aqua forms a shark fin and the \"X\" becomes a sea wave, connecting speed, precision, and aquatic identity in a single mark. Completed within a one-week deadline.",
+    "tags": [
+     "Logo Design",
+     "Brand Identity",
+     "Typography"
+    ],
+    "meta": "Bangkok, Thailand · 2023",
+    "imgs": [
+     2
+    ]
+   },
+   {
+    "title": "National Honor Society - Sticker Design",
+    "text": "Designed promotional stickers for the NHS Christmas event booth, serving as both marketing materials and keepsakes for the school community.",
+    "tags": [
+     "Graphic Design",
+     "Promotional Design"
+    ],
+    "meta": "Bangkok, Thailand · 2023",
+    "imgs": [
+     3
+    ]
+   },
+   {
+    "title": "MPED International Art & Design - Tetra Award",
+    "text": "Won the Tetra Award in the High School Division at the MPED International Art & Design Competition in Seoul, Korea, for a piece exploring mental health in the K-pop industry.",
+    "tags": [
+     "Illustration",
+     "Art & Design",
+     "Award"
+    ],
+    "meta": "Seoul, Korea · April 2022",
+    "imgs": [
+     4
+    ]
+   }
+  ],
+  "images": [
+   [
+    "images/w/high-school-extracurricular-activities/01.jpg",
+    1600,
+    555
+   ],
+   [
+    "images/w/high-school-extracurricular-activities/02.jpg",
+    1600,
+    463
+   ],
+   [
+    "images/w/high-school-extracurricular-activities/03.jpg",
+    1600,
+    431
+   ],
+   [
+    "images/w/high-school-extracurricular-activities/04.jpg",
+    1600,
+    497
+   ],
+   [
+    "images/w/high-school-extracurricular-activities/05.jpg",
+    1600,
+    1250
+   ]
+  ],
+  "intro_imgs": [],
+  "tabs": true
+ },
+ {
+  "id": "student-council",
+  "title": "President, Student Council '24",
+  "category": "Brand Work",
+  "summary": "Served as Student Council President and Class of 2024 representative, directing 15+ school-wide events annually, managing social media, and designing all promotional materials.",
+  "tags": [
+   "Leadership",
+   "Event Direction",
+   "Brand Management",
+   "Social Media"
+  ],
+  "meta": "Bangkok, Thailand · 2022–2024",
+  "year": "2022–2024",
+  "sections": [
+   {
+    "title": "Student Council Instagram & Social Media",
+    "text": "Managed Student Council's social media presence for two years, creating content that documented events, promoted activities, and built community connections across the school.",
+    "tags": [
+     "Social Media",
+     "Content Creation",
+     "Brand Voice"
+    ],
+    "meta": "Bangkok, Thailand · 2022–2024",
+    "imgs": [
+     0,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23
+    ],
+    "tab": "Student Council Instagram & Social Media"
+   },
+   {
+    "title": "Halloween Festival - Event Direction",
+    "text": "Directed the largest Student Council event of the year, transforming campus into a full-scale Halloween festival. Managed all logistics, booked performers, oversaw haunted house construction, and coordinated vendors throughout.",
+    "tags": [
+     "Event Direction",
+     "Production",
+     "Vendor Management"
+    ],
+    "meta": "Bangkok, Thailand · 2023",
+    "imgs": [
+     1
+    ],
+    "videos": [
+     [
+      "images/video/halloween.mp4",
+      "images/video/halloween.jpg",
+      854,
+      480
+     ]
+    ],
+    "tab": "Halloween Festival"
+   },
+   {
+    "title": "School Fair - Booth Management & Poster Design",
+    "text": "Set up and managed a food booth selling shaved ice and ramen, handling menu planning, pricing, and day-of operations. Designed the promotional poster for the 2023 fair.",
+    "tags": [
+     "Event Operations",
+     "Graphic Design",
+     "Booth Management"
+    ],
+    "meta": "Bangkok, Thailand · 2023",
+    "imgs": [
+     2
+    ],
+    "tab": "School Fair"
+   },
+   {
+    "title": "Valentine's Day - Rose Sale & Card Design",
+    "text": "Organized a school-wide rose sale, sourcing flowers from multiple vendors, designing custom Valentine's cards, and coordinating chocolate distribution to all faculty and staff.",
+    "tags": [
+     "Event Planning",
+     "Graphic Design",
+     "Vendor Management"
+    ],
+    "meta": "Bangkok, Thailand · 2024",
+    "imgs": [
+     3
+    ],
+    "tab": "Valentine's Day"
+   },
+   {
+    "title": "Class of 2024 Prom - Enchanted Night",
+    "text": "Led end-to-end planning and execution, from venue scouting and budget negotiation to theme development, promotional design, live entertainment booking, and day-of hosting.",
+    "tags": [
+     "Event Direction",
+     "Creative Production",
+     "Brand Experience"
+    ],
+    "meta": "Bangkok, Thailand · 2024",
+    "imgs": [
+     4,
+     24,
+     25,
+     26,
+     27,
+     28
+    ],
+    "tab": "Class of 2024 Prom"
+   },
+   {
+    "title": "Prom 2023 - Theme & Ticket Design",
+    "text": "Developed the creative vision for Prom 2023, designing the event theme and entry tickets that established the visual identity carried through all aspects of the evening.",
+    "tags": [
+     "Graphic Design",
+     "Event Design",
+     "Visual Identity"
+    ],
+    "meta": "Bangkok, Thailand · 2023",
+    "imgs": [
+     5
+    ],
+    "tab": "Prom 2023"
+   },
+   {
+    "title": "Sports Day - Event Director & Host",
+    "text": "Directed school-wide Sports Day across elementary, middle, and high school divisions. Coordinated the PE department, assigned supervisors, managed student leaders, and served as host throughout.",
+    "tags": [
+     "Event Direction",
+     "Logistics",
+     "Hosting"
+    ],
+    "meta": "Bangkok, Thailand · 2023",
+    "imgs": [
+     6
+    ],
+    "tab": "Sports Day"
+   },
+   {
+    "title": "Father’s Day performance",
+    "text": "Choreographed and taught a dance performance of \"ยามเย็น\" (Love at Sundown) by His Majesty King Bhumibol Adulyadej, bringing Student Council from behind the scenes onto the stage.",
+    "tags": [
+     "Performance",
+     "Cultural Storytelling",
+     "Choreography"
+    ],
+    "meta": "Bangkok, Thailand · 2023",
+    "imgs": [
+     7
+    ],
+    "videos": [
+     [
+      "images/video/fathers-day.mp4",
+      "images/video/fathers-day.jpg",
+      854,
+      480
+     ]
+    ],
+    "tab": "Father’s Day performance"
+   },
+   {
+    "title": "Theater Opening performance",
+    "text": "Invited by the school director to reprise our Father's Day performance at the official opening of the school's new theater, marking a historic milestone for the school community.",
+    "tags": [
+     "Performance",
+     "Cultural Heritage"
+    ],
+    "meta": "Bangkok, Thailand · 2024",
+    "imgs": [],
+    "videos": [
+     [
+      "images/video/theater-opening.mp4",
+      "images/video/theater-opening.jpg",
+      854,
+      480
+     ]
+    ],
+    "tab": "Theater Opening performance"
+   },
+   {
+    "title": "Senior Field Trip - Trip Organizer",
+    "text": "Planned and coordinated the three-day, two-night senior field trip, handling hotel negotiations, full itinerary planning, budget management, and logistics for the entire senior class.",
+    "tags": [
+     "Event Planning",
+     "Budget Management",
+     "Logistics"
+    ],
+    "meta": "Bangkok, Thailand · 2024",
+    "imgs": [
+     8
+    ],
+    "tab": "Senior Field Trip"
+   },
+   {
+    "title": "High School Field Trip - Trip Organizer, Supervisor, and Activities Director",
+    "text": "Volunteered as a senior to plan and direct the Grade 9–11 field trip, organizing the full itinerary, group logistics, and a water park visit. Designed a custom Werewolf-inspired card game for the evening activities and served as trip photographer.",
+    "tags": [
+     "Event Planning",
+     "Game Design",
+     "Photography"
+    ],
+    "meta": "Bangkok, Thailand · 2024",
+    "imgs": [
+     9,
+     10
+    ],
+    "tab": "High School Field Trip"
+   },
+   {
+    "title": "Senior Jacket - Design & Production",
+    "text": "Designed and coordinated the Class of 2024 senior jacket from concept to delivery, an American bomber varsity design featuring the entire cohort's signatures on the back. Adopted by students, faculty, and school director.",
+    "tags": [
+     "Product Design",
+     "Vendor Management",
+     "Brand Identity"
+    ],
+    "meta": "Bangkok, Thailand · 2024",
+    "imgs": [
+     11
+    ],
+    "tab": "Senior Jacket"
+   },
+   {
+    "title": "Class of 2024 Graduation Trip",
+    "text": "Planned and coordinated the post-graduation senior trip, managing destination research, accommodation bookings, transportation, itinerary, and budget for the entire graduating class.",
+    "tags": [
+     "Trip Planning",
+     "Logistics",
+     "Budget Management"
+    ],
+    "meta": "Bangkok, Thailand · 2024",
+    "imgs": [
+     12
+    ],
+    "tab": "Class of 2024 Graduation Trip"
+   },
+   {
+    "title": "ASB Basketball T-Shirt Design",
+    "text": "Designed a basketball shirt for a charity fundraiser, creating the complete concept and graphics. The project didn't reach production but taught valuable lessons about merchandise design for social impact.",
+    "tags": [
+     "Graphic Design",
+     "Merchandise Design"
+    ],
+    "meta": "Bangkok, Thailand · 2023",
+    "imgs": [
+     13,
+     29,
+     30,
+     31,
+     32
+    ],
+    "tab": "ASB Basketball T-Shirt Design"
+   }
+  ],
+  "images": [
+   [
+    "images/w/president-of-student-council/01.jpg",
+    1600,
+    1333
+   ],
+   [
+    "images/w/president-of-student-council/02.jpg",
+    1600,
+    399
+   ],
+   [
+    "images/w/president-of-student-council/03.jpg",
+    1600,
+    322
+   ],
+   [
+    "images/w/president-of-student-council/04.jpg",
+    1600,
+    671
+   ],
+   [
+    "images/w/president-of-student-council/05.jpg",
+    1600,
+    900
+   ],
+   [
+    "images/w/president-of-student-council/06.jpg",
+    1600,
+    306
+   ],
+   [
+    "images/w/president-of-student-council/07.jpg",
+    1600,
+    517
+   ],
+   [
+    "images/w/president-of-student-council/08.jpg",
+    1600,
+    884
+   ],
+   [
+    "images/w/president-of-student-council/09.jpg",
+    1600,
+    341
+   ],
+   [
+    "images/w/president-of-student-council/10.jpg",
+    1600,
+    1391
+   ],
+   [
+    "images/w/president-of-student-council/11.jpg",
+    1600,
+    510
+   ],
+   [
+    "images/w/president-of-student-council/12.jpg",
+    1600,
+    376
+   ],
+   [
+    "images/w/president-of-student-council/13.jpg",
+    1600,
+    802
+   ],
+   [
+    "images/w/president-of-student-council/14.jpg",
+    1600,
+    780
+   ],
+   [
+    "images/canva/stuco/01.jpg",
+    1200,
+    1200
+   ],
+   [
+    "images/canva/stuco/02.jpg",
+    1200,
+    1200
+   ],
+   [
+    "images/canva/stuco/03.jpg",
+    1200,
+    1200
+   ],
+   [
+    "images/canva/stuco/04.jpg",
+    1200,
+    1200
+   ],
+   [
+    "images/canva/stuco/05.jpg",
+    1200,
+    1200
+   ],
+   [
+    "images/canva/stuco/06.jpg",
+    1200,
+    1200
+   ],
+   [
+    "images/canva/stuco/07.jpg",
+    1200,
+    1200
+   ],
+   [
+    "images/canva/stuco/08.jpg",
+    1200,
+    1200
+   ],
+   [
+    "images/canva/stuco/09.jpg",
+    1200,
+    1200
+   ],
+   [
+    "images/canva/stuco/10.jpg",
+    1200,
+    1200
+   ],
+   [
+    "images/canva/prom/01.jpg",
+    1200,
+    1200
+   ],
+   [
+    "images/canva/prom/02.jpg",
+    1200,
+    1200
+   ],
+   [
+    "images/canva/prom/04.jpg",
+    1200,
+    1200
+   ],
+   [
+    "images/canva/prom/06.jpg",
+    1200,
+    1200
+   ],
+   [
+    "images/canva/prom/07.jpg",
+    1200,
+    1200
+   ],
+   [
+    "images/canva/bball/02.jpg",
+    1200,
+    1543
+   ],
+   [
+    "images/canva/bball/03.jpg",
+    1200,
+    1543
+   ],
+   [
+    "images/canva/bball/04.jpg",
+    1200,
+    1543
+   ],
+   [
+    "images/canva/bball/05.jpg",
+    1200,
+    1543
+   ]
+  ],
+  "intro_imgs": [],
+  "tally": [
+   [
+    "15+",
+    "school-wide events a year"
+   ]
+  ],
+  "tabs": "flip to an event"
  },
  {
   "id": "creel-house",
