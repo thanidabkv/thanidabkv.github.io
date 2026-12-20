@@ -4512,6 +4512,149 @@ window.PROJECTS = [
   "highlight": "distributed across 300+ libraries in Thailand"
  },
  {
+  "id": "prl-315",
+  "title": "PRL 315: Brick LLC Research Report",
+  "category": "Coursework",
+  "role": "Research Director",
+  "summary": "A semester-long research report for Brick, the $59 device you tap your phone on to lock distracting apps. Our class agency, NextWave PR, asked how Brick could build the same trust with parents, educators and working professionals that it already has with Gen Z. I was Research Director. I ran the Brandwatch social listening, wrote the Boolean query, built the competitor comparison that became our opportunity statement, did one of the interviews, and compiled and edited the final report.",
+  "tags": [
+   "Social Listening",
+   "Brandwatch",
+   "PR Research",
+   "Audience Insight"
+  ],
+  "meta": "Syracuse, NY · Fall 2026",
+  "year": "Fall 2026",
+  "tally": [
+   [
+    "5,186",
+    "Brick mentions tracked, Jan 2024 to Nov 2026"
+   ],
+   [
+    "38%",
+    "share of voice, ahead of Opal, Bloom and Unpluq"
+   ],
+   [
+    "0.014%",
+    "of parents' screen-time talk names Brick"
+   ]
+  ],
+  "highlight": "became our opportunity statement",
+  "tabs": true,
+  "images": [
+   [
+    "images/w/prl-315/01-volume.jpg",
+    1600,
+    732
+   ],
+   [
+    "images/w/prl-315/02-platforms.jpg",
+    1600,
+    826
+   ],
+   [
+    "images/w/prl-315/03-share-of-voice.jpg",
+    1600,
+    736
+   ],
+   [
+    "images/w/prl-315/04-positive-share.jpg",
+    1600,
+    733
+   ],
+   [
+    "images/w/prl-315/05-opportunity-gap.jpg",
+    1600,
+    621
+   ],
+   [
+    "images/w/prl-315/06-sentiment.jpg",
+    1600,
+    700
+   ],
+   [
+    "images/w/prl-315/07-word-cloud.jpg",
+    1600,
+    925
+   ]
+  ],
+  "intro_imgs": [],
+  "sections": [
+   {
+    "kicker": "01",
+    "title": "Volume Over Time",
+    "tab": "Volume",
+    "meta": "Brandwatch · Jan 2024–Nov 2026",
+    "text": "I tracked every public mention of Brick across X, news sites, Reddit, Facebook, Bluesky and YouTube. Conversation grew every year, from 636 mentions in 2024 to 3,371 in 2026. The biggest weekly spike, up 1,361% in late April 2026, came from 184 news stories. Most of Brick's attention was earned coverage and creators, not planned campaigns.",
+    "tags": [
+     "Social Listening",
+     "Boolean Query"
+    ],
+    "imgs": [
+     0,
+     1
+    ]
+   },
+   {
+    "kicker": "02",
+    "title": "Competitors",
+    "tab": "Competitors",
+    "meta": "Brick vs. Opal, Bloom and Unpluq",
+    "text": "Brick leads the category on volume with 38% share of voice. Volume isn't warmth, though. Only 25% of Brick's opinionated mentions were positive, against 61% for Bloom, so a lot of the talk is people arguing about the price or the idea.",
+    "tags": [
+     "Share of Voice",
+     "Sentiment"
+    ],
+    "imgs": [
+     2,
+     3
+    ]
+   },
+   {
+    "kicker": "03",
+    "title": "The Opportunity Gap",
+    "tab": "The gap",
+    "meta": "Parents · Schools · Workplaces",
+    "text": "This chart is the one the report is built on. Parents, schools and workplaces talk about screen time constantly: 438K parent mentions, over a million from schools and educators, 98K about work. Brick shows up in almost none of it. That's 0.014% of the parent conversation, 0.002% for schools and 0.136% for workplaces.",
+    "tags": [
+     "Audience Research",
+     "Opportunity Statement"
+    ],
+    "imgs": [
+     4
+    ]
+   },
+   {
+    "kicker": "04",
+    "title": "What People Say",
+    "tab": "Sentiment",
+    "meta": "Sentiment and topics",
+    "text": "Sentiment over time, and the topics, people and hashtags that come up next to Brick. #getbrick, social media and mobile app lead, with Black Friday and the price close behind.",
+    "tags": [
+     "Sentiment Analysis",
+     "Topic Mapping"
+    ],
+    "imgs": [
+     5,
+     6
+    ]
+   },
+   {
+    "kicker": "05",
+    "title": "Findings and Recommendations",
+    "tab": "Findings",
+    "meta": "Focus group · Survey · Interviews",
+    "text": "The rest of the team ran a focus group with eight non-users aged 17 to 53, interviews with three Brick users, and a survey of 95 Syracuse students. 93% of the students said they spend too much time on their phones, but 73% would pay $25 or less for a fix. Only 1% said a social media campaign would make them rethink their phone use. Users trusted Brick because of friends and unpaid posts. So we recommended earned-media pitches on burnout for workplaces, family screen-time content for parents, positioning Brick as a flexible alternative to Yondr pouches in schools, and more real user stories.",
+    "tags": [
+     "Focus Group",
+     "Survey",
+     "Recommendations"
+    ],
+    "imgs": []
+   }
+  ]
+ },
+ {
   "id": "prl-214",
   "title": "PRL 214: Writing for PR: Media and Message",
   "category": "Coursework",
