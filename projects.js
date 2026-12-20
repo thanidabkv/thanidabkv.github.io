@@ -2322,7 +2322,24 @@ window.PROJECTS = [
     "months from concept"
    ]
   ],
-  "highlight": "20,000 THB in sales within four months"
+  "trail": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  "trailSay": "move your cursor across (or tap)"
  },
  {
   "id": "asb-cultural-events",
@@ -2426,7 +2443,8 @@ window.PROJECTS = [
   "intro_imgs": [
    0,
    1
-  ]
+  ],
+  "krathong": "Loy Krathong, every November"
  },
  {
   "id": "vivaldi-pr",
@@ -2608,7 +2626,25 @@ window.PROJECTS = [
    1,
    2
   ],
-  "highlight": "used engagement data to refine the content strategy"
+  "highlight": "used engagement data to refine the content strategy",
+  "hangtag": {
+   "name": "MINE",
+   "line": "Natural beauty · Bangkok",
+   "rows": [
+    [
+     "Line",
+     "Two products"
+    ],
+    [
+     "Channel",
+     "TikTok-led content"
+    ],
+    [
+     "Years",
+     "2024–2025"
+    ]
+   ]
+  }
  },
  {
   "id": "engerra",
@@ -2633,13 +2669,25 @@ window.PROJECTS = [
   "intro_imgs": [
    0
   ],
-  "tally": [
-   [
-    "15+",
-    "handmade bags sold"
+  "highlight": "sold 15+ bags",
+  "hangtag": {
+   "name": "Engerra",
+   "line": "Handmade bags · Bangkok",
+   "rows": [
+    [
+     "Sold",
+     "15+ bags"
+    ],
+    [
+     "Learned",
+     "Leather workshops"
+    ],
+    [
+     "Years",
+     "2020–2021"
+    ]
    ]
-  ],
-  "highlight": "sold 15+ bags"
+  }
  },
  {
   "id": "syracuse-extracurricular",
@@ -2679,7 +2727,8 @@ window.PROJECTS = [
    "label": "See the post on LinkedIn",
    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7430214567873568770/"
   },
-  "highlight": "Syracuse University staff shared the artwork with alumni, parents and students on LinkedIn"
+  "highlight": "Syracuse University staff shared the artwork with alumni, parents and students on LinkedIn",
+  "look": "drop"
  },
  {
   "id": "creel-house",
@@ -4897,6 +4946,11 @@ window.PROJECTS = [
    ]
   ],
   "intro_imgs": [],
-  "tabs": "flip to a project"
+  "certificate": {
+   "school": "Syracuse University",
+   "course": "Introduction to Graphic Design",
+   "line": "VIS 207 · four projects by Thanida Boonkangvan",
+   "term": "Fall 2026"
+  }
  }
 ];

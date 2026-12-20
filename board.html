@@ -557,9 +557,22 @@ window.LOVES = [
   if (window.ResizeObserver && bf) { var roT; new ResizeObserver(function(){ clearTimeout(roT); roT = setTimeout(fitIntro, 60); }).observe(bf); }
   function begin(el, x, y){ var bw = board.getBoundingClientRect().width, s = saved[keyOf(el)]; if (!s) { var t = (el.style.translate || '').split(' '); s = [(parseFloat(t[0]) || 0) / bw, (parseFloat(t[1]) || 0) / bw]; if (el.style.top) s[1] += parseFloat(el.style.top) / bw; if (el.style.left) s[0] += parseFloat(el.style.left) / bw; el.style.top = ''; el.style.left = ''; } return { el: el, x: x, y: y, dx: s[0] * bw, dy: s[1] * bw, bw: bw, on: false }; }
   function lift(c){ c.on = true; c.el.classList.add(c.el.dataset.move ? 'moving' : 'grab'); c.el.style.zIndex = (c.el.dataset.move ? 40 : 0) + (++z); var sp = c.el.closest('.love'); if (sp && !c.el.classList.contains('card')) sp.querySelectorAll('.card').forEach(function(k){ k.style.zIndex = ++z; }); }
-  function follow(c, x, y){ place(c.el, c.dx + x - c.x, c.dy + y - c.y); }
+  function follow(c, x, y){ place(c.el, c.dx + x - c.x, c.dy + y - c.y); swing(c, x); }
+  // taped things swing while you drag them (tilt follows how fast your hand moves) and spring back level when dropped.
+  // The tilt is never saved, so saved layouts stay as they were. Off with reduced motion.
+  var swingOK = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function swing(c, x){
+    if (!swingOK) return; var now = performance.now();
+    if (c.lx != null) { var v = (x - c.lx) / Math.max(16, now - c.lt); c.sw = (c.sw || 0) * 0.7 + Math.max(-9, Math.min(9, v * 7)) * 0.3; c.el.style.transition = 'rotate .12s linear'; c.el.style.rotate = c.sw.toFixed(2) + 'deg'; }
+    c.lx = x; c.lt = now;
+  }
+  function settle(c){
+    if (!swingOK || c.lx == null) return; var el = c.el;
+    el.style.transition = 'rotate .55s cubic-bezier(.3,1.7,.4,1)'; el.style.rotate = '0deg';
+    setTimeout(function(){ el.style.transition = ''; el.style.rotate = ''; }, 600);
+  }
   function drop(c, x, y){
-    c.el.classList.remove('grab', 'moving');
+    c.el.classList.remove('grab', 'moving'); settle(c);
     if (!c.on) return;
     saved[keyOf(c.el)] = [(c.dx + x - c.x) / c.bw, (c.dy + y - c.y) / c.bw]; save(); if (c.el.dataset.move) fitIntro();
     justMoved = true; setTimeout(function(){ justMoved = false; }, 60);
@@ -578,7 +591,7 @@ window.LOVES = [
     e.preventDefault(); follow(cur, e.clientX, e.clientY);
   });
   addEventListener('pointerup', function(e){ if (!cur || e.pointerType === 'touch') return; var c = cur; cur = null; drop(c, e.clientX, e.clientY); });
-  addEventListener('pointercancel', function(e){ if (!cur || e.pointerType === 'touch') return; cur.el.classList.remove('grab', 'moving'); cur = null; applyAll(); });
+  addEventListener('pointercancel', function(e){ if (!cur || e.pointerType === 'touch') return; settle(cur); cur.el.classList.remove('grab', 'moving'); cur = null; applyAll(); });
   // touch: press and hold, then drag
   board.addEventListener('touchstart', function(e){
     if (e.touches.length > 1) { clearTimeout(hold); cur = null; return; }
@@ -595,7 +608,7 @@ window.LOVES = [
     clearTimeout(hold); if (!cur) return; var c = cur, t = e.changedTouches[0]; cur = null;
     if (c.on) { e.preventDefault(); drop(c, t.clientX, t.clientY); }
   });
-  board.addEventListener('touchcancel', function(){ clearTimeout(hold); if (cur) { cur.el.classList.remove('grab', 'moving'); cur = null; applyAll(); } });
+  board.addEventListener('touchcancel', function(){ clearTimeout(hold); if (cur) { settle(cur); cur.el.classList.remove('grab', 'moving'); cur = null; applyAll(); } });
   // a drag never counts as a click; a plain click on a print or note follows its link
   board.addEventListener('click', function(e){ if (justMoved) { e.preventDefault(); e.stopPropagation(); } }, true);
   board.addEventListener('click', function(e){ var o = e.target.closest('.obj'); if (o && !o.matches('a') && o.dataset.go) go(o); });
