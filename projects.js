@@ -3487,6 +3487,19 @@ window.PROJECTS = [
   "year": "2022–Now",
   "sections": [
    {
+    "kicker": "Darkroom",
+    "title": "Develop a print",
+    "text": "In a darkroom the picture shows up slowly in the tray. The shadows come first and the highlights last. Rub the paper to try it. This frame is from my Ilford HP5 roll: one lamp, one late night of homework.",
+    "darkroom": {
+     "img": "images/om4/10.jpg",
+     "w": 1400,
+     "h": 868,
+     "alt": "Black-and-white film photo: someone typing on a laptop at night, lit by a single floor lamp.",
+     "note": "rub the paper to bring it up",
+     "done": "fixed, rinsed, hung to dry"
+    }
+   },
+   {
     "title": "Olympus OM-4 · Ilford HP5",
     "kicker": "Black & White Film",
     "meta": "Syracuse, NY",

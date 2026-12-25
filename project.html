@@ -215,6 +215,22 @@ h1{grid-column:1/span 9;margin:12px 0 0;font-family:var(--display);font-weight:4
 mark.hl{color:inherit;background:linear-gradient(100deg,transparent 0 .2em,color-mix(in srgb,var(--glaze) 75%,transparent) .4em calc(100% - .3em),transparent) 0 70%/0% 62% no-repeat;transition:background-size .6s cubic-bezier(.3,.7,.2,1);padding:0 .08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 mark.hl.on{background-size:100% 62%}
 
+/* Darkroom: a sheet of photo paper in a developer tray. Rub it to bring the picture up. */
+.darkroom .copy{grid-column:1/span 4}
+.darkroom .dr{grid-column:5/-1;margin:0}
+.dr .tray{background:#141B18;border-radius:14px;padding:clamp(18px,3.4vw,44px);
+  background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.028) 0 2px,transparent 2px 26px);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),inset 0 14px 34px rgba(0,0,0,.55)}
+.dr-print{background:#F4F5F1;padding:3.2%;transform:rotate(-1.2deg);box-shadow:0 10px 26px rgba(0,0,0,.45);transition:transform .5s cubic-bezier(.2,.75,.15,1)}
+.dr.done .dr-print{transform:rotate(-.4deg)}
+.dr-print canvas{display:block;width:100%;height:100%;background:#EDEFEA;touch-action:none;cursor:crosshair}
+.dr figcaption{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px}
+.dr-note{font-family:"Nanum Pen Script",cursive;font-size:1.45rem;line-height:1.1;color:var(--celadon)}
+.dr-btns{display:flex;gap:8px}
+.dr-btns button{font:500 .82rem var(--body);color:var(--ink);background:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;transition:border-color .2s}
+.dr-btns button:hover{border-color:var(--ink)}
+@media (max-width:860px){.darkroom .copy,.darkroom .dr{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){.dr-print{transition:none}}
 /* Photo looks, set per section with "look". */
 .look-stamp .pic{--r:5px;background:var(--sheet);padding:12px;
   -webkit-mask:radial-gradient(var(--r) at var(--r) var(--r),#0000 97%,#000) calc(-1*var(--r)) calc(-1*var(--r))/calc(2.6*var(--r)) calc(2.6*var(--r)) round,linear-gradient(#000 0 0) center/calc(100% - 2*var(--r)) calc(100% - 2*var(--r)) no-repeat;
@@ -444,7 +460,8 @@ mark.hl.on{background-size:100% 62%}
   <div class="c" id="lb-c"></div>
 </div>
 
-<script src="projects.js?v=20261225c"></script>
+<script src="darkroom.js?v=20261225b"></script>
+<script src="projects.js?v=20261225d"></script>
 <script>
 (function(){
   var P = window.PROJECTS || [];
@@ -565,6 +582,7 @@ mark.hl.on{background-size:100% 62%}
       if(o.paper) c += '<details class="paper"><summary>Read the full paper</summary><h3>'+esc(o.paper.title)+'</h3><span class="small">'+esc(o.paper.byline)+'</span>'+o.paper.paras.map(function(x){return '<p>'+esc(x)+'</p>'}).join('')+'</details>';
       var LIMIT = 8, body;
       if(o.spec) return '<section class="'+cls+'"><div class="copy">'+c+'</div>'+specimen(o.spec)+'</section>';
+      if(o.darkroom){ var dr = o.darkroom; return '<section class="story darkroom"><div class="copy">'+c+'</div><figure class="dr" data-src="'+esc(dr.img)+'"><div class="tray"><div class="dr-print" style="aspect-ratio:'+dr.w+'/'+dr.h+'"><canvas role="img" aria-label="'+esc(dr.alt)+'"></canvas></div></div><figcaption><span class="dr-note" aria-live="polite" data-start="'+esc(dr.note)+'" data-done="'+esc(dr.done)+'">'+esc(dr.note)+'</span><span class="dr-btns"><button type="button" class="dr-all">Develop it all</button><button type="button" class="dr-new" hidden>New sheet</button></span></figcaption></figure></section>'; }
       if(o.charts) return '<section class="story"'+(o.sid?' id="'+o.sid+'"':'')+'><div class="copy">'+c+'</div><div class="charts">'+o.charts.map(chartCard).join('')+'</div></section>';
       // long-scroll layout: every photo in one column, the text pinned beside it
       if(o.scroll) return '<section class="story scroll'+(o.look ? ' look-'+o.look : '')+'"><div class="copy">'+c+'</div><div class="scroll-col">'+list.map(function(i){return pic(i)}).join('')+'</div></section>';
@@ -646,6 +664,7 @@ mark.hl.on{background-size:100% 62%}
     page.querySelectorAll('.chart').forEach(function(el){ if(io2 && !still) io2.observe(el); else el.classList.add('in'); });
     page.querySelectorAll('.look-drop').forEach(function(el){ if(io2 && !still) io2.observe(el); else el.classList.add('in'); });
     page.querySelectorAll('.trail').forEach(trail);
+    if(window.Darkroom) Darkroom.init(page);
   }
   // the trail pad: a post every ~80px of cursor travel, or one per tap; reduced motion gets a still fan instead
   function trail(pad){
