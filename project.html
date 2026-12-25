@@ -80,7 +80,7 @@ h1{grid-column:1/span 9;margin:12px 0 0;font-family:var(--display);font-weight:4
 
 /* Story blocks: text in a narrow column, that section's photos in the wide one; sides alternate.
    3+ photos: the text stays pinned while the photos scroll past in two columns. */
-.story{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:28px 40px;padding-block:clamp(72px,9vw,144px);border-top:1px solid var(--line);align-items:start}
+.story{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:28px 40px;padding-block:clamp(56px,6vw,96px);border-top:1px solid var(--line);align-items:start}
 .story:first-of-type{border-top:0}
 .story[id]{scroll-margin-top:calc(40px + env(safe-area-inset-top,0px))}
 .copy{grid-column:1/span 5;display:grid;gap:14px;min-width:0}
@@ -138,6 +138,9 @@ h1{grid-column:1/span 9;margin:12px 0 0;font-family:var(--display);font-weight:4
 .ext{justify-self:start;font:500 .9rem var(--body);color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--celadon)}
 .ext:hover{color:var(--celadon)}
 .story.solo .copy > .ext{grid-column:5/-1}
+/* numbers and section tabs sit under the overview text, so the left column does not run long beside empty space */
+.story.solo .copy > .tally,.story.solo .copy > .tabsx-l,.story.solo .copy > .tabsx{grid-column:5/-1}
+.story.solo .copy > .tally{margin-top:18px;gap:18px 44px}
 /* Links that carry a picture show as two sheets laid on the desk, slightly askew, instead of a text link */
 .pages{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:6px}
 .page{display:grid;gap:10px;text-decoration:none;color:var(--ink)}
@@ -405,7 +408,7 @@ mark.hl.on{background-size:100% 62%}
   .pics-wrap{grid-column:1/-1}
   .copy,.pics,.story.flip .copy,.story.flip .pics,.story.wide .copy,.story.wide .pics,.story.many .copy,.story.many .pics{grid-column:1/-1;grid-row:auto}
   .story.many .copy{position:static}
-  .story.solo .copy > *,.story.solo .copy > p,.story.solo .copy > .tags,.story.solo .copy > .paper{grid-column:1/-1;grid-row:auto}
+  .story.solo .copy > *,.story.solo .copy > p,.story.solo .copy > .tags,.story.solo .copy > .paper,.story.solo .copy > .ext,.story.solo .copy > .pages,.story.solo .copy > .tally,.story.solo .copy > .tabsx-l,.story.solo .copy > .tabsx{grid-column:1/-1;grid-row:auto}
 }
 @media (max-width:560px){
   .nav li.hide-s{display:none}
