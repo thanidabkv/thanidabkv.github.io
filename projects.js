@@ -552,6 +552,27 @@ window.PROJECTS = [
     ]
    },
    {
+    "title": "Growth Plan for the UNESCO Crowd",
+    "kicker": "Research and toolkit · Nov 2026",
+    "text": "Wat Phra Mahathat became a UNESCO World Heritage Site in July 2026, and more first-time guests started walking over from the temple. I read 85 recent Google reviews and grouped them by theme. Guests loved the curries, the free vegetables and the prices. Most of the fixable complaints were about missing information: what the set includes, why crab curry costs extra, and which of the five \"เมืองคอน\" shops is ours. The shop also had 0 owner replies on its last 150 reviews. So I wrote a growth plan in Thai and English, an order sign that shows what's included, reply drafts for every review, a Thai shoot list the staff can film on a phone, and messages to tour vans in Thai, English and Malay.",
+    "hl": "Most of the fixable complaints were about missing information",
+    "tags": [
+     "Review Analysis",
+     "Growth Plan",
+     "Trilingual Copy"
+    ]
+   },
+   {
+    "title": "How I Used AI",
+    "kicker": "Claude and Claude Code",
+    "text": "I run this from Syracuse and the shop is in Nakhon Si Thammarat, so I used Claude to do the slow parts. It read the reviews and listings with me, helped me write and debug the website code, and drafted captions and replies in three languages. I picked what to fix first, set the family voice (\"ร้านเรา\", warm and plain, no hard selling) and checked every fact and price against what my family knows. One rule stayed the same the whole time: the AI drafts, and a person in my family posts, sends or pays.",
+    "tags": [
+     "AI Workflow",
+     "Claude Code",
+     "Remote Management"
+    ]
+   },
+   {
     "title": "Instagram Content",
     "kicker": "From Canva · 20 posts",
     "text": "A social series built around the restaurant's Southern Thai heritage, pairing close-up food photography with the new identity and bilingual copy: \"A legend that so many long to taste. The original, secret-recipe dishes of Mueang Khon.\"",
