@@ -71,7 +71,7 @@ a{color:inherit}
 .tabs a:hover,.tabs a:focus-visible{color:var(--paper)}
 .tabs a:hover::after,.tabs a:focus-visible::after{transform:none}
 .tabs .no{font-size:.62rem;color:color-mix(in srgb,var(--mist) 70%,transparent);margin-right:5px;vertical-align:.12em}
-@media (max-width:760px){.top>.mono:last-child{display:none}.tabs .no{display:none}}
+@media (max-width:760px){.top>.mono:last-child{order:3;width:100%;font-size:.74rem;opacity:.85}.tabs .no{display:none}}
 @media (max-width:420px){.tabs{gap:12px}.tabs a{font-size:.8rem}}
 
 /* tb monogram from the Project 01 logotype; a mask, so it takes the text color in both themes */
@@ -216,6 +216,6 @@ document.querySelectorAll('a[data-go]').forEach(function(a){a.addEventListener('
 addEventListener('pageshow',function(e){if(e.persisted)document.body.classList.remove('leaving')});
 </script>
 <script src="/widow.js?v=20261207d" defer></script>
-<script src="clock.js?v=20261225a" defer></script>
+<script src="clock.js?v=20261225b" defer></script>
 </body>
 </html>
