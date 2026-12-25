@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ask your coverage report · Thanida Boonkangvan</title>
+<meta name="description" content="An AI analyst agent I built with Claude. Ask a PR coverage report a question in plain English and watch the agent query the data, draw a chart and answer.">
+<link rel="icon" type="image/png" href="../images/brand/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Hanken+Grotesk:wght@400;500;600&family=Nanum+Pen+Script&display=swap">
+<style>
+:root{--paper:#EDEFEA;--ink:#141B18;--celadon:#3D6A58;--glaze:#A9C6B6;--muted:#55625C;--line:#CDD3CE;--card:#F7F8F5;
+--display:"EB Garamond",Georgia,serif;--body:"Hanken Grotesk",system-ui,sans-serif;--hand:"Nanum Pen Script","Comic Sans MS",cursive;
+--scrib:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M3 12C42 5 84 15 122 9S180 6 197 10' fill='none' stroke='%233D6A58' stroke-width='3.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M14 16C66 11 132 16 188 12' fill='none' stroke='%233D6A58' stroke-width='1.8' stroke-linecap='round' opacity='.55' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")}
+@media (prefers-color-scheme:dark){:root{--paper:#121815;--ink:#E7ECE8;--muted:#9AA8A1;--line:#2A3430;--card:#1A221E;--celadon:#7FB29B;
+--scrib:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M3 12C42 5 84 15 122 9S180 6 197 10' fill='none' stroke='%23A9C6B6' stroke-width='3.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M14 16C66 11 132 16 188 12' fill='none' stroke='%23A9C6B6' stroke-width='1.8' stroke-linecap='round' opacity='.55' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")}}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+h1,h2{font-family:var(--display);font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(2.2rem,5vw,3.4rem)}
+h2{font-size:clamp(1.5rem,3vw,2.1rem)}
+em.u{font-style:normal;background:var(--scrib) left 100%/100% .3em no-repeat;padding-bottom:.08em}
+.hand{font-family:var(--hand);font-size:1.45rem;line-height:1.1;color:var(--celadon)}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:18px;font-size:.92rem}
+.top a{text-decoration:none}
+.top a:hover{text-decoration:underline}
+.head{padding-block:12px 28px;display:grid;gap:10px}
+.head p{margin:0;max-width:62ch;color:var(--muted)}
+.app{display:grid;gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+@media(min-width:880px){.app{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
+.chat{padding:22px;display:flex;flex-direction:column;gap:16px}
+.ds{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.ds b{font:500 1.25rem var(--display)}
+.ds span,.small{font-size:.86rem;color:var(--muted)}
+.cols{display:flex;flex-wrap:wrap;gap:6px}
+.cols span{border:1px solid var(--line);border-radius:6px;padding:2px 8px;font-size:.82rem}
+.cols i{font-style:normal;color:var(--muted);margin-left:4px}
+.qs{display:flex;flex-direction:column;gap:8px}
+.qs button{font:500 .95rem/1.3 var(--body);text-align:left;min-height:44px;padding:10px 14px;border-radius:10px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.qs button::after{content:"Play ▸";font-weight:400;font-size:.82rem;color:var(--celadon);flex:none}
+.qs button:hover:not(:disabled){background:var(--ink);color:var(--paper)}
+.qs button:disabled{opacity:.45;cursor:default}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--celadon);outline-offset:2px}
+#log{display:flex;flex-direction:column;gap:14px}
+.msg.user{align-self:flex-end;background:var(--ink);color:var(--paper);padding:9px 14px;border-radius:14px 14px 4px 14px;max-width:88%}
+.msg.ai{border-left:2px solid var(--celadon);padding-left:12px}
+.steps{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-direction:column;gap:4px}
+.steps li{font-size:.88rem;color:var(--muted)}
+.steps summary{cursor:pointer;list-style:none;display:flex;gap:8px;align-items:baseline}
+.steps summary::-webkit-details-marker{display:none}
+.steps summary b{font-weight:600;color:var(--celadon);font-size:.78rem;flex:none}
+.steps pre{font-size:.75rem;background:var(--paper);padding:8px 10px;border-radius:8px;margin:6px 0 2px;overflow-x:auto;max-height:220px}
+.txt{white-space:pre-wrap}
+.row-btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ghost{font:500 .88rem var(--body);min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.panel{background:var(--celadon);color:#F3F6F2;padding:24px;display:flex;flex-direction:column;gap:10px;min-height:440px}
+.panel .lab{margin:0;font-size:.86rem;opacity:.8}
+.panel h2{color:#fff}
+#chart{flex:1;display:flex;flex-direction:column;justify-content:flex-start;padding-top:28px}
+.ph{border:1.5px dashed rgba(255,255,255,.6);border-radius:12px;padding:24px;max-width:30em}
+.ph .hand{color:#fff}
+.bars{display:flex;flex-direction:column;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:.9rem}
+.bar .l{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.track{height:22px}
+.fill{height:100%;background:#F3F6F2;border-radius:0 4px 4px 0;min-width:2px}
+.bar .v{font-variant-numeric:tabular-nums;font-weight:600}
+svg{display:block;width:100%;overflow:visible}
+svg text{font:13px var(--body);fill:#F3F6F2}
+.how{padding-block:44px 20px;display:grid;gap:18px}
+.flow{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.flow li{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card)}
+.flow b{display:block;font:500 1.15rem var(--display);margin-bottom:4px}
+.flow code{font-size:.85rem;color:var(--celadon)}
+.flow p{margin:0;font-size:.92rem;color:var(--muted)}
+.notes{display:grid;gap:8px;max-width:70ch;padding-bottom:40px}
+.notes p{margin:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:.86rem;width:100%}
+th,td{text-align:left;padding:6px 14px 6px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+footer{padding-block:24px 40px;font-size:.86rem;color:var(--muted)}
+@media(prefers-reduced-motion:no-preference){.fill{transition:width .4s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top" aria-label="Site"><a href="../index.html">Thanida B.</a><a href="../project.html#ask-your-data">← Back to the project</a></nav>
+
+  <header class="head">
+    <span class="hand">an AI analyst I built with Claude</span>
+    <h1>Ask your <em class="u">coverage</em> report</h1>
+    <p>PR reports are full of numbers that take hours to pull apart. Here, you ask a question in plain English. An agent picks its tools, queries the clippings, draws the chart and answers with the real figures. Pick a question to watch a recorded run.</p>
+  </header>
+
+  <main class="app">
+    <section class="chat" aria-label="Questions and answers">
+      <div>
+        <div class="ds"><b id="dsName"></b><span id="dsSize"></span></div>
+        <p class="small" style="margin:4px 0 0">Made-up sample data: a fictional skincare launch, June to November 2026.</p>
+      </div>
+      <div class="cols" id="cols"></div>
+      <div class="qs" id="qs"></div>
+      <div id="log" aria-live="polite"></div>
+      <div class="row-btns"><button type="button" class="ghost" id="clear" hidden>Clear</button></div>
+    </section>
+    <section class="panel" aria-label="Chart">
+      <p class="lab" id="cvl">Chart</p>
+      <h2 id="ctitle">The agent's chart lands here</h2>
+      <div id="chart"><div class="ph"><span class="hand">nothing yet</span><br>When a chart helps, the agent draws one with its <code>make_chart</code> tool.</div></div>
+    </section>
+  </main>
+
+  <section class="how" aria-labelledby="how-h">
+    <h2 id="how-h">How the agent works</h2>
+    <ol class="flow">
+      <li><b>1. Read the question</b><p>Claude gets the column names, five example rows and your question. Never the whole file.</p></li>
+      <li><b>2. Plan and query</b><p><code>describe_columns</code> and <code>query</code> filter, group and total the clippings. It can call them as often as it needs.</p></li>
+      <li><b>3. Draw the chart</b><p><code>make_chart</code> turns the query results into a bar or line chart.</p></li>
+      <li><b>4. Answer</b><p>Two to four sentences, using only numbers the tools returned. Every step stays visible, so you can check its work.</p></li>
+    </ol>
+    <div class="notes">
+      <p class="small">Open any step above an answer to see exactly what the agent asked for and what came back.</p>
+      <p class="small">This portfolio version replays runs I recorded with Claude, so it works without a login and costs nothing. The tool steps and charts are calculated live in your browser from the data below. The full version takes your own CSV and any question, and runs on claude.ai.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="data-h" style="padding-bottom:20px">
+    <h2 id="data-h" style="font-size:1.5rem;margin-bottom:8px">The data</h2>
+    <p class="small" id="prevNote"></p>
+    <div class="scroll"><table id="prev"></table></div>
+  </section>
+
+  <footer>Designed and built by me in HTML, CSS and JavaScript, with Claude as the agent. <a href="../project.html#ask-your-data">Read the case study</a>.</footer>
+</div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = v => typeof v === 'number' && isFinite(v) ? v.toLocaleString('en-US', {maximumFractionDigits: 1}) : String(v ?? '');
+const num = v => { if (v === '' || v == null) return null; if (typeof v === 'number') return isFinite(v) ? v : null; const n = Number(String(v).replace(/[$,%\s]/g, '')); return Number.isFinite(n) ? n : null; };
+const isDate = v => /^\d{4}-\d{2}(-\d{2})?/.test(String(v));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
+
+/* ---------- made-up sample data: a fictional skincare launch ---------- */
+function makeRows() {
+  let s = 11;
+  const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const outlets = [
+    ['The Daily Pulse', 'Online news', 180000], ['Metro Wire', 'Online news', 95000], ['Glow Journal', 'Online news', 60000],
+    ['City Weekly', 'Print', 40000], ['Morning Brew TV', 'TV', 320000],
+    ['@skin.by.mai', 'Instagram creator', 75000], ['@pim.glows', 'Instagram creator', 140000], ['@nongbeauty', 'TikTok creator', 260000], ['@dailydew.th', 'TikTok creator', 90000]
+  ];
+  const perMonth = [6, 14, 9, 7, 11, 8];
+  const rows = [];
+  perMonth.forEach((n, m) => {
+    for (let i = 0; i < n; i++) {
+      const [outlet, type, base] = outlets[Math.floor(r() * outlets.length)];
+      const day = 1 + Math.floor(r() * 28);
+      const reach = Math.round(base * (0.6 + r() * 0.8) / 100) * 100;
+      const social = /creator/.test(type);
+      const engagement = Math.round(reach * (social ? 0.03 + r() * 0.05 : 0.002 + r() * 0.006));
+      const t = r();
+      const tone = t < (m === 1 ? 0.55 : 0.68) ? 'Positive' : t < 0.92 ? 'Neutral' : 'Negative';
+      rows.push({date: `2026-${String(m + 6).padStart(2, '0')}-${String(day).padStart(2, '0')}`, outlet, outlet_type: type, tone, reach, engagement});
+    }
+  });
+  return rows.sort((a, b) => a.date.localeCompare(b.date));
+}
+
+const data = {name: 'Launch coverage log', rows: makeRows()};
+data.cols = Object.keys(data.rows[0]);
+
+/* ---------- the agent's tools (same logic as the full version) ---------- */
+let prof = {};
+function profile() {
+  for (const c of data.cols) {
+    const vals = data.rows.map(r => r[c]).filter(v => v !== '' && v != null);
+    const nums = vals.map(num).filter(n => n !== null);
+    let type = 'text';
+    if (nums.length / vals.length >= 0.9) type = 'number';
+    else if (vals.filter(isDate).length / vals.length >= 0.9) type = 'date';
+    const p = {type, filled: vals.length, unique: new Set(vals.map(String)).size};
+    if (type === 'number') { let sum = 0; for (const n of nums) sum += n; Object.assign(p, {min: Math.min(...nums), max: Math.max(...nums), mean: +(sum / nums.length).toFixed(1), sum}); }
+    else if (type === 'date') { const so = vals.map(String).sort(); p.min = so[0]; p.max = so[so.length - 1]; }
+    else { const cnt = {}; for (const v of vals) cnt[v] = (cnt[v] || 0) + 1; p.top = Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([value, count]) => ({value, count})); }
+    prof[c] = p;
+  }
+}
+
+function datePart(v, part) {
+  const m = String(v).match(/^(\d{4})-(\d{2})/);
+  if (!m) return String(v);
+  if (part === 'year') return m[1];
+  if (part === 'quarter') return `${m[1]} Q${Math.ceil(+m[2] / 3)}`;
+  return `${m[1]}-${m[2]}`;
+}
+function pass(r, f) {
+  const a = r[f.column], na = num(a), nb = num(f.value), both = na !== null && nb !== null;
+  const sa = String(a ?? '').toLowerCase(), sb = String(f.value ?? '').toLowerCase();
+  return {'=': both ? na === nb : sa === sb, '!=': both ? na !== nb : sa !== sb, '>': both ? na > nb : sa > sb, '<': both ? na < nb : sa < sb, contains: sa.includes(sb)}[f.op];
+}
+function query(q) {
+  const filters = q.filters || [], op = q.op || 'sum';
+  const rows = data.rows.filter(r => filters.every(f => pass(r, f)));
+  const groups = new Map();
+  for (const r of rows) {
+    const k = q.group_by ? (q.date_part ? datePart(r[q.group_by], q.date_part) : String(r[q.group_by])) : 'All rows';
+    let g = groups.get(k);
+    if (!g) groups.set(k, g = {n: 0, sum: 0, min: Infinity, max: -Infinity});
+    g.n++;
+    if (q.metric) { const v = num(r[q.metric]); g.sum += v; g.min = Math.min(g.min, v); g.max = Math.max(g.max, v); }
+  }
+  let out = [...groups].map(([group, g]) => ({group, value: +(op === 'count' ? g.n : op === 'sum' ? g.sum : op === 'mean' ? g.sum / g.n : op === 'min' ? g.min : g.max).toFixed(1)}));
+  const sort = q.sort || (q.date_part ? 'label' : 'desc');
+  out.sort(sort === 'label' ? (a, b) => a.group.localeCompare(b.group) : sort === 'asc' ? (a, b) => a.value - b.value : (a, b) => b.value - a.value);
+  return {matched_rows: rows.length, total_groups: out.length, groups: out.slice(0, q.limit || 50)};
+}
+
+let chart = null;
+const TOOLS = {
+  describe_columns: () => prof,
+  query,
+  make_chart: c => { chart = c; drawChart(); return 'The chart is showing.'; }
+};
+
+/* ---------- recorded runs ----------
+   Each run is what Claude did with these tools: the tool calls it made, in order, and its answer.
+   The tools run again here on the same data, so the results and charts are live. */
+const RUNS = [
+  {
+    q: 'Which kind of outlet brought us the most reach?',
+    steps: [
+      {tool: 'query', label: 'Summed reach by outlet_type', input: {op: 'sum', metric: 'reach', group_by: 'outlet_type'}},
+      {tool: 'query', label: 'Counted clippings by outlet_type', input: {op: 'count', group_by: 'outlet_type'}},
+      {tool: 'make_chart', label: 'Drew a bar chart', input: {type: 'bar', title: 'TikTok creators brought the most reach', labels: ['TikTok creator', 'Online news', 'TV', 'Instagram creator', 'Print'], values: [3005300, 2157500, 1600500, 1063200, 309900], value_label: 'Total reach'}}
+    ],
+    answer: 'TikTok creators brought the most reach: 3.0M of the 8.1M total, about 37%, from 15 clippings. Online news came second with 2.2M, even though it had the most clippings (17). TV punched above its size: 6 segments reached 1.6M, about 267K each, the most per clipping.'
+  },
+  {
+    q: 'How did coverage change month by month?',
+    steps: [
+      {tool: 'query', label: 'Counted clippings by month', input: {op: 'count', group_by: 'date', date_part: 'month'}},
+      {tool: 'query', label: 'Summed reach by month', input: {op: 'sum', metric: 'reach', group_by: 'date', date_part: 'month'}},
+      {tool: 'make_chart', label: 'Drew a line chart', input: {type: 'line', title: 'Coverage peaked in July, then again in October', labels: ['2026-06', '2026-07', '2026-08', '2026-09', '2026-10', '2026-11'], values: [703100, 2132900, 1235900, 888700, 1897800, 1278000], value_label: 'Total reach per month'}}
+    ],
+    answer: 'Coverage peaked in July with 14 clippings and 2.1M reach, three times June (6 clippings, 703K). It cooled through September (7 clippings, 889K), then picked up again in October with 11 clippings and 1.9M reach. November settled at 8 clippings and 1.3M.'
+  },
+  {
+    q: 'How positive was the coverage overall?',
+    steps: [
+      {tool: 'describe_columns', label: 'Profiled the columns', input: {}},
+      {tool: 'query', label: 'Counted clippings by tone', input: {op: 'count', group_by: 'tone'}},
+      {tool: 'make_chart', label: 'Drew a bar chart', input: {type: 'bar', title: 'Almost two in three clippings were positive', labels: ['Positive', 'Neutral', 'Negative'], values: [35, 18, 2], value_label: 'Clippings by tone'}}
+    ],
+    answer: 'Mostly positive: 35 of 55 clippings (64%) were positive, 18 (33%) were neutral and only 2 (4%) were negative. The neutral third is the easiest place to win more positive coverage next time.'
+  },
+  {
+    q: 'Which five outlets drove the most engagement?',
+    steps: [
+      {tool: 'query', label: 'Summed engagement by outlet, top 5', input: {op: 'sum', metric: 'engagement', group_by: 'outlet', limit: 5}},
+      {tool: 'query', label: 'Summed all engagement', input: {op: 'sum', metric: 'engagement'}},
+      {tool: 'make_chart', label: 'Drew a bar chart', input: {type: 'bar', title: 'One TikTok creator drove over half the engagement', labels: ['@nongbeauty', '@dailydew.th', '@pim.glows', '@skin.by.mai', 'Morning Brew TV'], values: [133764, 36207, 35484, 22404, 9239], value_label: 'Total engagement'}}
+    ],
+    answer: '@nongbeauty on TikTok drove by far the most engagement: 133,764, more than half (54%) of the 249,092 total. The next three are creators too: @dailydew.th (36,207), @pim.glows (35,484) and @skin.by.mai (22,404). Morning Brew TV is the only non-creator in the top five, with 9,239.'
+  }
+];
+
+/* ---------- rendering ---------- */
+function drawChart() {
+  const box = $('chart');
+  $('ctitle').textContent = chart.title;
+  $('cvl').textContent = chart.value_label || 'Chart';
+  if (chart.type === 'bar') {
+    const max = Math.max(...chart.values, 1e-9);
+    box.innerHTML = '<div class="bars">' + chart.labels.map((l, i) =>
+      `<div class="bar"><span class="l" title="${esc(l)}">${esc(l)}</span><div class="track"><div class="fill" style="width:${(chart.values[i] / max * 100).toFixed(1)}%"></div></div><span class="v">${esc(fmt(chart.values[i]))}</span></div>`).join('') + '</div>';
+  } else {
+    box.innerHTML = '<svg id="line" role="img"></svg>';
+    drawLine();
+  }
+}
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const pretty = l => /^\d{4}-\d{2}$/.test(l) ? MON[+l.slice(5) - 1] : l;
+function drawLine() {
+  const svg = $('line');
+  if (!svg || !chart) return;
+  const W = Math.max(svg.clientWidth, 260), H = 260, pl = 12, pr = 12, pt = 28, pb = 30;
+  const v = chart.values, n = v.length, hi = Math.max(...v) * 1.05, lo = 0;
+  const x = i => pl + (n === 1 ? (W - pl - pr) / 2 : i * (W - pl - pr) / (n - 1));
+  const y = val => pt + (1 - (val - lo) / (hi - lo || 1)) * (H - pt - pb);
+  const anchor = i => i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle';
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.setAttribute('height', H);
+  svg.setAttribute('aria-label', chart.title);
+  svg.innerHTML =
+    `<line x1="${pl}" x2="${W - pr}" y1="${H - pb}" y2="${H - pb}" stroke="#F3F6F2" stroke-opacity=".35"/>` +
+    `<polyline points="${v.map((val, i) => `${x(i).toFixed(1)},${y(val).toFixed(1)}`).join(' ')}" fill="none" stroke="#F3F6F2" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>` +
+    v.map((val, i) => `<circle cx="${x(i)}" cy="${y(val)}" r="4" fill="#F3F6F2"/><text x="${x(i)}" y="${y(val) - 10}" text-anchor="${anchor(i)}" font-weight="600">${esc(fmt(val / 1000))}k</text>`).join('') +
+    chart.labels.map((l, i) => `<text x="${x(i)}" y="${H - 8}" text-anchor="${anchor(i)}">${esc(pretty(l))}</text>`).join('');
+}
+const ro = new ResizeObserver(() => { if (chart && chart.type === 'line') drawLine(); });
+ro.observe($('chart'));
+
+function renderStatic() {
+  $('dsName').textContent = data.name;
+  $('dsSize').textContent = `${data.rows.length} clippings · ${data.cols.length} columns`;
+  $('cols').innerHTML = data.cols.map(c => `<span>${esc(c)}<i>${esc(prof[c].type)}</i></span>`).join('');
+  $('qs').innerHTML = RUNS.map((r, i) => `<button type="button" data-i="${i}">${esc(r.q)}</button>`).join('');
+  $('prevNote').textContent = `All ${data.rows.length} rows. Made up for this demo.`;
+  $('prev').innerHTML = '<thead><tr>' + data.cols.map(c => `<th>${esc(c)}</th>`).join('') + '</tr></thead><tbody>' +
+    data.rows.map(r => '<tr>' + data.cols.map(c => `<td class="${prof[c].type === 'number' ? 'n' : ''}">${esc(prof[c].type === 'number' ? fmt(r[c]) : r[c])}</td>`).join('') + '</tr>').join('') + '</tbody>';
+}
+
+let busy = false;
+function addMsg(role, text) {
+  const el = document.createElement('div');
+  el.className = 'msg ' + role;
+  const m = {el};
+  if (role === 'ai') { m.steps = document.createElement('ul'); m.steps.className = 'steps'; el.append(m.steps); }
+  m.txt = document.createElement('div');
+  m.txt.className = 'txt';
+  m.txt.textContent = text;
+  el.append(m.txt);
+  $('log').append(el);
+  return m;
+}
+function addStep(m, s, result) {
+  const li = document.createElement('li');
+  const d = document.createElement('details');
+  const sm = document.createElement('summary');
+  const b = document.createElement('b');
+  b.textContent = s.tool;
+  sm.append(b, document.createTextNode(s.label));
+  const pre = document.createElement('pre');
+  pre.textContent = 'Asked for:\n' + JSON.stringify(s.input, null, 2) + '\n\nGot back:\n' + JSON.stringify(result, null, 2);
+  d.append(sm, pre);
+  li.append(d);
+  m.steps.append(li);
+}
+async function play(i) {
+  if (busy) return;
+  busy = true;
+  for (const b of $('qs').querySelectorAll('button')) b.disabled = true;
+  const run = RUNS[i];
+  addMsg('user', run.q);
+  const a = addMsg('ai', 'Thinking…');
+  a.el.scrollIntoView({block: 'nearest', behavior: reduce ? 'auto' : 'smooth'});
+  for (const s of run.steps) {
+    await wait(450);
+    addStep(a, s, TOOLS[s.tool](s.input));
+  }
+  await wait(300);
+  a.txt.textContent = run.answer;
+  busy = false;
+  for (const b of $('qs').querySelectorAll('button')) b.disabled = false;
+  $('clear').hidden = false;
+}
+
+$('qs').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) play(+b.dataset.i); });
+$('clear').addEventListener('click', () => { $('log').innerHTML = ''; $('clear').hidden = true; });
+
+profile();
+renderStatic();
+}
+</script>
+</body>
+</html>
