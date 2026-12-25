@@ -131,6 +131,34 @@ section{border-top:1px solid var(--line)}
 /* Archive */
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
 .chip{font:500 .9rem var(--body);padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+/* Print-ready index (print-index.js): screen button, and the one-page sheet it prints */
+.print-row{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-top:22px}
+.print-row .hand{font:400 1.35rem/1 var(--hand,"Nanum Pen Script",cursive);color:var(--celadon)}
+.print-btn{font:500 .9rem var(--body);padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);cursor:pointer;transition:border-color .25s}
+.print-btn:hover{border-color:var(--ink)}.print-btn:disabled{opacity:.5;cursor:wait}
+#print-sheet{display:none}
+@media print{
+  @page{size:letter;margin:12mm}
+  html.printing-index body > *:not(#print-sheet){display:none !important}
+  html.printing-index #print-sheet{display:block;color:#141B18;background:#fff;font:400 8pt/1.25 "Hanken Grotesk",Helvetica,Arial,sans-serif}
+  #print-sheet header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding-bottom:8px;border-bottom:1.5pt solid #141B18}
+  #print-sheet h1{font:400 24pt/1 "EB Garamond",Georgia,serif;margin:0 0 4px}
+  #print-sheet header p{margin:0;color:#58655F}
+  #print-sheet .ct{text-align:right;font-size:8pt;line-height:1.45;color:#141B18}
+  #print-sheet table{width:100%;border-collapse:collapse;margin-top:6px}
+  #print-sheet th{text-align:left;font:600 6.6pt "Hanken Grotesk",Helvetica,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#3D6A58;padding:5px 6px 4px;border-bottom:.75pt solid #141B18}
+  #print-sheet td{padding:2.6px 6px;border-bottom:.5pt solid rgba(20,27,24,.22);vertical-align:top}
+  #print-sheet tr{break-inside:avoid}
+  #print-sheet .no{color:#58655F;font-variant-numeric:tabular-nums;width:2.4em}
+  #print-sheet .t{font-weight:600}
+  #print-sheet .y,#print-sheet .c{white-space:nowrap}
+  #print-sheet .h b{font-weight:600;color:#3D6A58}
+  #print-sheet footer{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:10px;color:#58655F;font-size:7.6pt}
+  #print-sheet dl{display:flex;margin:0;border:.75pt solid #141B18}
+  #print-sheet dl div{padding:3px 9px;border-left:.5pt solid #141B18}#print-sheet dl div:first-child{border-left:0}
+  #print-sheet dt{font:600 5.8pt "Hanken Grotesk",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#3D6A58}
+  #print-sheet dd{margin:0;color:#141B18;font-size:8pt}
+}
 .chip:hover{border-color:var(--ink)}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .chip .n{opacity:.55;margin-left:6px;font-variant-numeric:tabular-nums}
@@ -636,7 +664,7 @@ html.work-dark .work-next{margin-top:0;padding-top:clamp(28px,3vw,40px)}
   <div class="wrap">
     <div class="hero-top">
       <span class="role">Brand Strategist &amp; Designer · PR</span>
-      <span class="mono">Syracuse, NY — Bangkok, TH</span>
+      <span class="mono" data-clock>Syracuse, NY — Bangkok, TH</span>
     </div>
     <h1 class="name"><span>Thanida</span><em>Boonkangvan</em></h1>
     <div class="hero-copy">
@@ -819,6 +847,7 @@ html.work-dark .work-next{margin-top:0;padding-top:clamp(28px,3vw,40px)}
         <li data-c="Coursework"><a href="project.html#prl-214"><span class="fr txt" aria-hidden="true">PRL 214</span><span class="edge"><span class="no">31</span><span class="k">Coursework</span></span><span class="t">PRL 214: Writing for PR: Media and Message</span><span class="y">Fall 2026</span></a></li>
         <li data-c="Coursework"><a href="project.html#vis-207"><span class="fr txt" aria-hidden="true">VIS 207</span><span class="edge"><span class="no">32</span><span class="k">Coursework</span></span><span class="t">VIS 207: Introduction to Graphic Design</span><span class="y">Fall 2026</span></a></li>
       </ol>
+      <div class="print-row"><span class="hand">the whole archive on one page</span><button class="print-btn" type="button" id="print-index">Print / save as PDF</button></div>
   </div>
 </section>
 
@@ -967,5 +996,7 @@ document.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click
 })();
 </script>
 <script src="/widow.js?v=20261207d" defer></script>
+<script src="clock.js?v=20261225a" defer></script>
+<script src="print-index.js?v=20261225b" defer></script>
 </body>
 </html>

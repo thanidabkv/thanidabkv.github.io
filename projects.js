@@ -110,7 +110,11 @@ window.PROJECTS = [
     "PR value"
    ]
   ],
-  "highlight": "a live Coway crisis response"
+  "highlight": "a live Coway crisis response",
+  "headline": [
+   "THB 15.8M",
+   "PR value in my Vimut coverage report"
+  ]
  },
  {
   "id": "fragrance-club",
@@ -478,7 +482,11 @@ window.PROJECTS = [
    ]
   ],
   "intro_imgs": [],
-  "highlight": "a 65× lift"
+  "highlight": "a 65× lift",
+  "headline": [
+   "65×",
+   "first-week views vs. a 300-view baseline"
+  ]
  },
  {
   "id": "khanom-jeen-meung-khon",
@@ -805,7 +813,11 @@ window.PROJECTS = [
    ]
   ],
   "highlight": "grew views by 50%",
-  "tabs": true
+  "tabs": true,
+  "headline": [
+   "+50%",
+   "views, 12,700+ in 60 days"
+  ]
  },
  {
   "id": "mi-clair",
@@ -4590,9 +4602,88 @@ window.PROJECTS = [
      "Social Listening",
      "Boolean Query"
     ],
-    "imgs": [
-     0,
-     1
+    "imgs": [],
+    "charts": [
+     {
+      "type": "cols",
+      "fig": "Fig. 1",
+      "title": "Brick mentions by year",
+      "rows": [
+       [
+        "2024",
+        636,
+        "636"
+       ],
+       [
+        "2025",
+        1179,
+        "1,179"
+       ],
+       [
+        "2026",
+        3371,
+        "3,371",
+        1
+       ]
+      ],
+      "note": "5× in two years",
+      "src": "Source: our Brandwatch query, Jan 1, 2024 to Nov 4, 2026. 2026 runs to Nov 4."
+     },
+     {
+      "type": "bars",
+      "fig": "Fig. 2",
+      "title": "Where the talk happens",
+      "rows": [
+       [
+        "X",
+        1999,
+        "1,999"
+       ],
+       [
+        "Online news",
+        1259,
+        "1,259",
+        1
+       ],
+       [
+        "Reddit",
+        1111,
+        "1,111"
+       ],
+       [
+        "Facebook",
+        230,
+        "230"
+       ],
+       [
+        "Bluesky",
+        156,
+        "156"
+       ],
+       [
+        "YouTube",
+        150,
+        "150"
+       ],
+       [
+        "Forums",
+        108,
+        "108"
+       ],
+       [
+        "Instagram",
+        104,
+        "104"
+       ],
+       [
+        "Other",
+        71,
+        "71"
+       ]
+      ],
+      "note": "news did a lot of the work",
+      "src": "Source: our Brandwatch query, Jan 1, 2024 to Nov 4, 2026. Brandwatch can't index TikTok."
+     }
     ]
    },
    {
@@ -4605,9 +4696,69 @@ window.PROJECTS = [
      "Share of Voice",
      "Sentiment"
     ],
-    "imgs": [
-     2,
-     3
+    "imgs": [],
+    "charts": [
+     {
+      "type": "bars",
+      "fig": "Fig. 3",
+      "title": "Share of voice",
+      "max": 100,
+      "rows": [
+       [
+        "Brick",
+        38,
+        "38% · 5,186",
+        1
+       ],
+       [
+        "Opal",
+        28,
+        "28% · 3,886"
+       ],
+       [
+        "Bloom",
+        25,
+        "25% · 3,461"
+       ],
+       [
+        "Unpluq",
+        9,
+        "9% · 1,213"
+       ]
+      ],
+      "src": "Source: our Brandwatch query, Jan 1, 2024 to Nov 4, 2026"
+     },
+     {
+      "type": "bars",
+      "fig": "Fig. 4",
+      "title": "Positive share of opinionated mentions",
+      "max": 100,
+      "rows": [
+       [
+        "Brick",
+        25,
+        "25%",
+        1
+       ],
+       [
+        "Opal",
+        22,
+        "22%"
+       ],
+       [
+        "Bloom",
+        61,
+        "61%"
+       ],
+       [
+        "Unpluq",
+        22,
+        "22%"
+       ]
+      ],
+      "note": "loudest, not warmest",
+      "src": "Positive ÷ (positive + negative). Neutral mentions left out."
+     }
     ]
    },
    {
@@ -4620,8 +4771,38 @@ window.PROJECTS = [
      "Audience Research",
      "Opportunity Statement"
     ],
-    "imgs": [
-     4
+    "imgs": [],
+    "charts": [
+     {
+      "type": "gap",
+      "fig": "Fig. 5",
+      "title": "Screen-time talk vs. talk about Brick",
+      "rows": [
+       [
+        "Parents",
+        438000,
+        "438K mentions",
+        "<b>62</b> name Brick · 0.014%",
+        62
+       ],
+       [
+        "Schools & educators",
+        1026000,
+        "1,026K mentions",
+        "<b>16</b> name Brick · 0.002%",
+        16
+       ],
+       [
+        "Workplaces",
+        98000,
+        "98K mentions",
+        "<b>134</b> name Brick · 0.136%",
+        134
+       ]
+      ],
+      "note": "Brick is the dark sliver. Barely there.",
+      "src": "Source: our Brandwatch query, Jan 1, 2024 to Nov 4, 2026"
+     }
     ]
    },
    {
@@ -4637,7 +4818,8 @@ window.PROJECTS = [
     "imgs": [
      5,
      6
-    ]
+    ],
+    "look": "sheet"
    },
    {
     "kicker": "05",
@@ -4652,6 +4834,10 @@ window.PROJECTS = [
     ],
     "imgs": []
    }
+  ],
+  "headline": [
+   "5,186",
+   "Brick mentions tracked in Brandwatch"
   ]
  },
  {
