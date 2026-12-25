@@ -11,7 +11,7 @@
   var W = [].map.call(list.querySelectorAll('.proj'), function(a, i){
     var edge = a.querySelectorAll('.edge .mono');
     return { title: txt(a.querySelector('h3')), role: txt(a.querySelector('.text > .mono')), text: txt(a.querySelector('.text p')),
-             href: a.querySelector('a.more').getAttribute('href'), place: txt(edge[0]), date: txt(edge[1]),
+             href: a.querySelector('a.more').getAttribute('href'), note: a.querySelector('.dev-note'), place: txt(edge[0]), date: txt(edge[1]),
              src: 'images/strip/' + String(i + 1).padStart(2, '0') + '.jpg?v=2' };
   });
   document.documentElement.classList.add('has-reel');
@@ -83,6 +83,7 @@
     cap.innerHTML = p
       ? '<span class="no">' + (i + 1) + 'A</span><span class="role">' + esc(p.role) + '</span><h3>' + esc(p.title) + '</h3><p>' + esc(p.text) + '</p>'
         + '<span class="meta">' + esc(p.place) + ' · ' + esc(p.date) + '</span><a href="' + p.href + '">Read the story <span aria-hidden="true">→</span></a>'
+        + (p.note ? '<a class="hand dev-note" href="' + p.note.getAttribute('href') + '">' + esc(txt(p.note)) + '</a>' : '')
       : i === W.length
       ? '<span class="no">' + (i + 1) + 'A</span><span class="role">Rest of the roll</span><h3>More work in the Archive</h3><p>Campaigns, events, design, writing and coursework, one floor for each.</p>'
         + '<span class="meta">5 floors</span><a href="#archive">Open the Archive <span aria-hidden="true">→</span></a>'

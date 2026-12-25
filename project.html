@@ -582,7 +582,7 @@ mark.hl.on{background-size:100% 62%}
       if(o.paper) c += '<details class="paper"><summary>Read the full paper</summary><h3>'+esc(o.paper.title)+'</h3><span class="small">'+esc(o.paper.byline)+'</span>'+o.paper.paras.map(function(x){return '<p>'+esc(x)+'</p>'}).join('')+'</details>';
       var LIMIT = 8, body;
       if(o.spec) return '<section class="'+cls+'"><div class="copy">'+c+'</div>'+specimen(o.spec)+'</section>';
-      if(o.darkroom){ var dr = o.darkroom; return '<section class="story darkroom"><div class="copy">'+c+'</div><figure class="dr" data-src="'+esc(dr.img)+'"><div class="tray"><div class="dr-print" style="aspect-ratio:'+dr.w+'/'+dr.h+'"><canvas role="img" aria-label="'+esc(dr.alt)+'"></canvas></div></div><figcaption><span class="dr-note" aria-live="polite" data-start="'+esc(dr.note)+'" data-done="'+esc(dr.done)+'">'+esc(dr.note)+'</span><span class="dr-btns"><button type="button" class="dr-all">Develop it all</button><button type="button" class="dr-new" hidden>New sheet</button></span></figcaption></figure></section>'; }
+      if(o.darkroom){ var dr = o.darkroom; return '<section class="story darkroom" id="darkroom"><div class="copy">'+c+'</div><figure class="dr" data-src="'+esc(dr.img)+'"><div class="tray"><div class="dr-print" style="aspect-ratio:'+dr.w+'/'+dr.h+'"><canvas role="img" aria-label="'+esc(dr.alt)+'"></canvas></div></div><figcaption><span class="dr-note" aria-live="polite" data-start="'+esc(dr.note)+'" data-done="'+esc(dr.done)+'">'+esc(dr.note)+'</span><span class="dr-btns"><button type="button" class="dr-all">Develop it all</button><button type="button" class="dr-new" hidden>New sheet</button></span></figcaption></figure></section>'; }
       if(o.charts) return '<section class="story"'+(o.sid?' id="'+o.sid+'"':'')+'><div class="copy">'+c+'</div><div class="charts">'+o.charts.map(chartCard).join('')+'</div></section>';
       // long-scroll layout: every photo in one column, the text pinned beside it
       if(o.scroll) return '<section class="story scroll'+(o.look ? ' look-'+o.look : '')+'"><div class="copy">'+c+'</div><div class="scroll-col">'+list.map(function(i){return pic(i)}).join('')+'</div></section>';
@@ -635,6 +635,9 @@ mark.hl.on{background-size:100% 62%}
     page.innerHTML = h;
     if(typeof watchDesk === 'function') watchDesk();
     if(typeof wake === 'function') wake();
+    /* project.html#film-camera&darkroom opens the page at that section */
+    var sec = location.hash.split('&')[1], to = sec && document.getElementById(sec);
+    if(to) requestAnimationFrame(function(){ to.scrollIntoView({block:'start'}); });
     scrollTo(0,0);
   }
 

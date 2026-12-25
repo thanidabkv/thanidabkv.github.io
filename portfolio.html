@@ -502,6 +502,8 @@ span.sk{color:var(--muted)}
 .reel-cap .meta{font-size:.85rem;color:#8E9C95}
 .reel-cap a{justify-self:start;margin-top:6px;color:#EDEFEA;font-weight:500;font-size:.95rem;text-decoration:none;border-bottom:2px solid var(--grease);padding-bottom:1px}
 .reel-cap a:hover{color:var(--edge)}
+.reel-cap a.dev-note{border:0;padding:0;margin-top:2px;font:400 1.5rem/1 var(--hand);color:#D9A441;transform:rotate(-2deg);transform-origin:left}
+.reel-cap a.dev-note:hover{color:#EDEFEA}
 .reel-ctrl{display:flex;align-items:center;gap:12px}
 .reel-ctrl button{display:grid;place-items:center;width:auto;height:auto;padding:8px 6px;border:0;background:none;color:var(--edge);cursor:pointer;transition:transform .3s cubic-bezier(.2,.7,.2,1),opacity .2s;opacity:.85}
 .reel-ctrl button svg{display:block}
@@ -519,6 +521,9 @@ span.sk{color:var(--muted)}
 .work-next a:hover::before,.work-next a:focus-visible::before{transform:none}
 .work-next a:hover::after{transform:translate(6px,-50%)}
 .work-next .hand{color:var(--celadon);font-size:1.5rem}
+.dev-note{justify-self:start;text-decoration:none;color:var(--celadon);font-size:1.45rem;transform:rotate(-2deg);margin-top:-2px}
+.dev-note:hover{text-decoration:underline;text-underline-offset:4px}
+html.work-dark .dev-note{color:#D9A441}
 .work-next b{font:400 clamp(1.6rem,2.8vw,2.3rem)/1.1 var(--display)}
 .work-next a > span:last-child{color:var(--muted);font-size:.95rem}
 .work-next a:hover,.work-next a:hover *{color:#0E1412!important}
@@ -807,6 +812,7 @@ html.work-dark .work-next{margin-top:0;padding-top:clamp(28px,3vw,40px)}
           <p>A visual archive shot on my grandfather's Nikon FM2. Analog photography as a way of seeing slowly, noticing details, and collecting moments from Bangkok to Syracuse.</p>
           <ul class="tags"><li>Film Photography</li><li>Analog</li><li>Visual Storytelling</li></ul>
           <a class="more" href="project.html#film-camera">View project <span aria-hidden="true">→</span></a>
+          <a class="hand dev-note" href="project.html#film-camera&amp;darkroom">develop a print inside <span aria-hidden="true">↗</span></a>
           <div class="edge"><span class="mono">Bangkok — Syracuse</span><span class="mono">2022 — Present</span></div>
         </div>
       </article>
@@ -960,7 +966,7 @@ html.work-dark .work-next{margin-top:0;padding-top:clamp(28px,3vw,40px)}
   }); });
 })();
 </script>
-<script src="reel.js?v=20261207p"></script>
+<script src="reel.js?v=20261225a"></script>
 <script src="plan.js?v=20261207i"></script>
 <script src="archive-door.js?v=20261225a"></script>
 <script>
