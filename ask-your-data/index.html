@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ask your coverage report · Thanida Boonkangvan</title>
-<meta name="description" content="An AI analyst agent I built with Claude. Ask a PR coverage report a question in plain English and watch the agent query the data, draw a chart and answer.">
+<title>Ask the Brick report · Thanida Boonkangvan</title>
+<meta name="description" content="An AI analyst agent I built with Claude, pointed at my real Brandwatch research on Brick for PRL 315. Ask a question in plain English and watch the agent query the data, draw a chart and answer.">
 <link rel="icon" type="image/png" href="../images/brand/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,9 +20,10 @@
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}
-h1,h2{font-family:var(--display);font-weight:400;line-height:1.05;margin:0}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.05;margin:0}
 h1{font-size:clamp(2.2rem,5vw,3.4rem)}
 h2{font-size:clamp(1.5rem,3vw,2.1rem)}
+h3{font-size:1.2rem;margin-bottom:6px}
 em.u{font-style:normal;background:var(--scrib) left 100%/100% .3em no-repeat;padding-bottom:.08em}
 .hand{font-family:var(--hand);font-size:1.45rem;line-height:1.1;color:var(--celadon)}
 .wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
@@ -30,8 +31,8 @@ em.u{font-style:normal;background:var(--scrib) left 100%/100% .3em no-repeat;pad
 .top a{text-decoration:none}
 .top a:hover{text-decoration:underline}
 .head{padding-block:12px 28px;display:grid;gap:10px}
-.head p{margin:0;max-width:62ch;color:var(--muted)}
-.app{display:grid;gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.head p{margin:0;max-width:64ch;color:var(--muted)}
+.app{display:grid;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
 @media(min-width:880px){.app{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
 .chat{padding:22px;display:flex;flex-direction:column;gap:16px}
 .ds{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
@@ -40,6 +41,8 @@ em.u{font-style:normal;background:var(--scrib) left 100%/100% .3em no-repeat;pad
 .cols{display:flex;flex-wrap:wrap;gap:6px}
 .cols span{border:1px solid var(--line);border-radius:6px;padding:2px 8px;font-size:.82rem}
 .cols i{font-style:normal;color:var(--muted);margin-left:4px}
+.tour{font:600 .95rem var(--body);min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;align-self:flex-start}
+.tour:disabled{opacity:.45;cursor:default}
 .qs{display:flex;flex-direction:column;gap:8px}
 .qs button{font:500 .95rem/1.3 var(--body);text-align:left;min-height:44px;padding:10px 14px;border-radius:10px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center}
 .qs button::after{content:"Play ▸";font-weight:400;font-size:.82rem;color:var(--celadon);flex:none}
@@ -55,6 +58,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
 .steps summary::-webkit-details-marker{display:none}
 .steps summary b{font-weight:600;color:var(--celadon);font-size:.78rem;flex:none}
 .steps pre{font-size:.75rem;background:var(--paper);padding:8px 10px;border-radius:8px;margin:6px 0 2px;overflow-x:auto;max-height:220px}
+.why{margin:2px 0 4px;padding-left:16px;font-size:.84rem;color:var(--muted)}
 .txt{white-space:pre-wrap}
 .row-btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .ghost{font:500 .88rem var(--body);min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
@@ -72,14 +76,23 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
 .bar .v{font-variant-numeric:tabular-nums;font-weight:600}
 svg{display:block;width:100%;overflow:visible}
 svg text{font:13px var(--body);fill:#F3F6F2}
+.spot{outline:3px solid var(--celadon);outline-offset:5px;border-radius:10px}
+.panel.spot{outline-color:var(--glaze)}
+.guide{position:fixed;z-index:20;right:16px;bottom:16px;width:min(400px,calc(100vw - 32px));background:var(--paper);color:var(--ink);border:1px solid var(--ink);border-radius:14px;padding:16px 18px;box-shadow:0 10px 30px rgba(20,27,24,.18);display:grid;gap:10px}
+.guide .hand{font-size:1.3rem}
+.guide p{margin:0}
+.guide .gb{display:flex;gap:8px;justify-content:space-between;align-items:center}
+.guide .gb button{font:600 .92rem var(--body);min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
+.guide .gb button.ghost{background:transparent;color:var(--ink);border-color:var(--line);font-weight:500}
 .how{padding-block:44px 20px;display:grid;gap:18px}
 .flow{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
 .flow li{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card)}
 .flow b{display:block;font:500 1.15rem var(--display);margin-bottom:4px}
 .flow code{font-size:.85rem;color:var(--celadon)}
 .flow p{margin:0;font-size:.92rem;color:var(--muted)}
-.notes{display:grid;gap:8px;max-width:70ch;padding-bottom:40px}
+.notes{display:grid;gap:8px;max-width:70ch}
 .notes p{margin:0}
+.tables{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));padding-block:8px 20px}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;font-size:.86rem;width:100%}
 th,td{text-align:left;padding:6px 14px 6px 0;border-bottom:1px solid var(--line);white-space:nowrap}
@@ -94,17 +107,18 @@ footer{padding-block:24px 40px;font-size:.86rem;color:var(--muted)}
 
   <header class="head">
     <span class="hand">an AI analyst I built with Claude</span>
-    <h1>Ask your <em class="u">coverage</em> report</h1>
-    <p>PR reports are full of numbers that take hours to pull apart. Here, you ask a question in plain English. An agent picks its tools, queries the clippings, draws the chart and answers with the real figures. Pick a question to watch a recorded run.</p>
+    <h1>Ask the <em class="u">Brick</em> report</h1>
+    <p>For PRL 315, my team spent a semester researching Brick, the $59 device that locks distracting apps. I ran the Brandwatch social listening. Here, you can ask that research a question in plain English. An agent picks its tools, queries my real numbers, draws the chart and answers. New here? Take the 1-minute tour, or pick a question to watch a recorded run.</p>
   </header>
 
   <main class="app">
     <section class="chat" aria-label="Questions and answers">
       <div>
-        <div class="ds"><b id="dsName"></b><span id="dsSize"></span></div>
-        <p class="small" style="margin:4px 0 0">Made-up sample data: a fictional skincare launch, June to November 2026.</p>
+        <div class="ds"><b>Brick Brandwatch research</b><span id="dsSize"></span></div>
+        <p class="small" style="margin:4px 0 0">Real data from my PRL 315 report, January 1, 2024 to November 4, 2026.</p>
       </div>
       <div class="cols" id="cols"></div>
+      <button type="button" class="tour" id="tour">Take the 1-minute tour</button>
       <div class="qs" id="qs"></div>
       <div id="log" aria-live="polite"></div>
       <div class="row-btns"><button type="button" class="ghost" id="clear" hidden>Clear</button></div>
@@ -116,24 +130,30 @@ footer{padding-block:24px 40px;font-size:.86rem;color:var(--muted)}
     </section>
   </main>
 
+  <div class="guide" id="guide" role="dialog" aria-live="polite" aria-label="Tour" hidden>
+    <span class="hand" id="gstep"></span>
+    <p id="gtext"></p>
+    <div class="gb"><button type="button" class="ghost" id="gend">End tour</button><button type="button" id="gnext">Next</button></div>
+  </div>
+
   <section class="how" aria-labelledby="how-h">
     <h2 id="how-h">How the agent works</h2>
     <ol class="flow">
-      <li><b>1. Read the question</b><p>Claude gets the column names, five example rows and your question. Never the whole file.</p></li>
-      <li><b>2. Plan and query</b><p><code>describe_columns</code> and <code>query</code> filter, group and total the clippings. It can call them as often as it needs.</p></li>
+      <li><b>1. Read the question</b><p>Claude gets the question plus the table names and columns. Nothing else.</p></li>
+      <li><b>2. Plan and query</b><p><code>describe_tables</code> and <code>query</code> find the right table, then filter, group and total it. It can call them as often as it needs.</p></li>
       <li><b>3. Draw the chart</b><p><code>make_chart</code> turns the query results into a bar or line chart.</p></li>
       <li><b>4. Answer</b><p>Two to four sentences, using only numbers the tools returned. Every step stays visible, so you can check its work.</p></li>
     </ol>
     <div class="notes">
       <p class="small">Open any step above an answer to see exactly what the agent asked for and what came back.</p>
-      <p class="small">This portfolio version replays runs I recorded with Claude, so it works without a login and costs nothing. The tool steps and charts are calculated live in your browser from the data below. The full version takes your own CSV and any question, and runs on claude.ai.</p>
+      <p class="small">This portfolio version replays runs I recorded with Claude, so it works without a login and costs nothing. The tool steps and charts are calculated live in your browser from the tables below. The full version takes any CSV and any question, and runs on claude.ai.</p>
     </div>
   </section>
 
-  <section aria-labelledby="data-h" style="padding-bottom:20px">
-    <h2 id="data-h" style="font-size:1.5rem;margin-bottom:8px">The data</h2>
-    <p class="small" id="prevNote"></p>
-    <div class="scroll"><table id="prev"></table></div>
+  <section aria-labelledby="data-h">
+    <h2 id="data-h" style="font-size:1.5rem;margin-bottom:6px">The data</h2>
+    <p class="small" style="margin:0">From our Brandwatch query, Jan 1, 2024 to Nov 4, 2026. Brandwatch can't index TikTok. Positive share is positive ÷ (positive + negative), with neutral mentions left out. <a href="../project.html#prl-315">Read the full Brick report</a>.</p>
+    <div class="tables" id="tables"></div>
   </section>
 
   <footer>Designed and built by me in HTML, CSS and JavaScript, with Claude as the agent. <a href="../project.html#ask-your-data">Read the case study</a>.</footer>
@@ -143,64 +163,38 @@ footer{padding-block:24px 40px;font-size:.86rem;color:var(--muted)}
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt = v => typeof v === 'number' && isFinite(v) ? v.toLocaleString('en-US', {maximumFractionDigits: 1}) : String(v ?? '');
-const num = v => { if (v === '' || v == null) return null; if (typeof v === 'number') return isFinite(v) ? v : null; const n = Number(String(v).replace(/[$,%\s]/g, '')); return Number.isFinite(n) ? n : null; };
-const isDate = v => /^\d{4}-\d{2}(-\d{2})?/.test(String(v));
+const fmt = v => typeof v === 'number' && isFinite(v) ? v.toLocaleString('en-US', {maximumFractionDigits: Math.abs(v) < 1 && v !== 0 ? 3 : 1}) : String(v ?? '');
+const num = v => typeof v === 'number' ? v : (Number.isFinite(Number(v)) && v !== '' ? Number(v) : null);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
 
-/* ---------- made-up sample data: a fictional skincare launch ---------- */
-function makeRows() {
-  let s = 11;
-  const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
-  const outlets = [
-    ['The Daily Pulse', 'Online news', 180000], ['Metro Wire', 'Online news', 95000], ['Glow Journal', 'Online news', 60000],
-    ['City Weekly', 'Print', 40000], ['Morning Brew TV', 'TV', 320000],
-    ['@skin.by.mai', 'Instagram creator', 75000], ['@pim.glows', 'Instagram creator', 140000], ['@nongbeauty', 'TikTok creator', 260000], ['@dailydew.th', 'TikTok creator', 90000]
-  ];
-  const perMonth = [6, 14, 9, 7, 11, 8];
-  const rows = [];
-  perMonth.forEach((n, m) => {
-    for (let i = 0; i < n; i++) {
-      const [outlet, type, base] = outlets[Math.floor(r() * outlets.length)];
-      const day = 1 + Math.floor(r() * 28);
-      const reach = Math.round(base * (0.6 + r() * 0.8) / 100) * 100;
-      const social = /creator/.test(type);
-      const engagement = Math.round(reach * (social ? 0.03 + r() * 0.05 : 0.002 + r() * 0.006));
-      const t = r();
-      const tone = t < (m === 1 ? 0.55 : 0.68) ? 'Positive' : t < 0.92 ? 'Neutral' : 'Negative';
-      rows.push({date: `2026-${String(m + 6).padStart(2, '0')}-${String(day).padStart(2, '0')}`, outlet, outlet_type: type, tone, reach, engagement});
-    }
-  });
-  return rows.sort((a, b) => a.date.localeCompare(b.date));
-}
-
-const data = {name: 'Launch coverage log', rows: makeRows()};
-data.cols = Object.keys(data.rows[0]);
+/* ---------- real data from my PRL 315 Brick report (Brandwatch, Jan 1 2024 to Nov 4 2026) ---------- */
+const TABLES = {
+  mentions_by_year: {about: 'Public mentions of Brick per year. 2026 runs to Nov 4.', rows: [
+    {year: '2024', mentions: 636, period: 'Full year'},
+    {year: '2025', mentions: 1179, period: 'Full year'},
+    {year: '2026', mentions: 3371, period: 'Jan 1 to Nov 4'}]},
+  mentions_by_platform: {about: 'Brick mentions by platform. Brandwatch cannot index TikTok.', rows: [
+    {platform: 'X', mentions: 1999}, {platform: 'Online news', mentions: 1259}, {platform: 'Reddit', mentions: 1111},
+    {platform: 'Facebook', mentions: 230}, {platform: 'Bluesky', mentions: 156}, {platform: 'YouTube', mentions: 150},
+    {platform: 'Forums', mentions: 108}, {platform: 'Instagram', mentions: 104}, {platform: 'Other', mentions: 71}]},
+  competitors: {about: 'Brick and three competitors. positive_share_pct = positive / (positive + negative) mentions.', rows: [
+    {brand: 'Brick', mentions: 5186, positive_share_pct: 25},
+    {brand: 'Opal', mentions: 3886, positive_share_pct: 22},
+    {brand: 'Bloom', mentions: 3461, positive_share_pct: 61},
+    {brand: 'Unpluq', mentions: 1213, positive_share_pct: 22}]},
+  audience_gap: {about: 'Screen-time conversation per audience, and how much of it names Brick.', rows: [
+    {audience: 'Parents', screen_time_mentions: 438000, brick_mentions: 62, brick_share_pct: 0.014},
+    {audience: 'Schools & educators', screen_time_mentions: 1026000, brick_mentions: 16, brick_share_pct: 0.002},
+    {audience: 'Workplaces', screen_time_mentions: 98000, brick_mentions: 134, brick_share_pct: 0.136}]}
+};
+for (const t of Object.values(TABLES)) t.cols = Object.keys(t.rows[0]);
+const colType = (t, c) => TABLES[t].rows.every(r => typeof r[c] === 'number') ? 'number' : 'text';
 
 /* ---------- the agent's tools (same logic as the full version) ---------- */
-let prof = {};
-function profile() {
-  for (const c of data.cols) {
-    const vals = data.rows.map(r => r[c]).filter(v => v !== '' && v != null);
-    const nums = vals.map(num).filter(n => n !== null);
-    let type = 'text';
-    if (nums.length / vals.length >= 0.9) type = 'number';
-    else if (vals.filter(isDate).length / vals.length >= 0.9) type = 'date';
-    const p = {type, filled: vals.length, unique: new Set(vals.map(String)).size};
-    if (type === 'number') { let sum = 0; for (const n of nums) sum += n; Object.assign(p, {min: Math.min(...nums), max: Math.max(...nums), mean: +(sum / nums.length).toFixed(1), sum}); }
-    else if (type === 'date') { const so = vals.map(String).sort(); p.min = so[0]; p.max = so[so.length - 1]; }
-    else { const cnt = {}; for (const v of vals) cnt[v] = (cnt[v] || 0) + 1; p.top = Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([value, count]) => ({value, count})); }
-    prof[c] = p;
-  }
-}
-
-function datePart(v, part) {
-  const m = String(v).match(/^(\d{4})-(\d{2})/);
-  if (!m) return String(v);
-  if (part === 'year') return m[1];
-  if (part === 'quarter') return `${m[1]} Q${Math.ceil(+m[2] / 3)}`;
-  return `${m[1]}-${m[2]}`;
+function describeTables() {
+  return Object.fromEntries(Object.entries(TABLES).map(([name, t]) => [name, {
+    about: t.about, rows: t.rows.length, columns: Object.fromEntries(t.cols.map(c => [c, colType(name, c)])), first_row: t.rows[0]}]));
 }
 function pass(r, f) {
   const a = r[f.column], na = num(a), nb = num(f.value), both = na !== null && nb !== null;
@@ -208,25 +202,27 @@ function pass(r, f) {
   return {'=': both ? na === nb : sa === sb, '!=': both ? na !== nb : sa !== sb, '>': both ? na > nb : sa > sb, '<': both ? na < nb : sa < sb, contains: sa.includes(sb)}[f.op];
 }
 function query(q) {
+  const t = TABLES[q.table];
+  if (!t) throw new Error('No table named ' + q.table);
   const filters = q.filters || [], op = q.op || 'sum';
-  const rows = data.rows.filter(r => filters.every(f => pass(r, f)));
+  const rows = t.rows.filter(r => filters.every(f => pass(r, f)));
   const groups = new Map();
   for (const r of rows) {
-    const k = q.group_by ? (q.date_part ? datePart(r[q.group_by], q.date_part) : String(r[q.group_by])) : 'All rows';
+    const k = q.group_by ? String(r[q.group_by]) : 'All rows';
     let g = groups.get(k);
     if (!g) groups.set(k, g = {n: 0, sum: 0, min: Infinity, max: -Infinity});
     g.n++;
     if (q.metric) { const v = num(r[q.metric]); g.sum += v; g.min = Math.min(g.min, v); g.max = Math.max(g.max, v); }
   }
-  let out = [...groups].map(([group, g]) => ({group, value: +(op === 'count' ? g.n : op === 'sum' ? g.sum : op === 'mean' ? g.sum / g.n : op === 'min' ? g.min : g.max).toFixed(1)}));
-  const sort = q.sort || (q.date_part ? 'label' : 'desc');
+  let out = [...groups].map(([group, g]) => ({group, value: +(op === 'count' ? g.n : op === 'sum' ? g.sum : op === 'mean' ? g.sum / g.n : op === 'min' ? g.min : g.max).toFixed(3)}));
+  const sort = q.sort || 'desc';
   out.sort(sort === 'label' ? (a, b) => a.group.localeCompare(b.group) : sort === 'asc' ? (a, b) => a.value - b.value : (a, b) => b.value - a.value);
-  return {matched_rows: rows.length, total_groups: out.length, groups: out.slice(0, q.limit || 50)};
+  return {table: q.table, matched_rows: rows.length, groups: out.slice(0, q.limit || 50)};
 }
 
 let chart = null;
 const TOOLS = {
-  describe_columns: () => prof,
+  describe_tables: describeTables,
   query,
   make_chart: c => { chart = c; drawChart(); return 'The chart is showing.'; }
 };
@@ -234,42 +230,44 @@ const TOOLS = {
 /* ---------- recorded runs ----------
    Each run is what Claude did with these tools: the tool calls it made, in order, and its answer.
    The tools run again here on the same data, so the results and charts are live. */
+const CHART_WHY = 'It turns the query results into a chart, with the finding as the title.';
 const RUNS = [
   {
-    q: 'Which kind of outlet brought us the most reach?',
+    q: 'Where does the conversation about Brick happen?',
     steps: [
-      {tool: 'query', label: 'Summed reach by outlet_type', input: {op: 'sum', metric: 'reach', group_by: 'outlet_type'}},
-      {tool: 'query', label: 'Counted clippings by outlet_type', input: {op: 'count', group_by: 'outlet_type'}},
-      {tool: 'make_chart', label: 'Drew a bar chart', input: {type: 'bar', title: 'TikTok creators brought the most reach', labels: ['TikTok creator', 'Online news', 'TV', 'Instagram creator', 'Print'], values: [3005300, 2157500, 1600500, 1063200, 309900], value_label: 'Total reach'}}
+      {tool: 'describe_tables', label: 'Listed the tables', why: 'First it looks at the four tables, to find the one that splits mentions by platform.', input: {}},
+      {tool: 'query', label: 'Summed mentions by platform', why: 'It adds up Brick mentions for each platform, biggest first.', input: {table: 'mentions_by_platform', op: 'sum', metric: 'mentions', group_by: 'platform'}},
+      {tool: 'make_chart', label: 'Drew a bar chart', why: CHART_WHY, input: {type: 'bar', title: 'X, news and Reddit carry the Brick conversation', labels: ['X', 'Online news', 'Reddit', 'Facebook', 'Bluesky', 'YouTube', 'Forums', 'Instagram', 'Other'], values: [1999, 1259, 1111, 230, 156, 150, 108, 104, 71], value_label: 'Brick mentions by platform'}}
     ],
-    answer: 'TikTok creators brought the most reach: 3.0M of the 8.1M total, about 37%, from 15 clippings. Online news came second with 2.2M, even though it had the most clippings (17). TV punched above its size: 6 segments reached 1.6M, about 267K each, the most per clipping.'
+    answer: 'Mostly on X, in the news and on Reddit. X leads with 1,999 mentions, about 39% of the 5,188 counted by platform. Online news (1,259) and Reddit (1,111) follow, and those three together carry 84% of the talk. Instagram has only 104, and TikTok isn\'t in the data at all, because Brandwatch can\'t index it.'
   },
   {
-    q: 'How did coverage change month by month?',
+    q: 'How fast did talk about Brick grow?',
     steps: [
-      {tool: 'query', label: 'Counted clippings by month', input: {op: 'count', group_by: 'date', date_part: 'month'}},
-      {tool: 'query', label: 'Summed reach by month', input: {op: 'sum', metric: 'reach', group_by: 'date', date_part: 'month'}},
-      {tool: 'make_chart', label: 'Drew a line chart', input: {type: 'line', title: 'Coverage peaked in July, then again in October', labels: ['2026-06', '2026-07', '2026-08', '2026-09', '2026-10', '2026-11'], values: [703100, 2132900, 1235900, 888700, 1897800, 1278000], value_label: 'Total reach per month'}}
+      {tool: 'describe_tables', label: 'Listed the tables', why: 'It checks the tables and sees that the 2026 row only runs to November 4.', input: {}},
+      {tool: 'query', label: 'Summed mentions by year', why: 'It totals mentions for each year, in year order.', input: {table: 'mentions_by_year', op: 'sum', metric: 'mentions', group_by: 'year', sort: 'label'}},
+      {tool: 'make_chart', label: 'Drew a line chart', why: 'A line chart, because this is change over time.', input: {type: 'line', title: 'Talk about Brick grew more than 5× in two years', labels: ['2024', '2025', '2026'], values: [636, 1179, 3371], value_label: 'Brick mentions per year'}}
     ],
-    answer: 'Coverage peaked in July with 14 clippings and 2.1M reach, three times June (6 clippings, 703K). It cooled through September (7 clippings, 889K), then picked up again in October with 11 clippings and 1.9M reach. November settled at 8 clippings and 1.3M.'
+    answer: 'Fast. Mentions went from 636 in 2024 to 1,179 in 2025, then 3,371 in 2026. That\'s more than 5× in two years, and almost 3× in the last year alone. 2026 only runs to November 4, so the full-year number will be higher still.'
   },
   {
-    q: 'How positive was the coverage overall?',
+    q: 'Is Brick the most loved brand in its category?',
     steps: [
-      {tool: 'describe_columns', label: 'Profiled the columns', input: {}},
-      {tool: 'query', label: 'Counted clippings by tone', input: {op: 'count', group_by: 'tone'}},
-      {tool: 'make_chart', label: 'Drew a bar chart', input: {type: 'bar', title: 'Almost two in three clippings were positive', labels: ['Positive', 'Neutral', 'Negative'], values: [35, 18, 2], value_label: 'Clippings by tone'}}
+      {tool: 'query', label: 'Summed mentions by brand', why: 'It compares how much each brand gets talked about.', input: {table: 'competitors', op: 'sum', metric: 'mentions', group_by: 'brand'}},
+      {tool: 'query', label: 'Looked up positive share by brand', why: 'Being talked about isn\'t being liked, so it also pulls each brand\'s positive share.', input: {table: 'competitors', op: 'max', metric: 'positive_share_pct', group_by: 'brand'}},
+      {tool: 'make_chart', label: 'Drew a bar chart', why: CHART_WHY, input: {type: 'bar', title: 'Brick is the loudest brand, not the warmest', labels: ['Bloom', 'Brick', 'Opal', 'Unpluq'], values: [61, 25, 22, 22], value_label: 'Positive share of opinionated mentions (%)'}}
     ],
-    answer: 'Mostly positive: 35 of 55 clippings (64%) were positive, 18 (33%) were neutral and only 2 (4%) were negative. The neutral third is the easiest place to win more positive coverage next time.'
+    answer: 'No. Brick is the most talked about: 5,186 mentions, about 38% of the 13,746 across all four brands. But only 25% of its opinionated mentions are positive. Bloom is far warmer at 61%, with Opal and Unpluq at 22%. Brick is the loudest brand in the category, not the most loved.'
   },
   {
-    q: 'Which five outlets drove the most engagement?',
+    q: 'Which audience is Brick missing?',
     steps: [
-      {tool: 'query', label: 'Summed engagement by outlet, top 5', input: {op: 'sum', metric: 'engagement', group_by: 'outlet', limit: 5}},
-      {tool: 'query', label: 'Summed all engagement', input: {op: 'sum', metric: 'engagement'}},
-      {tool: 'make_chart', label: 'Drew a bar chart', input: {type: 'bar', title: 'One TikTok creator drove over half the engagement', labels: ['@nongbeauty', '@dailydew.th', '@pim.glows', '@skin.by.mai', 'Morning Brew TV'], values: [133764, 36207, 35484, 22404, 9239], value_label: 'Total engagement'}}
+      {tool: 'query', label: 'Summed screen-time talk by audience', why: 'It sizes how much each audience talks about screen time.', input: {table: 'audience_gap', op: 'sum', metric: 'screen_time_mentions', group_by: 'audience'}},
+      {tool: 'query', label: 'Looked up Brick\'s share by audience', why: 'Then it checks how much of that talk names Brick.', input: {table: 'audience_gap', op: 'max', metric: 'brick_share_pct', group_by: 'audience'}},
+      {tool: 'query', label: 'Summed Brick mentions by audience', why: 'And the raw count, so the percentages have real numbers behind them.', input: {table: 'audience_gap', op: 'sum', metric: 'brick_mentions', group_by: 'audience'}},
+      {tool: 'make_chart', label: 'Drew a bar chart', why: CHART_WHY, input: {type: 'bar', title: 'Schools talk about screen time most, and almost never about Brick', labels: ['Schools & educators', 'Parents', 'Workplaces'], values: [1026000, 438000, 98000], value_label: 'Screen-time mentions by audience'}}
     ],
-    answer: '@nongbeauty on TikTok drove by far the most engagement: 133,764, more than half (54%) of the 249,092 total. The next three are creators too: @dailydew.th (36,207), @pim.glows (35,484) and @skin.by.mai (22,404). Morning Brew TV is the only non-creator in the top five, with 9,239.'
+    answer: 'Schools and educators. They have the biggest screen-time conversation, 1,026,000 mentions, and only 16 name Brick (0.002%). Parents are next: 438,000 mentions and 62 about Brick (0.014%). Workplaces talk the least, 98,000 mentions, but give Brick its best share at 0.136% (134 mentions).'
   }
 ];
 
@@ -287,15 +285,13 @@ function drawChart() {
     drawLine();
   }
 }
-const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const pretty = l => /^\d{4}-\d{2}$/.test(l) ? MON[+l.slice(5) - 1] : l;
 function drawLine() {
   const svg = $('line');
   if (!svg || !chart) return;
-  const W = Math.max(svg.clientWidth, 260), H = 260, pl = 12, pr = 12, pt = 28, pb = 30;
-  const v = chart.values, n = v.length, hi = Math.max(...v) * 1.05, lo = 0;
+  const W = Math.max(svg.clientWidth, 260), H = 260, pl = 14, pr = 14, pt = 28, pb = 30;
+  const v = chart.values, n = v.length, hi = Math.max(...v) * 1.05;
   const x = i => pl + (n === 1 ? (W - pl - pr) / 2 : i * (W - pl - pr) / (n - 1));
-  const y = val => pt + (1 - (val - lo) / (hi - lo || 1)) * (H - pt - pb);
+  const y = val => pt + (1 - val / (hi || 1)) * (H - pt - pb);
   const anchor = i => i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle';
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   svg.setAttribute('height', H);
@@ -303,20 +299,22 @@ function drawLine() {
   svg.innerHTML =
     `<line x1="${pl}" x2="${W - pr}" y1="${H - pb}" y2="${H - pb}" stroke="#F3F6F2" stroke-opacity=".35"/>` +
     `<polyline points="${v.map((val, i) => `${x(i).toFixed(1)},${y(val).toFixed(1)}`).join(' ')}" fill="none" stroke="#F3F6F2" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>` +
-    v.map((val, i) => `<circle cx="${x(i)}" cy="${y(val)}" r="4" fill="#F3F6F2"/><text x="${x(i)}" y="${y(val) - 10}" text-anchor="${anchor(i)}" font-weight="600">${esc(fmt(val / 1000))}k</text>`).join('') +
-    chart.labels.map((l, i) => `<text x="${x(i)}" y="${H - 8}" text-anchor="${anchor(i)}">${esc(pretty(l))}</text>`).join('');
+    v.map((val, i) => `<circle cx="${x(i)}" cy="${y(val)}" r="4" fill="#F3F6F2"/><text x="${x(i)}" y="${y(val) - 10}" text-anchor="${anchor(i)}" font-weight="600">${esc(fmt(val))}</text>`).join('') +
+    chart.labels.map((l, i) => `<text x="${x(i)}" y="${H - 8}" text-anchor="${anchor(i)}">${esc(l)}</text>`).join('');
 }
 const ro = new ResizeObserver(() => { if (chart && chart.type === 'line') drawLine(); });
 ro.observe($('chart'));
 
 function renderStatic() {
-  $('dsName').textContent = data.name;
-  $('dsSize').textContent = `${data.rows.length} clippings · ${data.cols.length} columns`;
-  $('cols').innerHTML = data.cols.map(c => `<span>${esc(c)}<i>${esc(prof[c].type)}</i></span>`).join('');
+  const names = Object.keys(TABLES);
+  $('dsSize').textContent = `${names.length} tables`;
+  $('cols').innerHTML = names.map(n => `<span>${esc(n)}<i>${TABLES[n].rows.length} rows</i></span>`).join('');
   $('qs').innerHTML = RUNS.map((r, i) => `<button type="button" data-i="${i}">${esc(r.q)}</button>`).join('');
-  $('prevNote').textContent = `All ${data.rows.length} rows. Made up for this demo.`;
-  $('prev').innerHTML = '<thead><tr>' + data.cols.map(c => `<th>${esc(c)}</th>`).join('') + '</tr></thead><tbody>' +
-    data.rows.map(r => '<tr>' + data.cols.map(c => `<td class="${prof[c].type === 'number' ? 'n' : ''}">${esc(prof[c].type === 'number' ? fmt(r[c]) : r[c])}</td>`).join('') + '</tr>').join('') + '</tbody>';
+  $('tables').innerHTML = names.map(n => {
+    const t = TABLES[n];
+    return `<div><h3>${esc(n)}</h3><p class="small" style="margin:0 0 6px">${esc(t.about)}</p><div class="scroll"><table><thead><tr>${t.cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>` +
+      t.rows.map(r => '<tr>' + t.cols.map(c => `<td class="${colType(n, c) === 'number' ? 'n' : ''}">${esc(fmt(r[c]))}</td>`).join('') + '</tr>').join('') + '</tbody></table></div></div>';
+  }).join('');
 }
 
 let busy = false;
@@ -342,13 +340,21 @@ function addStep(m, s, result) {
   const pre = document.createElement('pre');
   pre.textContent = 'Asked for:\n' + JSON.stringify(s.input, null, 2) + '\n\nGot back:\n' + JSON.stringify(result, null, 2);
   d.append(sm, pre);
-  li.append(d);
+  const why = document.createElement('p');
+  why.className = 'why';
+  why.textContent = s.why;
+  li.append(d, why);
   m.steps.append(li);
+  return li;
+}
+function lock(on) {
+  busy = on;
+  for (const b of $('qs').querySelectorAll('button')) b.disabled = on;
+  $('tour').disabled = on;
 }
 async function play(i) {
   if (busy) return;
-  busy = true;
-  for (const b of $('qs').querySelectorAll('button')) b.disabled = true;
+  lock(true);
   const run = RUNS[i];
   addMsg('user', run.q);
   const a = addMsg('ai', 'Thinking…');
@@ -359,16 +365,78 @@ async function play(i) {
   }
   await wait(300);
   a.txt.textContent = run.answer;
-  busy = false;
-  for (const b of $('qs').querySelectorAll('button')) b.disabled = false;
+  lock(false);
   $('clear').hidden = false;
 }
+
+/* ---------- guided tour: plays the first question one step at a time, explaining each part ---------- */
+let tour = null;
+function spot(el) {
+  document.querySelectorAll('.spot').forEach(x => x.classList.remove('spot'));
+  if (!el) return;
+  el.classList.add('spot');
+  el.scrollIntoView({block: 'center', behavior: reduce ? 'auto' : 'smooth'});
+}
+function tourSteps() {
+  const run = RUNS[0];
+  let a = null;
+  const list = [
+    {go: () => $('cols'), text: 'These are four tables from my Brandwatch research on Brick: mentions by year and by platform, a competitor comparison, and the audience gap our report was built on. All real numbers.'},
+    {go: () => $('qs'), text: 'These are questions a PR team would ask about Brick. Let\'s play the first one together. In the full version you type your own.'},
+    {go: () => addMsg('user', run.q).el, text: 'Claude gets this question, plus the table names and columns. It has to go and look up everything else.'}
+  ];
+  run.steps.forEach((s, k) => list.push({
+    go: () => {
+      if (!a) a = addMsg('ai', 'Thinking…');
+      const li = addStep(a, s, TOOLS[s.tool](s.input));
+      return s.tool === 'make_chart' ? document.querySelector('.panel') : li;
+    },
+    text: 'Tool call ' + (k + 1) + ', ' + s.tool + '. ' + s.why + (s.tool === 'make_chart' ? ' Someone skimming gets the point from the title alone.' : ' The agent picked this tool itself.')
+  }));
+  list.push(
+    {go: () => { a.txt.textContent = run.answer; return a.el; }, text: 'The answer uses only numbers from the steps above, and it flags what the data can\'t show (TikTok). Click any step to see exactly what it asked for and what came back.'},
+    {go: () => $('qs'), text: 'That\'s the whole loop: question, tools, chart, answer. Try the other three questions, or scroll down to see the tables it works from.'}
+  );
+  return list;
+}
+function showTour() {
+  const st = tour.steps[tour.i];
+  spot(st.go());
+  $('gstep').textContent = 'step ' + (tour.i + 1) + ' of ' + tour.steps.length;
+  $('gtext').textContent = st.text;
+  $('gnext').textContent = tour.i === tour.steps.length - 1 ? 'Finish' : 'Next';
+}
+function startTour() {
+  if (busy) return;
+  lock(true);
+  $('log').innerHTML = '';
+  tour = {i: 0, steps: tourSteps()};
+  $('guide').hidden = false;
+  showTour();
+  $('gnext').focus();
+}
+function endTour() {
+  if (!tour) return;
+  while (tour.i < tour.steps.length - 1) { tour.i++; tour.steps[tour.i].go(); }
+  tour = null;
+  spot(null);
+  $('guide').hidden = true;
+  lock(false);
+  $('clear').hidden = false;
+  $('tour').focus();
+}
+$('tour').addEventListener('click', startTour);
+$('gnext').addEventListener('click', () => { if (tour.i === tour.steps.length - 1) return endTour(); tour.i++; showTour(); });
+$('gend').addEventListener('click', endTour);
+addEventListener('keydown', e => { if (tour && e.key === 'Escape') endTour(); });
 
 $('qs').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) play(+b.dataset.i); });
 $('clear').addEventListener('click', () => { $('log').innerHTML = ''; $('clear').hidden = true; });
 
-profile();
 renderStatic();
+// a link like ask-your-data/#q3 opens straight into that question
+const deep = location.hash.match(/^#q([1-9])$/);
+if (deep && RUNS[deep[1] - 1]) play(deep[1] - 1);
 }
 </script>
 </body>

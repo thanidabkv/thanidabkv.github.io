@@ -2749,13 +2749,13 @@ window.PROJECTS = [
  },
  {
   "id": "ask-your-data",
-  "title": "Ask Your Coverage Report",
+  "title": "Ask the Brick Report",
   "category": "Brand Work",
   "role": "Designer & Developer",
-  "summary": "An AI analyst agent I built to answer questions about PR coverage reports. You ask in plain English, and Claude picks its tools: it profiles the columns, runs the queries, draws a chart and answers with the real figures. I wrote the tools, the prompt and the interface. Every step stays visible, so you can check the numbers before they go into a client report. The demo replays four recorded runs on a made-up launch: 55 clippings over six months.",
+  "summary": "An AI analyst agent I built and pointed at my own PRL 315 research on Brick. You ask in plain English, and Claude picks its tools: it finds the right table, runs the queries, draws a chart and answers with the real Brandwatch figures. I wrote the tools, the prompt and the interface. Every step stays visible, so you can check the numbers before they go into a client report. The demo replays four recorded runs on the same data as my report: 5,186 Brick mentions, four competitors and the parent, school and workplace gap.",
   "tags": [
    "AI Agents",
-   "PR Analytics",
+   "Social Listening",
    "Data Visualization"
   ],
   "meta": "Personal project · December 2026",
@@ -2765,7 +2765,7 @@ window.PROJECTS = [
    {
     "kicker": "Live demo",
     "title": "Try it: pick a question",
-    "text": "Pick a question and watch the agent work. The tool steps and charts are calculated live in your browser from the data. The answers are replays of runs I recorded with Claude, so the demo needs no login and costs nothing to run.",
+    "text": "Pick a question and watch the agent work, or take the 1-minute tour. The data is the real Brandwatch numbers from my Brick report. The tool steps and charts are calculated live in your browser. The answers are replays of runs I recorded with Claude, so the demo needs no login and costs nothing to run.",
     "tags": [
      "Claude",
      "JavaScript",
@@ -2779,7 +2779,7 @@ window.PROJECTS = [
       "url": "ask-your-data/",
       "open": "Open the demo",
       "desk": true,
-      "title": "The Ask Your Coverage Report demo"
+      "title": "The Ask the Brick Report demo"
      }
     ],
     "tab": "Demo"
@@ -2787,7 +2787,7 @@ window.PROJECTS = [
    {
     "kicker": "How I built it",
     "title": "Three tools and one rule",
-    "text": "The agent gets three tools I wrote in JavaScript: describe_columns, query and make_chart. The query tool can only filter, group and total, so the agent can't run code or invent a figure. The one rule in my prompt: every number in the answer has to come from a tool result. The full version reads any CSV you upload and runs on claude.ai.",
+    "text": "The agent gets three tools I wrote in JavaScript: describe_tables, query and make_chart. The query tool can only filter, group and total, so the agent can't run code or invent a figure. The one rule in my prompt: every number in the answer has to come from a tool result. The full version reads any CSV you upload and runs on claude.ai.",
     "tags": [
      "Prompt Design",
      "Agent Tools"
@@ -2799,8 +2799,8 @@ window.PROJECTS = [
   "images": [
    [
     "images/w/ask-your-data/01.jpg",
-    1320,
-    896
+    1140,
+    900
    ]
   ],
   "intro_imgs": [
