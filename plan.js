@@ -61,7 +61,15 @@
     for (i = 0; i < bot; i++) R.push({ x: 230, y: 20 + i * span / bot, w: 150, h: span / bot, side: 'e' });
     return { W: 400, H: 20 + span + 130, rooms: R, Y1: 20 + span };
   }
+  /* a door in plan: the leaf starts shut across its opening (hinge to latch) and swings --rot degrees open along the dashed arc */
+  function leaf(hx, hy, cx, cy, rot, arc){ return { hx: hx, hy: hy, cx: cx, cy: cy, rot: rot, arc: arc }; }
   function tblock(f, x, y, w){
+    /* a narrow sheet (the floor with a wing) gets a tall title block, so nothing runs out of its box */
+    if (w < 300) return '<g class="tblk" transform="translate(' + x + ',' + y + ')"><rect width="' + w + '" height="132"/><path d="M0 56 L' + w + ' 56 M0 100 L' + w + ' 100"/>'
+      + '<text class="big" x="12" y="24">The Archive</text>'
+      + '<text class="big" x="12" y="46">Level ' + (f + 1) + ': ' + esc(FLOORS[f]) + '</text>'
+      + '<text x="12" y="74">drawn by T. Boonkangvan</text><text x="12" y="92">not to scale</text>'
+      + '<text x="12" y="121">sheet</text><text class="big" x="' + (w - 12) + '" y="122" text-anchor="end">A-' + (f + 1) + '01</text></g>';
     return '<g class="tblk" transform="translate(' + x + ',' + y + ')"><rect width="' + w + '" height="64"/><path d="M' + (w - 70) + ' 0 L' + (w - 70) + ' 64 M0 30 L' + (w - 70) + ' 30"/>'
       + '<text class="big" x="12" y="22">The Archive, Level ' + (f + 1) + ': ' + esc(FLOORS[f]) + '</text>'
       + '<text x="12" y="52">drawn by T. Boonkangvan · not to scale</text>'
@@ -81,8 +89,8 @@
       function run(y, a, b, rs, up){
         var d = 'M' + a + ' ' + y;
         rs.forEach(function(r){ var g = door(r), g0 = r.x + r.w / 2 - g / 2; d += ' L' + g0 + ' ' + y + ' M' + (g0 + g) + ' ' + y;
-          doors.push(up ? 'M' + g0 + ' ' + y + ' L' + g0 + ' ' + (y - g) + ' A' + g + ' ' + g + ' 0 0 1 ' + (g0 + g) + ' ' + y
-                        : 'M' + g0 + ' ' + y + ' L' + g0 + ' ' + (y + g) + ' A' + g + ' ' + g + ' 0 0 0 ' + (g0 + g) + ' ' + y); });
+          doors.push(up ? leaf(g0, y, g0 + g, y, -90, 'M' + g0 + ' ' + (y - g) + ' A' + g + ' ' + g + ' 0 0 1 ' + (g0 + g) + ' ' + y)
+                        : leaf(g0, y, g0 + g, y, 90, 'M' + g0 + ' ' + (y + g) + ' A' + g + ' ' + g + ' 0 0 0 ' + (g0 + g) + ' ' + y)); });
         walls.push(['inner', d + ' L' + b + ' ' + y]);
       }
       var hallN = R.slice(0, 4), hallS = R.slice(4, 8), wN = R.filter(function(r){ return r.wing === 1; }), wS = R.filter(function(r){ return r.wing === 2; });
@@ -99,15 +107,15 @@
          + '<path class="dim" d="M930 420 L930 800 M923 790 L930 800 L937 790"/>'
          + '<g transform="translate(70,700)"><path class="dim" d="M0 0 L200 0 M0 -6 L0 6 M100 -6 L100 6 M200 -6 L200 6"/><rect x="0" y="-3" width="100" height="6" class="fill"/><text x="-3" y="26">0</text><text x="95" y="26">5</text><text x="186" y="26">10 m</text></g>'
          + '<g transform="translate(' + Math.min(330, X0 - 50) + ',700)"><circle class="dim" r="18"/><path d="M0 -14 L7 8 L0 3 L-7 8 Z" class="fill"/><text x="-5" y="-24">N</text></g>'
-         + tblock(f, 40, 1076, Math.min(360, X0 - 70)) + '</g>';
+         + tblock(f, 40, 1000, Math.min(360, X0 - 64)) + '</g>';
     } else if (!vert) {
       walls.push(['outer', 'M40 300 L40 40 L960 40 L960 600 L40 600 L40 360']);
       R.forEach(function(r){ if (r.x > 41) walls.push(['inner', r.side === 'n' ? 'M' + r.x + ' 40 L' + r.x + ' 300' : 'M' + r.x + ' 360 L' + r.x + ' 600']); });
       [['n', 300], ['s', 360]].forEach(function(c){
         var d = 'M40 ' + c[1];
         R.filter(function(r){ return r.side === c[0]; }).forEach(function(r){ var g = door(r), g0 = r.x + r.w / 2 - g / 2; d += ' L' + g0 + ' ' + c[1] + ' M' + (g0 + g) + ' ' + c[1];
-          doors.push(c[0] === 'n' ? 'M' + g0 + ' 300 L' + g0 + ' ' + (300 - g) + ' A' + g + ' ' + g + ' 0 0 1 ' + (g0 + g) + ' 300'
-                                  : 'M' + g0 + ' 360 L' + g0 + ' ' + (360 + g) + ' A' + g + ' ' + g + ' 0 0 0 ' + (g0 + g) + ' 360'); });
+          doors.push(c[0] === 'n' ? leaf(g0, 300, g0 + g, 300, -90, 'M' + g0 + ' ' + (300 - g) + ' A' + g + ' ' + g + ' 0 0 1 ' + (g0 + g) + ' 300')
+                                  : leaf(g0, 360, g0 + g, 360, 90, 'M' + g0 + ' ' + (360 + g) + ' A' + g + ' ' + g + ' 0 0 0 ' + (g0 + g) + ' 360')); });
         walls.push(['inner', d + ' L960 ' + c[1]]);
       });
       s += '<g class="annot"><path class="dim" d="M4 330 L32 330 M24 323 L32 330 L24 337"/><text x="2" y="316">in</text>'
@@ -121,14 +129,14 @@
       [['w', 170], ['e', 230]].forEach(function(c){
         var d = 'M' + c[1] + ' 20';
         R.filter(function(r){ return r.side === c[0]; }).forEach(function(r){ var g = door(r), g0 = r.y + r.h - g - 12; d += ' L' + c[1] + ' ' + g0 + ' M' + c[1] + ' ' + (g0 + g);
-          doors.push(c[0] === 'w' ? 'M170 ' + g0 + ' L' + (170 - g) + ' ' + g0 + ' A' + g + ' ' + g + ' 0 0 0 170 ' + (g0 + g)
-                                  : 'M230 ' + g0 + ' L' + (230 + g) + ' ' + g0 + ' A' + g + ' ' + g + ' 0 0 1 230 ' + (g0 + g)); });
+          doors.push(c[0] === 'w' ? leaf(170, g0, 170, g0 + g, 90, 'M' + (170 - g) + ' ' + g0 + ' A' + g + ' ' + g + ' 0 0 0 170 ' + (g0 + g))
+                                  : leaf(230, g0, 230, g0 + g, -90, 'M' + (230 + g) + ' ' + g0 + ' A' + g + ' ' + g + ' 0 0 1 230 ' + (g0 + g))); });
         walls.push(['inner', d + ' L' + c[1] + ' ' + Y1]);
       });
       s += '<g class="annot"><path class="dim" d="M200 ' + (Y1 + 34) + ' L200 ' + (Y1 + 6) + ' M193 ' + (Y1 + 14) + ' L200 ' + (Y1 + 6) + ' L207 ' + (Y1 + 14) + '"/><text x="212" y="' + (Y1 + 30) + '">in</text>'
          + tblock(f, 20, Y1 + 48, 360) + '</g>';
     }
-    lv.svg.innerHTML = walls.map(function(w){ return '<path class="wall ' + w[0] + '" d="' + w[1] + '"/>'; }).join('') + doors.map(function(d){ return '<path class="door" d="' + d + '"/>'; }).join('') + s;
+    lv.svg.innerHTML = walls.map(function(w){ return '<path class="wall ' + w[0] + '" d="' + w[1] + '"/>'; }).join('') + doors.map(function(d, k){ return '<path class="door swing" d="' + d.arc + '"/><path class="door leaf" data-k="' + k + '" d="M' + d.hx + ' ' + d.hy + ' L' + d.cx + ' ' + d.cy + '" style="transform-origin:' + d.hx + 'px ' + d.hy + 'px;--rot:' + d.rot + 'deg"/>'; }).join('') + s;
 
     // rooms are pictures for the mouse; the schedule beside them is the list a keyboard or screen reader uses
     lv.rooms.innerHTML = P.map(function(p, k){
@@ -157,10 +165,10 @@
   // walls draw in, then doors swing, then the labels fade up
   function animate(lv, instant){
     if (reduce || instant) { lv.plan.classList.add('drawn', 'still'); return; }
-    lv.svg.querySelectorAll('.wall,.door').forEach(function(el, i){
+    lv.svg.querySelectorAll('.wall,.door.leaf').forEach(function(el, i){
       var Ln = el.getTotalLength(); el.style.transition = 'none'; el.style.strokeDasharray = Ln; el.style.strokeDashoffset = Ln;
       el.getBoundingClientRect();
-      el.style.transition = 'stroke-dashoffset ' + (el.classList.contains('outer') ? 1.2 : .7) + 's cubic-bezier(.6,0,.3,1) ' + (el.classList.contains('door') ? .7 + i * .02 : i * .03) + 's';
+      el.style.transition = 'stroke-dashoffset ' + (el.classList.contains('outer') ? 1.2 : .7) + 's cubic-bezier(.6,0,.3,1) ' + (el.classList.contains('door') ? .7 + i * .02 : i * .03) + 's' + (el.classList.contains('leaf') ? ', transform .45s cubic-bezier(.3,.8,.25,1)' : '');
       el.style.strokeDashoffset = 0;
     });
     lv.plan.classList.add('drawn');
@@ -169,11 +177,18 @@
   function light(lv, k){
     lv.rooms.querySelectorAll('.rm').forEach(function(a){ a.classList.toggle('on', +a.dataset.k === k); });
     lv.key.querySelectorAll('li').forEach(function(li){ li.classList.toggle('on', +li.dataset.k === k); });
+    lv.svg.querySelectorAll('.leaf').forEach(function(d){ d.classList.toggle('open', +d.dataset.k === k); });
   }
   L.forEach(function(lv){
     function pick(e){ var t = e.target.closest('[data-k]'); if (t) light(lv, +t.dataset.k); }
     lv.rooms.addEventListener('mouseover', pick); lv.key.addEventListener('mouseover', pick); lv.key.addEventListener('focusin', pick);
     lv.plan.addEventListener('mouseleave', function(){ light(lv, -1); }); lv.key.addEventListener('mouseleave', function(){ light(lv, -1); });
+    // click a room: its door swings open first, then you walk in
+    lv.rooms.addEventListener('click', function(e){
+      var a = e.target.closest('.rm'); if (!a || reduce || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+      e.preventDefault(); light(lv, +a.dataset.k); a.classList.add('enter');
+      setTimeout(function(){ location.href = a.getAttribute('href'); }, 420);
+    });
   });
 
   // stand a plan on end when a row of rooms would get too narrow to read
