@@ -52,6 +52,8 @@ a{color:inherit}
 
 .mark i{color:var(--celadon)}
 .nav ul{display:flex;gap:clamp(14px,3vw,32px);list-style:none;margin:0;padding:0}
+/* the smallest phones: five links still fit on one line */
+@media (max-width:360px){html .nav .wrap{gap:12px}html .nav ul{gap:9px}html .nav a{font-size:.8rem}}
 .nav a{font-size:.9rem;text-decoration:none;color:var(--muted);transition:color .2s}
 .nav a:hover{color:var(--ink)}
 .nav .mark{color:var(--ink)}
@@ -76,7 +78,7 @@ h1{grid-column:1/span 9;margin:12px 0 0;font-family:var(--display);font-weight:4
 
 /* Lead image (projects without sections) */
 .lead{margin:0;background:var(--paper-2);overflow:hidden;cursor:zoom-in}
-.lead img{width:100%;max-height:82vh;object-fit:contain;margin:0 auto}
+.lead img{width:100%;height:auto;max-height:82vh;object-fit:contain;margin:0 auto}
 
 /* Story blocks: text in a narrow column, that section's photos in the wide one; sides alternate.
    3+ photos: the text stays pinned while the photos scroll past in two columns. */
@@ -135,7 +137,8 @@ h1{grid-column:1/span 9;margin:12px 0 0;font-family:var(--display);font-weight:4
 #page{position:relative}
 .ink-line{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1}
 .ink-line path{fill:none;stroke:var(--celadon);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
-@media print{.ink-line{display:none}}
+/* phones have no margin for it, so the line would clip at the screen edge */
+@media print, (max-width:700px){.ink-line{display:none}}
 .copy h2{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(1.6rem,2.8vw,2.4rem);line-height:1.12;text-wrap:balance}
 .copy p{margin:0;color:var(--muted);font-size:clamp(1.02rem,1.3vw,1.18rem);line-height:1.65;max-width:62ch;text-wrap:pretty}
 .copy .big{font-family:var(--display);color:var(--ink);font-size:clamp(1.45rem,2.4vw,2rem);line-height:1.4;max-width:44ch}
@@ -286,7 +289,7 @@ mark.hl.on{background-size:100% 62%}
 @keyframes flick{from{transform:scaleY(1)}to{transform:scaleY(.82) skewX(4deg)}}
 
 /* Hang tag (MINE, Engerra): a product tag on a string; it swings when you hover it. */
-.htag{position:relative;margin:30px 0 0 18px;width:min(100%,290px);filter:var(--lift-f)}
+.htag{position:relative;margin:30px 0 0 18px;width:min(100% - 18px,290px);filter:var(--lift-f)}
 .htag .str{position:absolute;left:30px;top:-26px;width:60px;height:40px;overflow:visible}
 .htag .card{position:relative;display:block;background:var(--sheet);color:var(--sheet-ink);padding:20px 20px 16px 22px;border-radius:4px 14px 14px 4px;
   clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%);

@@ -23,4 +23,6 @@
   addEventListener('scroll', function(){ if (!raf) raf = requestAnimationFrame(check); }, { passive: true });
   addEventListener('resize', check);
   check();
+  /* the counter only rolls once the visitor scrolls, so it never opens on 0000 */
+  addEventListener('scroll', function(){ roll.classList.add('ready'); }, { passive: true, once: true });
 })();

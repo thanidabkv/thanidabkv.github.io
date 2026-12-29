@@ -22,7 +22,8 @@
     + W.map(function(p, i){
         return '<div class="cell" data-i="' + i + '"><span class="brand">THANIDA 400' + (p.tag ? ' · ' + esc(p.tag.toUpperCase()) : '') + '</span>'
           + '<a class="fr" href="' + p.href + '" aria-label="' + esc([p.title, p.tag, p.pen].filter(Boolean).join(', ')) + '"><img src="' + p.src + '" alt="' + esc(p.title) + '" draggable="false" loading="lazy">'
-          + (p.pen ? '<span class="gp" aria-hidden="true">' + esc(p.pen) + '</span>' : '') + '</a>'
+          + '</a>'
+          + (p.pen ? '<span class="res" aria-hidden="true">' + esc(p.pen.toUpperCase()) + '</span>' : '')
           + '<i class="pick" aria-hidden="true"></i><span class="no">' + (i + 1) + 'A</span></div>';
       }).join('')
     + '<div class="cell blank arch" data-i="' + W.length + '"><span class="brand">THANIDA 400</span>'
