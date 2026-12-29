@@ -605,7 +605,7 @@ window.PROJECTS = [
    },
    {
     "title": "Our Special Guests Carousel",
-    "kicker": "From Canva · Seamless Instagram carousel",
+    "kicker": "From Canva · Instagram carousel",
     "text": "A five-slide panorama carousel that reads as one continuous image when swiped: the restaurant's signature khanom jeen, a wall of celebrity and long-time guests photographed at the shop, its Google and Facebook review scores, and the storefront on Phanyom Road. The Thai copy tells the story of a Nakhon Si Thammarat favorite serving its Southern Thai curry recipe since 1977.",
     "tags": [
      "Social Media",
