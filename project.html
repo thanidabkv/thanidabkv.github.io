@@ -52,6 +52,8 @@ a{color:inherit}
 
 .mark i{color:var(--celadon)}
 .nav ul{display:flex;gap:clamp(14px,3vw,32px);list-style:none;margin:0;padding:0}
+/* bigger tap area for the menu links without changing the layout */
+.nav ul a{position:relative}.nav ul a::before{content:"";position:absolute;inset:-12px -6px}
 /* the smallest phones: five links still fit on one line */
 @media (max-width:360px){html .nav .wrap{gap:12px}html .nav ul{gap:9px}html .nav a{font-size:.8rem}}
 .nav a{font-size:.9rem;text-decoration:none;color:var(--muted);transition:color .2s}
@@ -439,14 +441,19 @@ mark.hl.on{background-size:100% 62%}
   .pager{grid-template-columns:1fr}
   .pager a.next{border-left:0;border-top:1px solid var(--line);padding-left:0;text-align:left}
 }
+.skip{position:absolute;left:12px;top:-80px;z-index:300;padding:8px 14px;background:#141B18;color:#EDEFEA;font:600 .9rem/1.2 "Hanken Grotesk",sans-serif;border-radius:4px;text-decoration:none}.skip:focus{top:12px}
 </style>
 <meta property="og:type" content="article">
 <meta property="og:title" content="Project · Thanida Boonkangvan">
 <meta property="og:description" content="Project case study from the portfolio of Thanida Boonkangvan, brand strategist and designer.">
 <meta property="og:image" content="https://thanidabkv.github.io/images/film/01.jpg">
+<meta property="og:site_name" content="Thanida Boonkangvan">
+<meta name="twitter:title" content="Project · Thanida Boonkangvan">
+<meta name="twitter:image" content="https://thanidabkv.github.io/images/film/01.jpg">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
+<a class="skip" href="#page" onclick="var m=document.getElementById('page');if(m){event.preventDefault();m.setAttribute('tabindex','-1');m.focus()}">Skip to content</a>
 <nav class="nav" aria-label="Main">
   <div class="wrap">
     <a class="mark" href="index.html" aria-label="Thanida Boonkangvan, home"><span class="tb" aria-hidden="true"></span><span>Thanida <i>B.</i></span></a>
@@ -468,9 +475,9 @@ mark.hl.on{background-size:100% 62%}
   <div class="c" id="lb-c"></div>
 </div>
 
-<script src="darkroom.js?v=20261225b"></script>
+<script src="darkroom.js?v=20261229a"></script>
 <script src="ink-line.js?v=20261225f"></script>
-<script src="projects.js?v=20261225e"></script>
+<script src="projects.js?v=20261229a"></script>
 <script>
 (function(){
   var P = window.PROJECTS || [];
@@ -639,21 +646,29 @@ mark.hl.on{background-size:100% 62%}
       h += story({kicker:'Overview', text:p.summary, big:true, tags:p.tags, imgs:intro, link:p.link, spec:p.specimen, extra:extras(p), hl:p.highlight, look:p.look});
     }
     (p.sections || []).forEach(function(sec, k){ h += story(Object.assign({sid:'s-'+k}, sec)); });
-    h += '<nav class="pager" aria-label="More projects"><a class="prev" href="project.html#'+prev.id+'"><span class="small">← Previous</span><strong>'+esc(prev.title)+'</strong></a><a class="next" href="project.html#'+next.id+'"><span class="small">Next →</span><strong>'+esc(next.title)+'</strong></a></nav>';
+    h += '<nav class="pager" aria-label="More projects"><a class="prev" href="project.html?p='+prev.id+'"><span class="small">← Previous</span><strong>'+esc(prev.title)+'</strong></a><a class="next" href="project.html?p='+next.id+'"><span class="small">Next →</span><strong>'+esc(next.title)+'</strong></a></nav>';
     h += '<div class="foot small"><a href="portfolio.html#archive">← Back to the archive</a></div>';
     page.innerHTML = h;
     if(typeof watchDesk === 'function') watchDesk();
     if(typeof wake === 'function') wake();
     /* project.html#film-camera&darkroom opens the page at that section */
-    var sec = location.hash.split('&')[1], to = sec && document.getElementById(sec);
+    /* project.html?p=film-camera#darkroom does the same */
+    var hh = location.hash.slice(1), sec = hh.indexOf('&') > -1 ? hh.split('&')[1] : (new URLSearchParams(location.search).get('p') ? hh : ''), to = sec && document.getElementById(sec);
+    var cn = document.querySelector('link[rel=canonical]') || document.head.appendChild(Object.assign(document.createElement('link'), {rel:'canonical'}));
+    cn.href = 'https://thanidabkv.github.io/project.html?p=' + p.id;
     if(to) requestAnimationFrame(function(){ to.scrollIntoView({block:'start'}); });
     scrollTo(0,0);
   }
 
   // Lightbox
   var lb=document.getElementById('lb'), lbi=document.getElementById('lb-img'), lbc=document.getElementById('lb-c'), cur=0;
-  function show(i){cur=(i+imgs.length)%imgs.length; lbi.src=imgs[cur][0]; lbi.alt='Image '+(cur+1); lbc.textContent=(cur+1)+' / '+imgs.length; lb.hidden=false; document.body.style.overflow='hidden'}
-  function hide(){lb.hidden=true; document.body.style.overflow=''}
+  var back=null;
+  function show(i){cur=(i+imgs.length)%imgs.length; lbi.src=imgs[cur][0]; var th=page.querySelector('[data-i="'+cur+'"] img'); lbi.alt=(th&&th.alt)||('Image '+(cur+1)); lbc.textContent=(cur+1)+' / '+imgs.length;
+    if(lb.hidden){back=document.activeElement; lb.hidden=false; document.body.style.overflow='hidden'; document.getElementById('lb-x').focus();}}
+  function hide(){lb.hidden=true; document.body.style.overflow=''; if(back&&back.focus) back.focus(); back=null}
+  // keep Tab inside the viewer while it is open
+  lb.addEventListener('keydown',function(e){ if(e.key!=='Tab') return; var f=[].slice.call(lb.querySelectorAll('button')).filter(function(b){return b.offsetParent}); if(!f.length) return;
+    var a=f[0], z=f[f.length-1]; if(e.shiftKey&&document.activeElement===a){e.preventDefault(); z.focus()} else if(!e.shiftKey&&document.activeElement===z){e.preventDefault(); a.focus()} });
   function fitDesk(){ page.querySelectorAll('.proto .stage').forEach(function(st){ if(st.clientWidth) st.style.setProperty('--k', Math.min(1, st.clientWidth/1440)); }); }
   // re-measure whenever a frame changes size (first layout, window resize, fonts settling); render() calls this after drawing
   var ro = 'ResizeObserver' in window ? new ResizeObserver(fitDesk) : null;

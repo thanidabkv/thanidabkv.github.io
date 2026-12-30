@@ -11,7 +11,7 @@
 
   var FLOORS = ['Brand Work', 'Spatial Design', 'Photography', 'Mindfulness', 'Coursework'];
   var all = [].map.call(list.querySelectorAll('li'), function(li){
-    var a = li.querySelector('a'), img = li.querySelector('img'), id = a.getAttribute('href').split('#')[1];
+    var a = li.querySelector('a'), img = li.querySelector('img'), id = a.getAttribute('href').split(/[=#]/)[1];
     return { c: li.dataset.c, href: a.getAttribute('href'), title: txt(li.querySelector('.t')), year: txt(li.querySelector('.y')),
              img: img ? 'images/thumbs/' + id + '.jpg' : '', pos: img ? img.style.objectPosition : '', code: img ? '' : txt(li.querySelector('.fr')) };
   });

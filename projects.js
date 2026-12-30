@@ -5,11 +5,11 @@ window.PROJECTS = [
   "id": "vivaldi-pr",
   "title": "Vivaldi Public Relations",
   "category": "Brand Work",
-  "summary": "Drafted 5+ bilingual Thai/English press releases for Hyundai Santa Fe, RAVA Beach Club and a live Coway crisis response. Represented the agency on-site at the Hyundai Santa Fe launch managing VIP relations, and vetted 14 KOL partners for Vimut Hospital's HPV vaccine campaign on audience and brand fit. My Vimut coverage report tracked 54 clips, 130M potential reach and THB 15.8M in PR value.",
+  "summary": "Drafted 5+ bilingual Thai/English press releases for Hyundai Santa Fe, RAVA Beach Club and a live Coway crisis response. Represented the agency on-site at the Hyundai Santa Fe launch managing VIP relations, and vetted 14 influencers (KOLs) for Vimut Hospital's HPV vaccine campaign on audience and brand fit. My Vimut coverage report tracked 54 clips, 130M potential reach and THB 15.8M in PR value.",
   "tags": [
    "PR Strategy",
    "Bilingual Campaigns",
-   "KOL Management"
+   "Influencer Vetting"
   ],
   "meta": "Bangkok, Thailand · June–July 2025",
   "year": "2025",
@@ -121,7 +121,7 @@ window.PROJECTS = [
   "title": "The Fragrance Club",
   "category": "Brand Work",
   "role": "Graphic Designer & Photographer",
-  "summary": "Sole graphic designer and photographer from November 2025 to December 2026 for Syracuse University's Fragrance Club. I redesigned the logo and built a warm, editorial identity, then made every poster, post, team graphic, hoodie and the involvement fair trifold. The content reached 3.5K accounts and 20K+ views in 90 days, and first-week posts hit 20K+ views against a 300-view baseline, a 65× lift. I also reached out to niche houses for PR kits: Noyz, Zoologist, Maison Millais, Pearfat and Sucreabeille sent them.",
+  "summary": "Sole graphic designer and photographer from November 2025 to December 2026 for Syracuse University's Fragrance Club. I redesigned the logo and built a warm, editorial identity, then made every poster, post, team graphic, hoodie and the involvement fair trifold. First-week views per post went from 300 to 20K+, a 66× lift, and the content reached 3.5K accounts in 90 days. I also reached out to niche houses for PR kits: Noyz, Zoologist, Maison Millais, Pearfat and Sucreabeille sent them.",
   "tags": [
    "Brand Identity",
    "Graphic Design",
@@ -482,9 +482,9 @@ window.PROJECTS = [
    ]
   ],
   "intro_imgs": [],
-  "highlight": "a 65× lift",
+  "highlight": "a 66× lift",
   "headline": [
-   "65×",
+   "66×",
    "first-week views vs. a 300-view baseline"
   ]
  },
@@ -844,7 +844,7 @@ window.PROJECTS = [
   "id": "mi-clair",
   "title": "Mi Clair Nails",
   "category": "Brand Work",
-  "summary": "Founded and scaled a press-on nail brand from concept to 20,000 THB in sales within four months. Built the full brand identity, owned Instagram content strategy, and handled everything from product photography to influencer outreach.",
+  "summary": "Started a press-on nail brand and grew it from zero to 20,000 THB (about $600) in sales within four months. Built the full brand identity, owned Instagram content strategy, and handled everything from product photography to influencer outreach.",
   "tags": [
    "Entrepreneurship",
    "Branding",
@@ -999,7 +999,7 @@ window.PROJECTS = [
   "id": "atsa",
   "title": "Association of Thai Students in America",
   "category": "Brand Work",
-  "summary": "Director of Marketing and Communications for the Association of Thai Students in America from August to December 2026, after starting as Graphic Designer in November 2025. Designed content across three platforms covering community programming, admissions guidance and career development, plus 10+ large-format booth backdrops for the ATSA Expo at CentralWorld. Oversaw marketing and coordinated with the External Relations, Tech and Regional Vice President teams.",
+  "summary": "Director of Marketing and Communications for the Association of Thai Students in America from August to December 2026, after starting as Graphic Designer in November 2025. As Director I led content for three programs: community events, admissions guidance and career development. As Graphic Designer I made 10+ large-format booth backdrops for the ATSA Expo at CentralWorld. Oversaw marketing and coordinated with the External Relations, Tech and Regional Vice President teams.",
   "tags": [
    "Graphic Design",
    "Social Media",
@@ -1960,7 +1960,7 @@ window.PROJECTS = [
   "id": "mine-soap",
   "title": "MINE Soap",
   "category": "Brand Work",
-  "summary": "Built brand positioning and visual identity for a two-product natural beauty line, establishing a clear and cohesive market presence. Developed and managed a TikTok-led content calendar, and used engagement data to refine the content strategy around what resonated most with the audience.",
+  "summary": "Built the brand and visual identity for a two-product natural soap line. I planned and ran the TikTok content calendar and changed posts based on what people actually watched.",
   "tags": [
    "Brand Positioning",
    "Visual Identity",
@@ -2016,7 +2016,7 @@ window.PROJECTS = [
   "id": "engerra",
   "title": "Engerra Handmade Bags",
   "category": "Brand Work",
-  "summary": "Co-founded a handmade bag business during the pandemic, identifying a market shift toward functional adaptable products for remote work. Attended leather workshops, designed the collection, and marketed a line that sold 15+ bags.",
+  "summary": "Co-founded a handmade bag business during the pandemic, when people working from home wanted bags that did more than one job. Attended leather workshops, designed the collection, and marketed a line that sold 15+ bags.",
   "tags": [
    "Entrepreneurship",
    "Product Design",
@@ -2205,7 +2205,7 @@ window.PROJECTS = [
   "id": "first-global-robotics",
   "title": "FIRST Global Robotics, Geneva",
   "category": "Brand Work",
-  "summary": "Led Thailand's team to 36th place globally, directing the complete brand identity including logo, team shirts, and social media, while securing sponsorships and managing cross-cultural team dynamics on an international stage.",
+  "summary": "Led Thailand's team to 36th place globally in Geneva. I designed the team's logo, shirts and social media, and helped secure sponsorships.",
   "tags": [
    "Brand Strategy",
    "Leadership",

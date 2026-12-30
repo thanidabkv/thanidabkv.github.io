@@ -6,9 +6,14 @@
 <title>Contact · Thanida Boonkangvan</title>
 <meta name="description" content="Write to Thanida Boonkangvan, PR student at Syracuse Newhouse, about a Summer 2027 brand or PR internship or a project.">
 <meta property="og:title" content="Contact · Thanida Boonkangvan">
-<meta property="og:description" content="Looking for a Summer 2027 brand/PR internship. Send a postcard.">
+<meta property="og:description" content="Looking for a Summer 2027 brand or PR internship. Send me a postcard.">
 <meta property="og:image" content="https://thanidabkv.github.io/images/film/01.jpg">
 <meta property="og:url" content="https://thanidabkv.github.io/contact.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Thanida Boonkangvan">
+<meta name="twitter:title" content="Contact · Thanida Boonkangvan">
+<meta name="twitter:image" content="https://thanidabkv.github.io/images/film/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://thanidabkv.github.io/contact.html">
 <link rel="icon" type="image/png" href="images/brand/favicon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="images/brand/favicon-32.png">
@@ -44,6 +49,8 @@ a{color:inherit}
 .mark i{color:var(--celadon)}
 .tb{display:inline-block;height:1.9em;aspect-ratio:348/471;background:currentColor;-webkit-mask:url(images/brand/tb-mark-ink.png) center/contain no-repeat;mask:url(images/brand/tb-mark-ink.png) center/contain no-repeat;flex:none}
 .nav ul{display:flex;gap:clamp(14px,3vw,32px);list-style:none;margin:0;padding:0}
+/* bigger tap area for the menu links without changing the layout */
+.nav ul a{position:relative}.nav ul a::before{content:"";position:absolute;inset:-12px -6px}
 /* the smallest phones: five links still fit on one line */
 @media (max-width:360px){html .nav .wrap{gap:12px}html .nav ul{gap:9px}html .nav a.l{font-size:.8rem}}
 .nav a.l{font-size:.9rem;text-decoration:none;color:var(--muted);transition:color .2s}
@@ -113,9 +120,11 @@ main{flex:1;display:grid;place-items:center;padding:clamp(36px,6vw,80px) clamp(1
   .postmark{top:24px;right:66px}
 }
 @media (prefers-reduced-motion:reduce){.addr a{transition:none}}
+.skip{position:absolute;left:12px;top:-80px;z-index:300;padding:8px 14px;background:#141B18;color:#EDEFEA;font:600 .9rem/1.2 "Hanken Grotesk",sans-serif;border-radius:4px;text-decoration:none}.skip:focus{top:12px}
 </style>
 </head>
 <body>
+<a class="skip" href="#main" onclick="var m=document.getElementById('main');if(m){event.preventDefault();m.setAttribute('tabindex','-1');m.focus()}">Skip to content</a>
 <nav class="nav" aria-label="Main">
   <div class="wrap">
     <a class="mark" href="index.html" aria-label="Thanida Boonkangvan, home"><span class="tb" aria-hidden="true"></span><span>Thanida <i>B.</i></span></a>
@@ -129,7 +138,7 @@ main{flex:1;display:grid;place-items:center;padding:clamp(36px,6vw,80px) clamp(1
   </div>
 </nav>
 
-<main>
+<main id="main">
   <div class="head">
     <h1><i>Let's work together</i></h1>
     <p>I'm a PR student at Syracuse Newhouse looking for a Summer 2027 brand/PR internship, so send me a note about a role or a project.</p>

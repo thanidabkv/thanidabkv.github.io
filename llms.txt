@@ -4,13 +4,15 @@
 
 ## Pages
 - [Home](https://thanidabkv.github.io/): introduction and purpose statement
-- [Work, Archive & About](https://thanidabkv.github.io/portfolio.html): selected projects with descriptions, a filterable archive (brand work, spatial design, photography, mindfulness, coursework), bio, full resume and contact
+- [Work, Archive & Resume](https://thanidabkv.github.io/portfolio.html): selected projects with descriptions, a filterable archive (brand work, spatial design, photography, mindfulness, coursework) and the full resume
+- [About](https://thanidabkv.github.io/board.html): a magnet board of the things I love
+- [Contact](https://thanidabkv.github.io/contact.html): email, LinkedIn and resume download
 - [Resume (PDF)](https://thanidabkv.github.io/resume.pdf)
 
 ## Highlights
 - PR Coordinator, Vivaldi Public Relations (Bangkok, 2025): bilingual press releases for Hyundai Santa Fe, RAVA Beach Club and a Coway crisis response
 - Director of Marketing & Communications, Association of Thai Students in America (Aug–Dec 2026)
-- Graphic Designer & Photographer, Syracuse University Fragrance Club: 65x first-week lift in post views
+- Graphic Designer & Photographer, Syracuse University Fragrance Club: 66x first-week lift in post views
 - Founder, Mi Clair Nails: 20,000 THB in sales within four months
 - Author & illustrator of The Steps of Mindfulness, carried by 300+ libraries in Thailand
 

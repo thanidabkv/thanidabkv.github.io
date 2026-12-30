@@ -50,7 +50,7 @@
         d[i*4+3] = 255;
       }
       ctx.putImageData(out, 0, 0);
-      if (!done && sum / (W * H) > .82){ done = true; fig.classList.add('done'); if (note) note.textContent = note.getAttribute('data-done') || note.textContent; if (again) again.hidden = false; if (all) all.hidden = true; }
+      if (!done && sum / (W * H) > .82){ done = true; fig.classList.add('done'); if (note) note.textContent = note.getAttribute('data-done') || note.textContent; if (again){ again.hidden = false; if (all && document.activeElement === all) again.focus(); } if (all) all.hidden = true; }
       if (dirty){ dirty = false; raf = requestAnimationFrame(paint); }
     }
     function soon(){ if (!raf) raf = requestAnimationFrame(paint); }
