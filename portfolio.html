@@ -1016,8 +1016,8 @@ html.work-dark :focus-visible{outline-color:var(--glaze)}
   }); });
 })();
 </script>
-<script src="reel.js?v=20261229b"></script>
-<script src="plan.js?v=20261229a"></script>
+<script src="reel.js?v=20261230a"></script>
+<script src="plan.js?v=20261230a"></script>
 <script src="archive-door.js?v=20261225a"></script>
 <script>
 // hide the About scroll nudge once the page has moved
@@ -1031,7 +1031,7 @@ document.addEventListener('click',function(e){var a=e.target.closest('.arch-rebu
 <script>
 document.getElementById('copy-email').addEventListener('click', function(){
   var b=this, t='thanidabkv@gmail.com';
-  var done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1600)};
+  var done=function(){if(window.SND)SND.play('stamp');b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1600)};
   try{navigator.clipboard.writeText(t).then(done,function(){sel()})}catch(e){sel()}
   function sel(){var r=document.createRange();r.selectNodeContents(document.querySelector('.email'));var s=getSelection();s.removeAllRanges();s.addRange(r)}
 });
@@ -1090,6 +1090,7 @@ document.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click
   addEventListener('load',function(){if(scrollY<5||location.hash) route(false)});
 })();
 </script>
+<script src="/sound.js?v=20261230d" defer></script>
 <script src="/widow.js?v=20261207d" defer></script>
 <script src="time-roll.js?v=20261229b" defer></script>
 <script src="clock.js?v=20261225b" defer></script>

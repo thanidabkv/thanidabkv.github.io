@@ -186,7 +186,7 @@
     // click a room: its door swings open first, then you walk in
     lv.rooms.addEventListener('click', function(e){
       var a = e.target.closest('.rm'); if (!a || reduce || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
-      e.preventDefault(); light(lv, +a.dataset.k); a.classList.add('enter');
+      e.preventDefault(); light(lv, +a.dataset.k); a.classList.add('enter'); if (window.SND) SND.play('door');
       setTimeout(function(){ location.href = a.getAttribute('href'); }, 420);
     });
   });
@@ -220,7 +220,7 @@
   } else L.forEach(function(lv){ lv.seen = true; animate(lv, true); });
 
   nav.addEventListener('click', function(e){
-    var a = e.target.closest('a'); if (!a) return; e.preventDefault(); e.stopPropagation();
+    var a = e.target.closest('a'); if (!a) return; e.preventDefault(); e.stopPropagation(); if (window.SND) SND.play('floor');
     L[+a.dataset.f].el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   });
 })();

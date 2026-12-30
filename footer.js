@@ -38,7 +38,7 @@
   f.querySelector('.sf-top').addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
   f.querySelector('.sf-copy').addEventListener('click', function(){
     var b = this, t = 'thanidabkv@gmail.com';
-    function done(){ b.textContent = 'Copied'; setTimeout(function(){ b.textContent = 'Copy'; }, 1600); }
+    function done(){ if (window.SND) SND.play('stamp'); b.textContent = 'Copied'; setTimeout(function(){ b.textContent = 'Copy'; }, 1600); }
     try { navigator.clipboard.writeText(t).then(done, function(){}); } catch(e){}
   });
 })();

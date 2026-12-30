@@ -14,7 +14,7 @@
   L.addEventListener('pointerdown', function(e){
     if (e.button) return;
     drag = { off: ang(e) - a, last: a };
-    try { L.setPointerCapture(e.pointerId); } catch (_) {} L.classList.add('grab'); wake();
+    try { L.setPointerCapture(e.pointerId); } catch (_) {} L.classList.add('grab'); wake(); if (window.SND) SND.play('jingle');
   });
   L.addEventListener('pointermove', function(e){
     if (drag) { var n = Math.max(-1, Math.min(1, ang(e) - drag.off)); v = n - a; a = n; }

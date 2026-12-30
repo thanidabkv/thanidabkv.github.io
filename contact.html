@@ -179,10 +179,11 @@ main{flex:1;display:grid;place-items:center;padding:clamp(36px,6vw,80px) clamp(1
 <script>
 document.getElementById('copy').addEventListener('click', function(){
   var b = this;
-  function done(){ b.textContent = 'copied'; setTimeout(function(){ b.textContent = 'copy'; }, 1600); }
+  function done(){ if (window.SND) SND.play('stamp'); b.textContent = 'copied'; setTimeout(function(){ b.textContent = 'copy'; }, 1600); }
   try { navigator.clipboard.writeText('thanidabkv@gmail.com').then(done, function(){}); } catch (e) {}
 });
 </script>
+<script src="/sound.js?v=20261230d" defer></script>
 <script src="/widow.js?v=20261207d" defer></script>
 </body>
 </html>

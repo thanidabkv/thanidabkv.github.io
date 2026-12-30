@@ -102,7 +102,7 @@
       strip.style.transform = 'translateX(' + cur.toFixed(2) + 'px) rotate(-1deg)';
       var mid = vp.getBoundingClientRect().left + vp.clientWidth / 2, best = 0, bd = 1e9;
       cells.forEach(function(c, i){ var r = c.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - mid); if (d < bd) { bd = d; best = i; } });
-      if (best !== onI) { onI = best; cells.forEach(function(c, i){ c.classList.toggle('on', i === best); }); caption(best); }
+      if (best !== onI) { if (onI >= 0 && window.SND) SND.play('advance'); onI = best; cells.forEach(function(c, i){ c.classList.toggle('on', i === best); }); caption(best); }
     }
     requestAnimationFrame(tick);
   }
