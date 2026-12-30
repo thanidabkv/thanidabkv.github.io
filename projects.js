@@ -3,6 +3,7 @@
 window.PROJECTS = [
  {
   "id": "vivaldi-pr",
+  "result": ["THB 15.8M", "in PR value across 54 media clips"],
   "title": "Vivaldi Public Relations",
   "category": "Brand Work",
   "summary": "Drafted 5+ bilingual Thai/English press releases for Hyundai Santa Fe, RAVA Beach Club and a live Coway crisis response. Represented the agency on-site at the Hyundai Santa Fe launch managing VIP relations, and vetted 14 influencers (KOLs) for Vimut Hospital's HPV vaccine campaign on audience and brand fit. My Vimut coverage report tracked 54 clips, 130M potential reach and THB 15.8M in PR value.",
@@ -118,6 +119,7 @@ window.PROJECTS = [
  },
  {
   "id": "fragrance-club",
+  "result": ["66×", "first-week views per post, from 300 to 20K+"],
   "title": "The Fragrance Club",
   "category": "Brand Work",
   "role": "Graphic Designer & Photographer",
@@ -490,6 +492,7 @@ window.PROJECTS = [
  },
  {
   "id": "khanom-jeen-meung-khon",
+  "result": ["+50%", "views from the new content, 12,700+ in 60 days"],
   "title": "Khanom Jeen Meung Khon",
   "category": "Brand Work",
   "role": "Brand & Operations Director",
@@ -500,7 +503,7 @@ window.PROJECTS = [
    "Bilingual Storytelling",
    "Content Strategy"
   ],
-  "meta": "Remote · June 2021–Present",
+  "meta": "Nakhon Si Thammarat · Remote · June 2021–Present",
   "year": "2021–Now",
   "sections": [
    {
@@ -624,7 +627,7 @@ window.PROJECTS = [
      "Brand Identity",
      "Cultural Storytelling"
     ],
-    "meta": "Bangkok, Thailand · 2023",
+    "meta": "Nakhon Si Thammarat, Thailand · 2023",
     "imgs": [
      16
     ],
@@ -842,6 +845,7 @@ window.PROJECTS = [
  },
  {
   "id": "mi-clair",
+  "result": ["20,000 THB", "in sales within four months"],
   "title": "Mi Clair Nails",
   "category": "Brand Work",
   "summary": "Started a press-on nail brand and grew it from zero to 20,000 THB (about $600) in sales within four months. Built the full brand identity, owned Instagram content strategy, and handled everything from product photography to influencer outreach.",
@@ -997,6 +1001,7 @@ window.PROJECTS = [
  },
  {
   "id": "atsa",
+  "result": ["10+", "large-format booth backdrops for ATSA Expo"],
   "title": "Association of Thai Students in America",
   "category": "Brand Work",
   "summary": "Director of Marketing and Communications for the Association of Thai Students in America from August to December 2026, after starting as Graphic Designer in November 2025. As Director I led content for three programs: community events, admissions guidance and career development. As Graphic Designer I made 10+ large-format booth backdrops for the ATSA Expo at CentralWorld. Oversaw marketing and coordinated with the External Relations, Tech and Regional Vice President teams.",
@@ -4452,6 +4457,7 @@ window.PROJECTS = [
  },
  {
   "id": "steps-of-mindfulness",
+  "result": ["300+", "libraries in Thailand carry the book"],
   "title": "The Steps of Mindfulness",
   "category": "Mindfulness",
   "summary": "Authored and illustrated a children's book teaching mindfulness through the five senses, distributed across 300+ libraries in Thailand in collaboration with the Mirror Foundation. Also created donor appreciation sets including a gratitude journal and five senses flashcards featuring elements from my hometown, Nakhon Si Thammarat.",
