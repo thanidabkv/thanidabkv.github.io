@@ -3,8 +3,10 @@
 // Everything is synthesised with Web Audio, so there are no audio files to load.
 // Off by default. The paper tag bottom-left turns it on, and the choice is remembered.
 // Other scripts call SND.play('name'); it does nothing while sound is off.
+// Mouse and trackpad only: on touch screens the tag is hidden and everything stays silent.
 (function(){
   var pos = (document.currentScript && document.currentScript.getAttribute('data-pos')) || '';
+  var fine = matchMedia('(hover: hover) and (pointer: fine)');
   var KEY = 'snd', on = false, ctx = null, master = null, amb = null, noiseBuf = null, last = {};
   try { on = localStorage.getItem(KEY) === 'on'; } catch (e) {}
 
@@ -34,6 +36,9 @@
     o.start(t); o.stop(t + dur + .05);
   }
 
+  var STEPS = [0, 2, 4, 7, 9, 12, 14];
+  function lvl(f){ return 523.25 * Math.pow(2, STEPS[(+f || 0) % STEPS.length] / 12); }   // C5 upward
+
   // ---- the sounds ----
   var S = {
     // one frame of 35mm pulled past the gate
@@ -41,7 +46,9 @@
     // a typewriter key, for links and buttons that have no sound of their own
     tap: function(t){ var p = .9 + Math.random() * .25; noise(t, .016, 'bandpass', 1700 * p, 2, .16); tone(t, 170 * p, .035, .09, 'triangle'); noise(t + .022, .01, 'highpass', 4000, .7, .05); },
     // the film-advance lever ratcheting, while the page scrolls
-    wind: function(t){ var p = .85 + Math.random() * .3; noise(t, .012, 'bandpass', 1300 * p, 3, .07); tone(t, 260 * p, .02, .025, 'triangle'); },
+    wind: function(t){ var p = .85 + Math.random() * .3; noise(t, .01, 'bandpass', 1300 * p, 3, .04); tone(t, 260 * p, .018, .014, 'triangle'); },
+    // a pencil tip touching paper, when the mouse lands on a link
+    tick: function(t){ var p = 1 + (Math.random() - .5) * .14; noise(t, .008, 'bandpass', 3400 * p, 1.4, .05); tone(t, 1150 * p, .035, .018, 'sine', .002, 850 * p); },
     // the switch on the tag
     toggle: function(t){ noise(t, .018, 'highpass', 3000, .7, .25); tone(t + .012, 520, .05, .08, 'square'); },
     // a door in the archive swings open: latch, then a short creak
@@ -54,8 +61,11 @@
       env(g, t + .04, .06, .05, .32); o.connect(f); f.connect(g); g.connect(master);
       o.start(t + .04); lfo.start(t + .04); o.stop(t + .5); lfo.stop(t + .5);
     },
-    // elevator bell when you pick a floor
-    floor: function(t){ tone(t, 1046, 1.1, .09); tone(t, 1568, .8, .04); tone(t + .18, 784, 1.2, .08); },
+    // elevator bell when you pick a floor: each floor is a step up a pentatonic scale,
+    // L1 lowest, so any order of floors stays in tune
+    floor: function(t, f){ var hz = lvl(f); tone(t, hz, 1.1, .09); tone(t, hz * 1.5, .7, .035); tone(t, hz * 4, .08, .015); },
+    // the same note, small, when the mouse passes a floor in the directory
+    note: function(t, f){ var hz = lvl(f); tone(t, hz * .7, .3, .05, 'sine', .008, hz); tone(t, hz * 4, .05, .01); },
     // a magnet lifted off the board, and pressed back on
     pick: function(t){ noise(t, .02, 'highpass', 2500, .8, .14); },
     drop: function(t){ tone(t, 220, .07, .2, 'triangle', .002, 90); noise(t, .025, 'bandpass', 3200, 2, .18); },
@@ -92,17 +102,17 @@
     setTimeout(function(){ a.nodes.forEach(function(n){ try { n.stop(); } catch (e) {} }); a.out.disconnect(); }, 400);
   }
 
-  function ready(){ return on && setup() && ctx.state === 'running'; }
-  function play(name){
+  function ready(){ return on && fine.matches && setup() && ctx.state === 'running'; }
+  function play(name, arg){
     if (!ready() || !S[name]) return;
     var now = performance.now(); if (now - (last[name] || 0) < 55) return; last[name] = now;   // dragging the strip fast shouldn't buzz
-    S[name](ctx.currentTime + .005);
+    S[name](ctx.currentTime + .005, arg);
   }
 
   // browsers keep audio locked until the visitor clicks or types, so a remembered
   // "on" waits for the first gesture on each page
   function wake(){
-    if (!on || !setup()) return;
+    if (!on || !fine.matches || !setup()) return;
     var go = function(){ if (on && !document.hidden) startAmbient(); };
     if (ctx.state === 'running') go(); else ctx.resume().then(go, function(){});
   }
@@ -111,14 +121,28 @@
   // links and buttons tap like a typewriter key. Objects with their own sound are skipped.
   var TAP = 'a[href], button, [role="button"], summary, label, .chip';
   var OWN = '.snd, .reel-vp, .reel .prev, .reel .next, .rooms, .floors, #board .obj, #badge, canvas, #copy, #copy-email, .sf-copy';
-  function tapFor(el){ var t = el && el.closest && el.closest(TAP); if (t && !t.closest(OWN)) play('tap'); }
-  addEventListener('pointerdown', function(e){ if (!e.button) tapFor(e.target); });   // on press, so a link that leaves the page is still heard
-  addEventListener('click', function(e){ if (e.detail === 0) tapFor(e.target); });      // keyboard Enter / Space
+  function target(el){ var t = el && el.closest && el.closest(TAP); return t && !t.closest(OWN) ? t : null; }
+  // real presses only, so clicks fired by code don't add a second sound
+  addEventListener('pointerdown', function(e){ if (e.isTrusted && !e.button && target(e.target)) play('tap'); });   // on press, so a link that leaves the page is still heard
+  addEventListener('click', function(e){ if (e.isTrusted && e.detail === 0 && target(e.target)) play('tap'); });      // keyboard Enter / Space
 
-  // scrolling winds the film: one soft ratchet click every 90px, never faster than play() allows
+  // hover: a pencil tick on arriving at a link, a note on arriving at an Archive floor.
+  // Not while scrolling, when things slide under a still cursor.
+  var lastScroll = -1e9, lastHover = 0;
+  ['wheel', 'scroll'].forEach(function(ev){ addEventListener(ev, function(){ lastScroll = performance.now(); }, { capture: true, passive: true }); });
+  addEventListener('pointerover', function(e){
+    if (e.pointerType !== 'mouse') return;
+    var now = performance.now(); if (now - lastScroll < 150 || now - lastHover < 60) return;
+    var fl = e.target.closest && e.target.closest('.floors a[data-f]');
+    if (fl) { if (fl.contains(e.relatedTarget)) return; lastHover = now; play('note', fl.dataset.f); return; }
+    var t = target(e.target); if (!t || t === target(e.relatedTarget)) return;
+    lastHover = now; play('tick');
+  }, { passive: true });
+
+  // scrolling winds the film: a very soft ratchet click every 140px
   var wound = scrollY;
   addEventListener('scroll', function(){
-    var y = scrollY; if (Math.abs(y - wound) < 90) return;
+    var y = scrollY; if (Math.abs(y - wound) < 140) return;
     wound = y; play('wind');
   }, { passive: true });
   document.addEventListener('visibilitychange', function(){
@@ -165,7 +189,7 @@
     if (on) { if (!setup()) return; ctx.resume().then(function(){ S.toggle(ctx.currentTime + .005); startAmbient(); }, function(){}); }
     else if (ctx) { S.toggle(ctx.currentTime + .005); stopAmbient(); }
   });
-  function mount(){ document.body.appendChild(b); }
+  function mount(){ if (fine.matches) document.body.appendChild(b); }
   if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
 
   window.SND = { play: play, isOn: function(){ return on; } };

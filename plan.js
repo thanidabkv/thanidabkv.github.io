@@ -220,7 +220,7 @@
   } else L.forEach(function(lv){ lv.seen = true; animate(lv, true); });
 
   nav.addEventListener('click', function(e){
-    var a = e.target.closest('a'); if (!a) return; e.preventDefault(); e.stopPropagation(); if (window.SND) SND.play('floor');
+    var a = e.target.closest('a'); if (!a) return; e.preventDefault(); e.stopPropagation(); if (window.SND) SND.play('floor', a.dataset.f);
     L[+a.dataset.f].el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   });
 })();
