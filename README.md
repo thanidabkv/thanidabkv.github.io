@@ -21,7 +21,7 @@
 
 <br>
 
-| 300+ | 65× | 20,000 ฿ | +50% |
+| 300+ | 66× | 20,000 ฿ | +50% |
 |:---:|:---:|:---:|:---:|
 | libraries carrying my book | Fragrance Club first-week views vs. baseline | Mi Clair sales in the first 4 months | views for a 50-year-old family restaurant |
 
