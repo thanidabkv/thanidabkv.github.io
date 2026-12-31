@@ -491,7 +491,7 @@ mark.hl.on{background-size:100% 62%}
 
 <script src="darkroom.js?v=20261230a"></script>
 <script src="ink-line.js?v=20261225f"></script>
-<script src="projects.js?v=20261229b"></script>
+<script src="projects.js?v=20261231a"></script>
 <script>
 (function(){
   var P = window.PROJECTS || [];
@@ -730,7 +730,7 @@ mark.hl.on{background-size:100% 62%}
     pad.addEventListener('pointerleave', function(){ lx = null; });
     pad.addEventListener('pointerdown', function(e){ if(e.pointerType === 'mouse') return; var r = pad.getBoundingClientRect(); drop(e.clientX-r.left, e.clientY-r.top); });
   }
-  page.addEventListener('click',function(e){var tb=e.target.closest('.proto .tabs button'); if(tb){var f=tb.closest('.proto'), fr=f.querySelector('iframe'), a=f.querySelector('figcaption a'); f.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-selected', x===tb?'true':'false')}); if(fr.getAttribute('src')!==tb.dataset.src){fr.src=tb.dataset.src; fr.title=tb.dataset.title;} fr.classList.toggle('desk', !!tb.dataset.desk); fitDesk(); a.href=tb.dataset.url; a.textContent=tb.dataset.open+' ↗'; return;} var jp=e.target.closest('[data-jump]'); if(jp){e.preventDefault(); var to=document.getElementById(jp.dataset.jump); if(to) to.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth', block:'start'}); return;} if(e.target.closest('.to-top')){window.scrollTo({top:0,behavior:'smooth'});return;} var b=e.target.closest('.show-all'); if(b){var m=b.previousElementSibling; m.hidden=!m.hidden; b.textContent=m.hidden?b.dataset.more:'Show fewer ↑'; if(m.hidden) b.closest('section').scrollIntoView({block:'start'}); return;} var t=e.target.closest('[data-i]'); if(t) show(+t.dataset.i)});
+  page.addEventListener('click',function(e){var tb=e.target.closest('.proto .tabs button'); if(tb){var f=tb.closest('.proto'), fr=f.querySelector('iframe'), a=f.querySelector('figcaption a'); f.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-selected', x===tb?'true':'false')}); if(fr.getAttribute('src')!==tb.dataset.src){fr.src=tb.dataset.src; fr.title=tb.dataset.title;} fr.classList.toggle('desk', !!tb.dataset.desk); fitDesk(); a.href=tb.dataset.url; a.textContent=tb.dataset.open+' ↗'; return;} var jp=e.target.closest('[data-jump]'); if(jp){e.preventDefault(); var to=document.getElementById(jp.dataset.jump); if(to) to.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth', block:'start'}); return;} if(e.target.closest('.to-top')){window.scrollTo({top:0,behavior:'smooth'});return;} var b=e.target.closest('.show-all'); if(b){var m=b.previousElementSibling; m.hidden=!m.hidden; b.textContent=m.hidden?b.dataset.more:'Show fewer'; if(m.hidden) b.closest('section').scrollIntoView({block:'start'}); return;} var t=e.target.closest('[data-i]'); if(t) show(+t.dataset.i)});
   document.getElementById('lb-x').onclick=hide;
   document.getElementById('lb-p').onclick=function(){show(cur-1)};
   document.getElementById('lb-n').onclick=function(){show(cur+1)};
@@ -747,7 +747,7 @@ mark.hl.on{background-size:100% 62%}
   render();
 })();
 </script>
-<script src="/footer.js?v=20261230a"></script>
+<script src="/footer.js?v=20261231a"></script>
 <script src="/sound.js?v=20261230e" defer></script>
 <script src="/widow.js?v=20261207d" defer></script>
 </body>

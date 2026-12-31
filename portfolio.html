@@ -547,10 +547,10 @@ span.sk{color:var(--muted)}
 .hand{font-family:var(--hand);font-size:1.35rem;line-height:1}
 .reel-ctrl .hand{color:#8E9C95}
 .work-next{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,40px);margin:clamp(36px,4vw,56px) 0 clamp(64px,8vw,104px)}
-.work-next a{position:relative;display:grid;gap:6px;padding:24px 64px 24px 28px;border:1.5px solid var(--ink);border-radius:28px 22px 30px 20px/22px 30px 20px 28px;text-decoration:none;overflow:hidden;isolation:isolate;transition:color .3s,border-color .3s,transform .35s cubic-bezier(.2,.75,.15,1)}
+.work-next a{position:relative;display:grid;gap:6px;padding:24px 28px;border:1.5px solid var(--ink);border-radius:28px 22px 30px 20px/22px 30px 20px 28px;text-decoration:none;overflow:hidden;isolation:isolate;transition:color .3s,border-color .3s,transform .35s cubic-bezier(.2,.75,.15,1)}
 .work-next a:nth-child(2){border-radius:22px 30px 20px 28px/28px 20px 30px 22px}
 .work-next a::before{content:"";position:absolute;inset:0;z-index:-1;background:#D9A441;transform:translateY(101%);transition:transform .5s cubic-bezier(.2,.75,.15,1)}
-.work-next a::after{content:"→";position:absolute;right:26px;top:50%;transform:translateY(-50%);font:400 1.8rem/1 var(--body);transition:transform .45s cubic-bezier(.2,.75,.15,1)}
+.work-next a::after{content:none;position:absolute;right:26px;top:50%;transform:translateY(-50%);font:400 1.8rem/1 var(--body);transition:transform .45s cubic-bezier(.2,.75,.15,1)}
 .work-next a:hover,.work-next a:focus-visible{transform:rotate(-.6deg)}
 .work-next a:hover::before,.work-next a:focus-visible::before{transform:none}
 .work-next a:hover::after{transform:translate(6px,-50%)}
@@ -675,7 +675,7 @@ html.work-dark .work-next a > span:last-child{color:#8E9C95}
 html.work-dark .work-next{margin-top:0;padding-top:clamp(28px,3vw,40px)}
 .reel-head .work-next{flex:0 1 640px;max-width:640px;margin:0;padding:0!important;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
 .reel-head .work-next a:nth-child(3){border-radius:30px 20px 26px 24px/20px 28px 22px 30px}
-.reel-head .work-next a{padding:10px 40px 11px 16px;gap:2px;border-width:1.2px}
+.reel-head .work-next a{padding:10px 16px 11px;gap:2px;border-width:1.2px}
 .reel-head .work-next a > span:last-child{font-size:.78rem}
 .reel-head .work-next .hand{font-size:1.05rem}
 .reel-head .work-next b{font-size:clamp(1.05rem,1.45vw,1.25rem)}
@@ -733,7 +733,7 @@ html.work-dark :focus-visible{outline-color:var(--glaze)}
   <div class="wrap">
     <div class="hero-top">
       <span class="role">PR Student · Brand &amp; Design</span>
-      <span class="mono" data-clock>Syracuse, NY — Bangkok, TH</span>
+      <span class="mono" data-clock>Syracuse, NY – Bangkok, TH</span>
     </div>
     <h1 class="name"><span>Thanida</span><em>Boonkangvan</em></h1>
     <div class="hero-copy">
@@ -751,7 +751,7 @@ html.work-dark :focus-visible{outline-color:var(--glaze)}
 </header>
 
 <section id="work" class="panel" data-panel="work">
-  <noscript><div class="wrap"><div class="sec-head"><h2><i>Selected Work</i></h2><span class="mono">8 projects · 2022 — Present</span></div></div></noscript>
+  <noscript><div class="wrap"><div class="sec-head"><h2><i>Selected Work</i></h2><span class="mono">8 projects · 2022 – Present</span></div></div></noscript>
   <div class="reel" id="reel">
     <div class="reel-head"><div class="reel-intro"><h2><i>Selected Work</i></h2><p class="reel-with">I've worked on <b>Hyundai, realme, Vimut Hospital and Coway</b> at Vivaldi PR, plus ATSA, Fragrance Club and my family's restaurant.</p></div><p class="reel-short hand">short on time? start with <a href="project.html?p=fragrance-club" data-frame="0">1A Fragrance Club</a>, <a href="project.html?p=vivaldi-pr" data-frame="1">2A Vivaldi PR</a> and <a href="project.html?p=khanom-jeen-meung-khon" data-frame="4">5A Khanom Jeen</a> <span aria-hidden="true">↓</span></p></div>
     <div class="reel-vp" tabindex="0" aria-label="Film strip of selected projects. Use the arrow keys to move along it."><div class="reel-strip"></div></div>
@@ -773,8 +773,8 @@ html.work-dark :focus-visible{outline-color:var(--glaze)}
           <h3>The Fragrance Club</h3>
           <p>First-week views per post went from 300 to 20K+, a 66× lift. I rebuilt the look of Syracuse University's Fragrance Club and reached 3.5K accounts in 90 days.</p>
           <ul class="tags"><li>Visual Identity</li><li>Content Strategy</li><li>Photography</li><li>Fragrance</li></ul>
-          <a class="more" href="project.html?p=fragrance-club">View project <span aria-hidden="true">→</span></a>
-          <div class="edge"><span class="mono">Syracuse, NY</span><span class="mono">Nov 2025 — Dec 2026</span></div>
+          <a class="more" href="project.html?p=fragrance-club">View project</a>
+          <div class="edge"><span class="mono">Syracuse, NY</span><span class="mono">Nov 2025 – Dec 2026</span></div>
         </div>
       </article>
 
@@ -785,8 +785,8 @@ html.work-dark :focus-visible{outline-color:var(--glaze)}
           <h3>Vivaldi Public Relations</h3>
           <p>Drafted 5+ bilingual Thai/English press releases for Hyundai Santa Fe, RAVA Beach Club and a live Coway crisis response. Represented the agency on-site at the Hyundai Santa Fe launch managing VIP relations, and vetted 14 influencers (KOLs) for Vimut Hospital. My coverage report tracked 54 clips, 130M potential reach and THB 15.8M in PR value.</p>
           <ul class="tags"><li>Bilingual PR</li><li>Crisis Communications</li><li>Influencer Vetting</li></ul>
-          <a class="more" href="project.html?p=vivaldi-pr">View project <span aria-hidden="true">→</span></a>
-          <div class="edge"><span class="mono">Bangkok, Thailand</span><span class="mono">Jun — Jul 2025</span></div>
+          <a class="more" href="project.html?p=vivaldi-pr">View project</a>
+          <div class="edge"><span class="mono">Bangkok, Thailand</span><span class="mono">Jun – Jul 2025</span></div>
         </div>
       </article>
 
@@ -797,8 +797,8 @@ html.work-dark :focus-visible{outline-color:var(--glaze)}
           <h3>The Steps of Mindfulness</h3>
           <p>A children's book teaching mindfulness through the five senses, distributed across 300+ libraries in Thailand with the Mirror Foundation. Later presented to Thailand's Ministry of Education and school directors nationwide.</p>
           <ul class="tags"><li>Illustration</li><li>Publishing</li><li>Nonprofit Collaboration</li><li>Cultural Impact</li></ul>
-          <a class="more" href="project.html?p=steps-of-mindfulness">View project <span aria-hidden="true">→</span></a>
-          <div class="edge"><span class="mono">Bangkok, Thailand</span><span class="mono">2023 — 2024</span></div>
+          <a class="more" href="project.html?p=steps-of-mindfulness">View project</a>
+          <div class="edge"><span class="mono">Bangkok, Thailand</span><span class="mono">2023 – 2024</span></div>
         </div>
       </article>
 
@@ -809,8 +809,8 @@ html.work-dark :focus-visible{outline-color:var(--glaze)}
           <h3>Mi Clair Nails</h3>
           <p>I started a press-on nail brand and grew it from zero to 20,000 THB (about $600) in sales in four months. I built the identity, ran Instagram, and did everything from product photos to influencer outreach.</p>
           <ul class="tags"><li>Entrepreneurship</li><li>Branding</li><li>Social Media</li><li>Product Design</li></ul>
-          <a class="more" href="project.html?p=mi-clair">View project <span aria-hidden="true">→</span></a>
-          <div class="edge"><span class="mono">Bangkok, Thailand</span><span class="mono">Jan — Aug 2024</span></div>
+          <a class="more" href="project.html?p=mi-clair">View project</a>
+          <div class="edge"><span class="mono">Bangkok, Thailand</span><span class="mono">Jan – Aug 2024</span></div>
         </div>
       </article>
 
@@ -821,8 +821,8 @@ html.work-dark :focus-visible{outline-color:var(--glaze)}
           <h3>Khanom Jeen Meung Khon</h3>
           <p>Repositioning my family's 50-year-old Southern Thai restaurant. I rebuilt the identity and the bilingual Thai/English storytelling, and the new content grew views by 50% (12,700+ in 60 days). The recipe now has a retail line too: chili paste labels designed for department store shelves.</p>
           <ul class="tags"><li>Heritage Rebrand</li><li>Packaging</li><li>Bilingual Storytelling</li><li>Content Strategy</li></ul>
-          <a class="more" href="project.html?p=khanom-jeen-meung-khon">View project <span aria-hidden="true">→</span></a>
-          <div class="edge"><span class="mono">Nakhon Si Thammarat · Remote</span><span class="mono">2021 — Present</span></div>
+          <a class="more" href="project.html?p=khanom-jeen-meung-khon">View project</a>
+          <div class="edge"><span class="mono">Nakhon Si Thammarat · Remote</span><span class="mono">2021 – Present</span></div>
         </div>
       </article>
 
@@ -833,7 +833,7 @@ html.work-dark :focus-visible{outline-color:var(--glaze)}
           <h3>Syracuse School of Architecture</h3>
           <p>A two-story building developed through full floor plans, sections, elevations, 3D renderings and a physical timber model. A rhythm of timber screens layers the relationship between interior program and natural surroundings.</p>
           <ul class="tags"><li>Architectural Design</li><li>Technical Drawing</li><li>Model Making</li><li>3D Rendering</li></ul>
-          <a class="more" href="project.html?p=syracuse-architecture">View project <span aria-hidden="true">→</span></a>
+          <a class="more" href="project.html?p=syracuse-architecture">View project</a>
           <div class="edge"><span class="mono">Syracuse, NY</span><span class="mono">Spring 2025</span></div>
         </div>
       </article>
@@ -845,8 +845,8 @@ html.work-dark :focus-visible{outline-color:var(--glaze)}
           <h3>Association of Thai Students in America</h3>
           <p>I started as Graphic Designer and made 10+ large-format booth backdrops for the ATSA Expo at CentralWorld, then ran intern coordination on the day. As Director, I led content for three programs: community events, admissions guidance and career development.</p>
           <ul class="tags"><li>Graphic Design</li><li>Large Format Print</li><li>Event Operations</li><li>Marketing Leadership</li></ul>
-          <a class="more" href="project.html?p=atsa">View project <span aria-hidden="true">→</span></a>
-          <div class="edge"><span class="mono">Remote · Expo in Bangkok</span><span class="mono">Nov 2025 — Dec 2026</span></div>
+          <a class="more" href="project.html?p=atsa">View project</a>
+          <div class="edge"><span class="mono">Remote · Expo in Bangkok</span><span class="mono">Nov 2025 – Dec 2026</span></div>
         </div>
       </article>
 
@@ -857,9 +857,9 @@ html.work-dark :focus-visible{outline-color:var(--glaze)}
           <h3>Film Camera</h3>
           <p>A visual archive shot on my grandfather's Nikon FM2. Analog photography as a way of seeing slowly, noticing details, and collecting moments from Bangkok to Syracuse.</p>
           <ul class="tags"><li>Film Photography</li><li>Analog</li><li>Visual Storytelling</li></ul>
-          <a class="more" href="project.html?p=film-camera">View project <span aria-hidden="true">→</span></a>
+          <a class="more" href="project.html?p=film-camera">View project</a>
           <a class="hand dev-note" href="project.html?p=film-camera#darkroom">develop a print inside <span aria-hidden="true">↗</span></a>
-          <div class="edge"><span class="mono">Bangkok — Syracuse</span><span class="mono">2022 — Present</span></div>
+          <div class="edge"><span class="mono">Bangkok – Syracuse</span><span class="mono">2022 – Present</span></div>
         </div>
       </article>
     </div>
@@ -875,7 +875,7 @@ html.work-dark :focus-visible{outline-color:var(--glaze)}
       <h2 id="door-h">Walk into the <i>Archive</i></h2>
       <p>Everything I've made is in the Archive: <span id="door-count">33</span> projects on five floors. Keep scrolling and the building opens up.</p>
       <p class="hand door-note" id="door-note" aria-hidden="true">scroll ↓</p>
-      <a class="door-skip" href="#archive">Or go straight there →</a>
+      <a class="door-skip" href="#archive">Or go straight there</a>
     </div>
     <canvas id="door-axo" role="img" aria-label="Line drawing of the Archive building. Its five floors pull apart as you scroll: Brand Work, Spatial Design, Photography, Mindfulness and Coursework."></canvas>
   </div>
@@ -959,15 +959,15 @@ html.work-dark :focus-visible{outline-color:var(--glaze)}
     <div class="exp-col">
     <div class="yr-roll" aria-hidden="true"><span class="hand">scroll to rewind</span><span class="odo"><span class="d"><i><b>0</b><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b>6</b><b>7</b><b>8</b><b>9</b></i></span><span class="d"><i><b>0</b><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b>6</b><b>7</b><b>8</b><b>9</b></i></span><span class="d"><i><b>0</b><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b>6</b><b>7</b><b>8</b><b>9</b></i></span><span class="d"><i><b>0</b><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b>6</b><b>7</b><b>8</b><b>9</b></i></span></span><span class="mono yr-n">01 / 09</span></div>
     <ol class="exp">
-      <li data-k="figma canva sheets ai"><span class="mono">Aug 2026 — Dec 2026</span><div><h3>Director of Marketing &amp; Communications</h3><p class="org">Association of Thai Students in America · Remote</p><ul class="bul"><li>Oversaw graphics for 4 subcommittees across 3 programs (community programming, admissions guidance, career development), aligning marketing with External Relations, Tech, Regional VP and Board teams</li><li>Designed the Virtual Career Fair 2027 platform in Figma and worked with the Tech team to build it into the live registration site</li><li>Built a production calendar assigning 30+ VCF posts across 5 designers, with first drafts due 5 days before posting</li></ul></div></li>
-      <li data-k="adobe canva"><span class="mono">Nov 2025 — Aug 2026</span><div><h3>Graphic Designer</h3><p class="org">Association of Thai Students in America · Remote</p><ul class="bul"><li>Designed 10+ large-format booth backdrops for the ATSA Expo at CentralWorld and coordinated interns at registration on event day</li></ul></div></li>
-      <li data-k="adobe instagram photo"><span class="mono">Nov 2025 — Dec 2026</span><div><h3>Graphic Designer &amp; Photographer</h3><p class="org">Fragrance Club · Syracuse, NY</p><ul class="bul"><li>Grew first-week views per post from 300 to 20K+ (66×) and reached 3.5K accounts in 90 days with a new visual identity</li><li>Secured PR kits from 5 niche fragrance brands (Noyz, Zoologist, Maison Millais, Pearfat, Sucreabeille) through brand outreach</li></ul></div></li>
-      <li data-k="kol analysis ap brandwatch sheets ppt ms365"><span class="mono">Jun — Jul 2025</span><div><h3>PR Coordinator</h3><p class="org">Vivaldi Public Relations · Bangkok, Thailand</p><ul class="bul"><li>Drafted 5+ bilingual (Thai/English) press releases for Hyundai Santa Fe, RAVA Beach Club and a live Coway crisis response</li><li>Vetted 14 influencers (KOLs) by audience and brand fit for Vimut Hospital&#39;s HPV vaccine campaign across 4 platforms</li><li>Compiled Vimut Hospital&#39;s media coverage report: 54 clips, 130M potential reach, THB 15.8M PR value</li><li>Managed VIP guest relations on-site at the Hyundai Santa Fe launch event</li><li>Shortlisted KOLs for Realme campaigns by reach and audience fit</li><li>Benchmarked Hyundai&#39;s PR coverage against its competitors</li></ul></div></li>
-      <li data-k="kol instagram tiktok youtube capcut"><span class="mono">May 2024 — Present</span><div><h3>Beauty Content Creator</h3><p class="org">Instagram &amp; TikTok (@mmin.a_) · Remote</p><ul class="bul"><li>Script, shoot and edit beauty Reels with CapCut; reached 191K views from 89K accounts in 30 days, 81% non-followers</li><li>Doubled Instagram followers from 2K to 4K in 2 months</li></ul></div></li>
-      <li data-k="instagram canva photo"><span class="mono">Jan — Aug 2024</span><div><h3>Founder &amp; Brand Designer</h3><p class="org">Mi Clair Nails · Bangkok, Thailand</p><ul class="bul"><li>Founded and positioned a press-on nail brand, defining its visual identity and market niche</li><li>Grew from zero to 20,000 THB (about $600) in sales within four months</li></ul></div></li>
-      <li><span class="mono">2023 — 2024</span><div><h3>Author &amp; Illustrator</h3><p class="org"><i>The Steps of Mindfulness</i> children's book · Bangkok, Thailand</p><ul class="bul"><li>Wrote and illustrated a children&#39;s book that teaches mindfulness through the five senses</li><li>Distributed to 300+ libraries in Thailand with the Mirror Foundation</li><li>Presented the book to Thailand's Ministry of Education</li></ul></div></li>
-      <li data-k="instagram canva adobe photo ppt ai"><span class="mono">Jun 2021 — Present</span><div><h3>Brand &amp; Operations Director</h3><p class="org">Khanom Jeen Meung Khon · Nakhon Si Thammarat (remote)</p><ul class="bul"><li>Reposition a 50-year-old family restaurant through a new visual identity and bilingual storytelling</li><li>Run digital content strategy, growing views 50% (12,700+ views in 60 days)</li><li>Extend the brand into retail with new chili paste packaging for department store distribution</li></ul></div></li>
-      <li data-k="instagram photo"><span class="mono">Feb 2020 — Dec 2021</span><div><h3>Co-Founder &amp; Designer</h3><p class="org">Engerra Handmade Bags · Bangkok, Thailand</p><ul class="bul"><li>Launched a multi-use handmade bag line during the work-from-home shift; sold 15+ bags at 1,500 THB each (22,500+ THB)</li></ul></div></li>
+      <li data-k="figma canva sheets ai"><span class="mono">Aug 2026 – Dec 2026</span><div><h3>Director of Marketing &amp; Communications</h3><p class="org">Association of Thai Students in America · Remote</p><ul class="bul"><li>Oversaw graphics for 4 subcommittees across 3 programs (community programming, admissions guidance, career development), aligning marketing with External Relations, Tech, Regional VP and Board teams</li><li>Designed the Virtual Career Fair 2027 platform in Figma and worked with the Tech team to build it into the live registration site</li><li>Built a production calendar assigning 30+ VCF posts across 5 designers, with first drafts due 5 days before posting</li></ul></div></li>
+      <li data-k="adobe canva"><span class="mono">Nov 2025 – Aug 2026</span><div><h3>Graphic Designer</h3><p class="org">Association of Thai Students in America · Remote</p><ul class="bul"><li>Designed 10+ large-format booth backdrops for the ATSA Expo at CentralWorld and coordinated interns at registration on event day</li></ul></div></li>
+      <li data-k="adobe instagram photo"><span class="mono">Nov 2025 – Dec 2026</span><div><h3>Graphic Designer &amp; Photographer</h3><p class="org">Fragrance Club · Syracuse, NY</p><ul class="bul"><li>Grew first-week views per post from 300 to 20K+ (66×) and reached 3.5K accounts in 90 days with a new visual identity</li><li>Secured PR kits from 5 niche fragrance brands (Noyz, Zoologist, Maison Millais, Pearfat, Sucreabeille) through brand outreach</li></ul></div></li>
+      <li data-k="kol analysis ap brandwatch sheets ppt ms365"><span class="mono">Jun – Jul 2025</span><div><h3>PR Coordinator</h3><p class="org">Vivaldi Public Relations · Bangkok, Thailand</p><ul class="bul"><li>Drafted 5+ bilingual (Thai/English) press releases for Hyundai Santa Fe, RAVA Beach Club and a live Coway crisis response</li><li>Vetted 14 influencers (KOLs) by audience and brand fit for Vimut Hospital&#39;s HPV vaccine campaign across 4 platforms</li><li>Compiled Vimut Hospital&#39;s media coverage report: 54 clips, 130M potential reach, THB 15.8M PR value</li><li>Managed VIP guest relations on-site at the Hyundai Santa Fe launch event</li><li>Shortlisted KOLs for Realme campaigns by reach and audience fit</li><li>Benchmarked Hyundai&#39;s PR coverage against its competitors</li></ul></div></li>
+      <li data-k="kol instagram tiktok youtube capcut"><span class="mono">May 2024 – Present</span><div><h3>Beauty Content Creator</h3><p class="org">Instagram &amp; TikTok (@mmin.a_) · Remote</p><ul class="bul"><li>Script, shoot and edit beauty Reels with CapCut; reached 191K views from 89K accounts in 30 days, 81% non-followers</li><li>Doubled Instagram followers from 2K to 4K in 2 months</li></ul></div></li>
+      <li data-k="instagram canva photo"><span class="mono">Jan – Aug 2024</span><div><h3>Founder &amp; Brand Designer</h3><p class="org">Mi Clair Nails · Bangkok, Thailand</p><ul class="bul"><li>Founded and positioned a press-on nail brand, defining its visual identity and market niche</li><li>Grew from zero to 20,000 THB (about $600) in sales within four months</li></ul></div></li>
+      <li><span class="mono">2023 – 2024</span><div><h3>Author &amp; Illustrator</h3><p class="org"><i>The Steps of Mindfulness</i> children's book · Bangkok, Thailand</p><ul class="bul"><li>Wrote and illustrated a children&#39;s book that teaches mindfulness through the five senses</li><li>Distributed to 300+ libraries in Thailand with the Mirror Foundation</li><li>Presented the book to Thailand's Ministry of Education</li></ul></div></li>
+      <li data-k="instagram canva adobe photo ppt ai"><span class="mono">Jun 2021 – Present</span><div><h3>Brand &amp; Operations Director</h3><p class="org">Khanom Jeen Meung Khon · Nakhon Si Thammarat (remote)</p><ul class="bul"><li>Reposition a 50-year-old family restaurant through a new visual identity and bilingual storytelling</li><li>Run digital content strategy, growing views 50% (12,700+ views in 60 days)</li><li>Extend the brand into retail with new chili paste packaging for department store distribution</li></ul></div></li>
+      <li data-k="instagram photo"><span class="mono">Feb 2020 – Dec 2021</span><div><h3>Co-Founder &amp; Designer</h3><p class="org">Engerra Handmade Bags · Bangkok, Thailand</p><ul class="bul"><li>Launched a multi-use handmade bag line during the work-from-home shift; sold 15+ bags at 1,500 THB each (22,500+ THB)</li></ul></div></li>
     </ol>
     </div>
     <div class="meta-grid">
@@ -996,7 +996,7 @@ html.work-dark :focus-visible{outline-color:var(--glaze)}
     </div>
     <div class="foot">
       <span class="mono">© 2026 Thanida Boonkangvan</span>
-      <a class="to-top" href="#top" id="to-top">Back to top ↑</a>
+      <a class="to-top" href="#top" id="to-top">Back to top</a>
     </div>
   </div>
 </section>
@@ -1017,7 +1017,7 @@ html.work-dark :focus-visible{outline-color:var(--glaze)}
   }); });
 })();
 </script>
-<script src="reel.js?v=20261230a"></script>
+<script src="reel.js?v=20261231a"></script>
 <script src="plan.js?v=20261230e"></script>
 <script src="archive-door.js?v=20261225a"></script>
 <script src="arch-intro.js?v=20261230a"></script>

@@ -31,7 +31,7 @@
     + '<div class="sf-lead"><h2><em>Let\'s work together</em></h2><p>If you\'re building something that needs to feel like something, let\'s talk.</p></div>'
     + '<div class="sf-row"><a class="sf-btn solid" href="/resume.pdf" download="Thanida-Boonkangvan-Resume.pdf">Download my resume ↓</a><a class="sf-btn" href="https://www.linkedin.com/in/thanidabkv">LinkedIn ↗</a></div>'
     + '<div class="sf-row"><a class="sf-email" href="mailto:thanidabkv@gmail.com">thanidabkv@gmail.com</a><button class="sf-copy" type="button">Copy</button></div>'
-    + '<div class="sf-base"><span>© 2026 Thanida Boonkangvan</span><button class="sf-top" type="button">Back to top ↑</button></div>'
+    + '<div class="sf-base"><span>© 2026 Thanida Boonkangvan</span><button class="sf-top" type="button">Back to top</button></div>'
     + '</div>';
   document.body.appendChild(f);
 

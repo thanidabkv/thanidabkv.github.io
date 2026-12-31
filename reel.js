@@ -27,10 +27,10 @@
           + '<i class="pick" aria-hidden="true"></i><span class="no" aria-hidden="true">' + (i + 1) + 'A</span></div>';
       }).join('')
     + '<div class="cell blank arch" data-i="' + W.length + '"><span class="brand" aria-hidden="true">THANIDA 400</span>'
-    + '<a class="fr" href="#archive"><svg class="bp" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M30 30H270V110H160V175H30Z" stroke-width="3"/><path d="M110 30V110M190 30V110M30 110H110M30 145H110M110 110V175"/><path d="M110 70a22 22 0 0 1 22 22M190 70a22 22 0 0 0-22 22" stroke-dasharray="3 3"/><path d="M122 120h30M122 130h30M122 140h30M122 150h30M122 160h30M137 115v55" stroke-width="1"/></g><g fill="currentColor" font-family="Architects Daughter, cursive" font-size="10"><text x="40" y="48">C1</text><text x="120" y="48">D1</text><text x="200" y="48">P1</text><text x="40" y="128">W1</text><text x="40" y="162">S1</text></g></svg><span class="say">The rest of the roll<br><i>is in the Archive</i></span><span class="go">take the stairs →</span></a>'
+    + '<a class="fr" href="#archive"><svg class="bp" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M30 30H270V110H160V175H30Z" stroke-width="3"/><path d="M110 30V110M190 30V110M30 110H110M30 145H110M110 110V175"/><path d="M110 70a22 22 0 0 1 22 22M190 70a22 22 0 0 0-22 22" stroke-dasharray="3 3"/><path d="M122 120h30M122 130h30M122 140h30M122 150h30M122 160h30M137 115v55" stroke-width="1"/></g><g fill="currentColor" font-family="Architects Daughter, cursive" font-size="10"><text x="40" y="48">C1</text><text x="120" y="48">D1</text><text x="200" y="48">P1</text><text x="40" y="128">W1</text><text x="40" y="162">S1</text></g></svg><span class="say">The rest of the roll<br><i>is in the Archive</i></span><span class="go">take the stairs</span></a>'
     + '<i class="pick" aria-hidden="true"></i><span class="no" aria-hidden="true">' + (W.length + 1) + 'A</span></div>'
     + '<div class="cell blank" data-i="' + (W.length + 1) + '"><span class="brand" aria-hidden="true">THANIDA 400</span>'
-    + '<a class="fr" href="#contact"><span class="fog"></span><span class="say">This frame is waiting<br><i>for your project</i></span><span class="go">let\'s work together →</span></a>'
+    + '<a class="fr" href="#contact"><span class="fog"></span><span class="say">This frame is waiting<br><i>for your project</i></span><span class="go">let\'s work together</span></a>'
     + '<i class="pick" aria-hidden="true"></i><span class="no" aria-hidden="true">' + (W.length + 2) + 'A</span></div>'
     + '<div class="leader end"></div></div>';
 
@@ -86,13 +86,13 @@
     var p = W[i];
     cap.innerHTML = p
       ? '<span class="no">' + (i + 1) + 'A</span><span class="role">' + esc(p.role) + (p.tag ? ' · ' + esc(p.tag) : '') + '</span><h3>' + esc(p.title) + '</h3><p>' + esc(p.text) + '</p>'
-        + '<span class="meta">' + esc(p.place) + ' · ' + esc(p.date) + '</span><a href="' + p.href + '">Read the story <span aria-hidden="true">→</span></a>'
+        + '<span class="meta">' + esc(p.place) + ' · ' + esc(p.date) + '</span><a href="' + p.href + '">Read the story</a>'
         + (p.note ? '<a class="hand dev-note" href="' + p.note.getAttribute('href') + '">' + esc(txt(p.note)) + '</a>' : '')
       : i === W.length
       ? '<span class="no">' + (i + 1) + 'A</span><span class="role">Rest of the roll</span><h3>More work in the Archive</h3><p>Campaigns, events, design, writing and coursework, one floor for each.</p>'
-        + '<span class="meta">5 floors</span><a href="#archive">Open the Archive <span aria-hidden="true">→</span></a>'
+        + '<span class="meta">5 floors</span><a href="#archive">Open the Archive</a>'
       : '<span class="no">' + (i + 1) + 'A</span><span class="role">Unexposed</span><h3>Your project, maybe?</h3><p>I\'m looking for summer 2027 internships and freelance work in brand, PR and design.</p>'
-        + '<span class="meta">Syracuse, NY · Bangkok, TH</span><a href="#contact">Say hello <span aria-hidden="true">→</span></a>';
+        + '<span class="meta">Syracuse, NY · Bangkok, TH</span><a href="#contact">Say hello</a>';
   }
 
   function tick(){
