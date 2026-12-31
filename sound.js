@@ -189,7 +189,26 @@
     if (on) { if (!setup()) return; ctx.resume().then(function(){ S.toggle(ctx.currentTime + .005); startAmbient(); }, function(){}); }
     else if (ctx) { S.toggle(ctx.currentTime + .005); stopAmbient(); }
   });
-  function mount(){ if (fine.matches) document.body.appendChild(b); }
+  function mount(){ if (fine.matches) { document.body.appendChild(b); dodge(); } }
+
+  // near the bottom of a page the tag would sit on the footer's © line, so it rises
+  // just enough to clear whatever © line is on screen and settles back as you scroll up
+  var lifting = 0;
+  function lift(){
+    lifting = 0; if (pos === 'top' || !b.isConnected) return;
+    var gap = parseFloat(getComputedStyle(b).bottom) || 14, up = 0, tb = b.offsetLeft + b.offsetWidth;
+    document.querySelectorAll('footer span, .foot span, .sf-base span').forEach(function(el){
+      if (el.textContent.indexOf('\u00a9') < 0 || !el.offsetParent) return;
+      var r = el.getBoundingClientRect(); if (r.top > innerHeight || r.bottom < 0 || r.left > tb + 8) return;
+      up = Math.max(up, innerHeight - gap - (r.top - 10));
+    });
+    b.style.translate = up > 0 ? '0 ' + (-Math.round(up)) + 'px' : '';
+  }
+  function dodge(){
+    var go = function(){ if (!lifting) lifting = requestAnimationFrame(lift); };
+    addEventListener('scroll', go, { passive: true }); addEventListener('resize', go); addEventListener('hashchange', go);
+    setTimeout(go, 300); go();
+  }
   if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
 
   window.SND = { play: play, isOn: function(){ return on; } };
